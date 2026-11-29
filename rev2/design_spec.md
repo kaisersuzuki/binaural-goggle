@@ -71,20 +71,28 @@ What changed from rev 1.1, and why:
 - **Alternatives:**
   - SK9822-EC20 (2020 package, C2909059, about 126,000 in stock) is smaller but dimmer: its LCSC listing gives red 160-320 mcd, against 450-815 mcd for the 5050 SK9822-A.
   - HD107S and APA102-2020 are **out of stock** at JLCPCB.
-- **To check in the datasheet before layout:** PWM frequency, how the 5-bit global brightness works (current or PWM), and minimum supply voltage at the end of the cable.
+- **Datasheet facts** (OPSCO SK9822-001 rev B/1, 2025-08-13, in `rev2/datasheets/`):
+  - Package 5.0 x 5.4 mm, 6 pads. Pin 1 SDI, 2 CKI, 3 GND, 4 VDD, 5 CKO, 6 SDO. Viewed from the top, pin 1 sits at the bottom right, under the chamfered corner.
+  - Land pattern: pads 1.8 x 1.2 mm on a 1.6 mm pitch, with 3.4 mm between the inner edges of the two columns. The generic KiCad `LED_RGB_5050-6` has a 1.7 mm pitch and does not match, so the project uses its own footprint.
+  - VDD 4.0-5.3 V (typical 5.0 V).
+  - Outputs are constant-current sinks at 17 mA per channel (at VDS = 1 V), so one LED draws about 52 mA at full white.
+  - The 5-bit global value scales output current; the 8-bit colour values are PWM at 27 kHz. Smooth low-level dimming works as hoped.
+  - Clock up to 15 MHz. Frame = 32 zero bits, then 32 bits per LED (3 ones, 5-bit brightness, then blue, green, red, MSB first), then 32 one bits.
+  - MSL 5a: the reels need dry storage or baking before reflow (JLC handles this).
 - **Why addressable:** 4 signals to the goggles regardless of LED count, colour per LED, both eyes in one chain, and frame-accurate timing. Brightness at the low end matters for fades; the 5-bit global brightness on top of 8-bit colour gives far more steps than plain 8-bit LEDs.
 - **Why 7 per eye:** a hexagonal cluster about 20 mm across fills a 30 mm diffuser evenly.
-- **Peak power:** 7 x 60 mA ≈ 0.42 A per eye at full white, 0.84 A for both.
-  - **Heat:** firmware limits the *average* power per eye (about 1 W) to keep the eye cups cool. The breadboard tests confirm the figure.
+- **Peak power:** 7 x 52 mA ≈ 0.36 A per eye at full white, 0.73 A for both.
+  - **Heat:** firmware limits the *average* power per eye (default 1 W) to keep the eye cups cool, and the pods are vented. The first article confirms the figure.
 
 ### 4.3 Eye boards
 - Round PCB, about 30 mm, 1.6 mm FR-4.
   - 7x SK9822, 100 nF per LED, 10 µF at the input.
-  - Pads for the cable in (5V, GND, CI, DI) and a 4-pin JST-SH connector out to the other eye.
-- The left board's outputs chain to the right board through a pre-made JST-SH 4-pin cable, so there is no soldering between the eyes.
-- The cable from the box is soldered to eight large pads on the left board (one per conductor), with a strain-relief slot. That is the only soldering in the whole build, and it is at the goggles, which you asked for.
-- Plug ID: a resistor on the left board from the ID conductor to GND (section 4.4).
-- **Optics:** each board sits at the back of a 3D-printed eye cup. A diffuser (opal acrylic disc or thin white print) about 10-15 mm in front of the LEDs gives a uniform field. A divider between the cups keeps the eyes separate for alternating modes. Cups are designed with the enclosure, after the goggle choice and the breadboard optics test.
+  - Eight large solder pads for the box cable (one per conductor), with a strain-relief slot.
+  - Two 4-pin JST-SH connectors (5V, GND, clock, data): **IN** in parallel with the cable pads, and **OUT** from the last LED's clock and data outputs.
+- **One board design, fitted identically for both eyes.** The left board takes the box cable on its pads and drives the right board from its OUT connector through a pre-made JST-SH 4-pin cable. The right board takes that cable on its IN connector, its pads stay empty and its OUT connector is unused. Fitting every part on every board keeps one BOM and one JLC order.
+- Soldering the box cable to the left board is the only soldering in the whole build, and it is at the goggles, which you asked for.
+- Plug ID: a 10 kΩ resistor from the ID pad to GND (section 4.4). On the right board the ID pad is unconnected, so its resistor does nothing.
+- **Optics:** each board sits at the back of a 3D-printed eye cup. A diffuser (opal acrylic disc or thin white print) about 10-15 mm in front of the LEDs gives a uniform field. A divider between the cups keeps the eyes separate for alternating modes. Cups are designed with the enclosure, around the real boards and the X400-style goggles; the diffuser distance is tuned on the first article with printed spacers.
 
 ### 4.4 Goggle cable: slim Cat6 patch cable, RJ45 at the box
 - **Construction:** cut a pure-copper slim Cat6 patch cable (28 AWG, about 3.8 mm thick). The factory RJ45 plug stays on the box end, so there is no crimping. The cut end is soldered to the left eye board.
@@ -113,27 +121,31 @@ What changed from rev 1.1, and why:
   - **An open jack** reads 3.3 V.
 - **Enable rule:** LED power, and the clock and data buffer, are enabled only while the reading sits in a 1.3-2.0 V window for 100 ms. RJ45 contacts mate in no fixed order, which is what the 100 ms covers.
 
-**Voltage budget.** The SK9822 listing gives 4.5 V minimum supply. Drops between the USB source and the LEDs at 1 A:
+**Voltage budget.** The datasheet gives VDD 4.0-5.3 V. The outputs are constant-current, so colour holds as long as each LED keeps about 1 V across its driver: blue (Vf about 3.2 V) needs roughly 4.2 V for full current. Drops between the USB source and the far eye board at full white on both eyes (0.73 A of LEDs, about 1.1 A through the USB cable once the ESP32 is counted):
 
 | Element | Drop |
 |---|---|
-| USB-C cable from charger | 0.1-0.3 V |
-| Input protection: eFuse rather than polyfuse | about 0.05 V |
-| LED load switch (low-resistance type) | about 0.05 V |
-| 1.5 m slim cable, 2 supply and 3 return conductors (28 AWG) | about 0.27 V |
-| **Total** | **0.5-0.7 V**, so 4.3-4.5 V at the LEDs |
+| USB-C cable from charger (at 1.1 A) | 0.15-0.35 V |
+| Input eFuse and LED load switch (about 50 mΩ each) | about 0.1 V |
+| 1.5 m slim cable, 2 supply and 3 return conductors (28 AWG, 0.27 Ω loop) | about 0.2 V |
+| JST-SH link from left to right eye (0.36 A) | about 0.03 V |
+| **Total** | **0.5-0.7 V** |
 
-That is marginal at 1 A. Ways to manage it:
-- **LED power budget:** firmware caps peak current, default 0.6 A, which gives about 0.35 V of cable and switch drop.
-- **Thicker cable:** 26 AWG slim cable cuts the cable drop by a third.
-- **Breadboard check:** voltage and colour at the far end at full white (section 6).
-- **If it still fails:** carry 9 V from a USB-C PD trigger on the cable and put a small 5 V buck on each eye board.
+| Source voltage | Far eye at full white |
+|---|---|
+| 5.05 V (typical charger) | about 4.6 V |
+| 4.75 V (USB minimum) with a poor cable | about 4.1 V |
+
+**Decision (2026-11-29): 5 V on the cable, no 9 V path.** Even the worst case stays above the 4.0 V minimum, and only blue dims slightly there. A 9 V PD path would add a PD sink, a buck on each eye board and a failure mode that puts 9 V on the LEDs next to the eyes. On a 5 V-only source its eye-board bucks would sit in dropout and do slightly worse than 5 V direct. Margin comes instead from:
+- **Firmware power budget:** the box measures VBUS under load (ADC divider) and knows the cable resistance, so it estimates the far-end voltage and caps LED current to keep it at or above 4.3 V. The default cap is 0.6 A.
+- **Low-resistance parts** on the LED path (eFuse, load switch, wide copper).
+- **Upper limit:** VDD max is 5.3 V. USB sources stay under 5.25 V, and cable drop only lowers the voltage at the LEDs.
 
 ### 4.5 Audio: PCM5102A → fixed attenuator → TPA6132A2 → 3.5 mm jack
 - **DAC:** the PCM5102A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).
 - **Headphone amp:** a TPA6132A2, ground-referenced with no output capacitors. **This time HPVSS (pin 8) gets its 1 µF to GND**, with 1 µF input capacitors and gain set to -6 dB (G0 = G1 = low).
 - **Volume ceiling in hardware:** a resistor divider between DAC and amp sets digital full scale to the loudest level ever wanted, so a firmware fault cannot exceed it.
-  - On the breadboard, find the loudest level you would ever want with your headphones and measure it as AC volts across the headphone (V_max).
+  - V_max (the loudest level ever wanted, in AC volts across the headphone) comes from published sensitivity data for 16-300 Ω headphones, since there is no breadboard (plan step 2). Resistor-option footprints let the ratio change in the BOM alone.
   - Divider ratio = 2 x V_max / 2.1 V: the amp at -6 dB halves the signal, and 2.1 V rms is the DAC's full scale. Example: V_max = 0.3 V gives a ratio of 0.29.
 - **Volume control** is digital, in the sample stream (32-bit I2S, so there is plenty of headroom at low levels).
 - **Noise:** the DAC gets its own low-noise LDO from 5 V. LED supply and return currents are routed away from the audio area and join ground only at the USB-C input (section 4.7).
@@ -142,7 +154,7 @@ That is marginal at 1 A. Ways to manage it:
 - **Supply:** a USB-C receptacle with 5.1 kΩ on CC1 and CC2. Any charger or power bank rated 5 V / 2 A or more works. No battery or charger on the board; a power bank gives portability with no extra circuitry.
 - **Protection:** input eFuse (current-limited, low resistance) and TVS; ESD protection on USB D+/D-.
 - **3.3 V rail:** a buck converter (about 2 A class) for the ESP32.
-- **LED rail:** a current-limited load switch (about 1.2 A limit, fault output to a GPIO) from the 5 V input to RJ45 pins 4 and 7.
+- **LED rail:** a current-limited load switch (about 1.2 A limit, fault output to a GPIO) from the 5 V input to RJ45 pins 4 and 5.
 - **Source detection:** CC1/CC2 voltages go to ADC pins, so firmware can read the source's advertised current (default, 1.5 A or 3 A) and set the LED power budget to match.
 
 ### 4.7 Fail dark and silent
@@ -165,7 +177,7 @@ If the ESP32 hangs, reboots or is being flashed, the goggles go dark and the hea
 
 ## 5. Main board (for schematic capture)
 
-Size about 60 x 45 mm, 2 layers. All connectors along one edge: USB-C, RJ45 (8P8C **without** magnetics), 3.5 mm stereo jack. The knob goes through the lid.
+Size about 60 x 45 mm, 4 layers with a solid ground plane. All connectors along one edge: USB-C, RJ45 (8P8C **without** magnetics), 3.5 mm stereo jack. The knob goes through the lid.
 
 Proposed ESP32-S3 pin map. Check it against the module datasheet during capture. Avoid GPIO 26-32 (flash), 33-37 (octal PSRAM on R8 modules), 0/3/45/46 (strapping) and 19/20 (USB).
 
@@ -174,6 +186,7 @@ Proposed ESP32-S3 pin map. Check it against the module datasheet during capture.
 | I2S BCK / LRCK / DOUT | 4 / 5 / 6 | to PCM5102A (SCK pin tied to GND: internal PLL) |
 | DAC XSMT | 7 | pull-down |
 | CC1 / CC2 sense | 8 / 9 | ADC1 |
+| VBUS sense | 2 | ADC1; divider from 5 V for the LED power budget (section 4.4) |
 | LED clock / data | 12 / 11 | SPI2 native pins, through a 74AHCT125 (5 V) with 33 Ω series resistors |
 | LED load switch EN | 13 | pull-down |
 | LED plug ID | 1 | ADC1 (ADC2 is unreliable while WiFi runs); 10 kΩ pull-up to 3.3 V; window 1.3-2.0 V = goggles present |
@@ -186,45 +199,29 @@ Proposed ESP32-S3 pin map. Check it against the module datasheet during capture.
 | UART0 TX/RX | 43 / 44 | test pads only |
 | BOOT, RESET | 0, EN | buttons; EN has 10 kΩ + 1 µF |
 
-## 6. Breadboard prototype (before any PCB)
+## 6. First-article tests
 
-Shopping list (about $60-90):
-- ESP32-S3-DevKitC-1 **N16R8**
-- PCM5102A I2S DAC module (line out; fine for headphone tests at low volume)
-- SK9822 5050 LED strip, 5 V, 60 LEDs/m, 1 m (cut two 7-LED pieces)
-- 74AHCT125 (DIP) as the 5 V buffer for clock and data
-- **Pure-copper** slim Cat6 patch cable, 2 m, plus an RJ45 screw-terminal breakout
-- USB-C breakout for 5 V in; the power bank and charger you will really use
-- EC11 encoder; opal acrylic sheet (2-3 mm) or white PETG for diffusers
-- The goggles
-
-What the prototype must prove, with pass criteria:
+There is no breadboard (user decision, 2026-11-29). The first JLC order of 5 main boards and 10 eye boards is the test article, and the design carries margin and option footprints so that fixes are BOM or firmware changes. What the first article must prove, with pass criteria:
 
 | Test | Pass |
 |---|---|
 | Brightness and evenness, eyes closed, real diffuser in the real goggles; direct light vs light bounced off a white cup | Field looks uniform; 10 Hz flicker clearly strong at 50 % of maximum |
 | Heat: LEDs stuck at full white in a closed cup for 10 min | Cup and lens no more than warm to the touch |
 | LED clock and data over the full cut cable | No glitches at 2 MHz; frames clean at 1 kHz |
-| Far-end supply: all 14 LEDs at full white, powered through the real USB cable, charger and slim cable | At least 4.5 V at the far eye board; white stays white, blue not visibly weaker |
+| Far-end supply: all 14 LEDs at full white, powered through the real USB cable, charger and slim cable | At least 4.3 V at the far eye board at the firmware's default cap; white stays white, blue not visibly weaker |
 | Loudest wanted level (for the attenuator) | V_max measured in AC volts across the headphone |
 | Audio noise: LEDs at full flicker, audio silent, sensitive headphones | No audible flicker tone or buzz |
 | Power: pulsed LED load on the power bank and a laptop port | No brown-out, no source shutdown |
 | Sync | Light and isochronic click line up by ear and on a phone slow-motion video |
 | Feel | A 20-minute session is pleasant start to finish |
 
-The firmware written for the prototype is the real firmware; the PCB only changes pin numbers.
-
 ## 7. From design to order
 
-1. Breadboard prototype passes section 6.
-2. Schematic capture in **EasyEDA Pro** (installed on this Mac), from sections 4-5. Main board and eye board are separate projects.
-3. **Review gate before ordering:** export the netlist and BOM. Claude checks every pin against the datasheets and every LCSC part number against its value, with the same scripts used on rev 1.1. That review found 5 board faults after manufacture; this time it runs first.
-4. Order assembled from JLCPCB: 5 main boards and 10 eye boards (about $50-100).
-5. Enclosure and eye cups designed around the real boards, reusing the v11 lessons (pegs plus clips, generous FDM clearances).
+The steps are in `rev2/PLAN.md`: boards drawn by script in KiCad from `rev2/netlist.csv`, checked pin by pin against datasheets and against the finished layout, then uploaded to JLCPCB. Enclosure and eye cups follow, designed around the real boards and reusing the v11 lessons (pegs plus clips, generous FDM clearances).
 
 ## 8. Open questions for the user
 
-- **Goggles:** make and model, or inner dimensions per eye (width x height, depth from lens to face). The eye board diameter and eye cups depend on it.
-- **Cable length:** default 1.5 m.
 - **Headphones:** wired headphones you already like? The audio output is sized for 16-300 Ω.
 - **Phone or knob first:** the default is both; the web page is the full control, the knob covers start, pause, volume and brightness.
+
+Settled: generic X400-style goggles for the first article; 1.5 m cable.

@@ -15,9 +15,9 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
 ## Steps
 1. **Toolchain pilot on the eye board.** Checked 2026-11-29: KiCad 10.0.8 `kicad-cli` and headless `pcbnew` work through the bundled Python (`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`). OpenJDK 25 is present for Freerouting. Run netlist, placement, routing, DRC with JLC rules, Gerbers/drill/BOM/CPL end to end.
 2. **Close open spec items:**
-   - Read the SK9822 (C2829089) datasheet: confirm it is the 5050 RGB LED, and get pinout, minimum supply and PWM rate.
+   - ~~Read the SK9822 (C2829089) datasheet~~ Done 2026-11-29: 5.0 x 5.4 mm, VDD 4.0-5.3 V, 17 mA constant-current per channel, 27 kHz PWM, own footprint needed (spec 4.2).
    - **No breadboard** (user decision, 2026-11-29). Settle the breadboard-dependent values with margin, and treat the first order of 5 as the test article:
-     - **Far-end LED voltage:** 5 V over the cable is marginal (spec 4.4). Evaluate a USB-C PD sink requesting 9 V, carrying 9 V on the cable with a small 5 V buck on each eye board, falling back gracefully on 5 V-only sources. Decide with the advisor.
+     - ~~Far-end LED voltage~~ Decided 2026-11-29 with the advisor: 5 V direct on the cable, no 9 V path; firmware caps LED current from a VBUS reading (spec 4.4).
      - **Attenuator:** pick the hardware volume ceiling from headphone sensitivity data covering 16-300 Ω headphones, with the digital volume defaulting low.
      - **Heat:** conservative firmware cap on average power per eye, and vented pods.
      - **Design-in options:** add solder-free adjustment points where cheap, such as 0 Ω jumper and resistor-option footprints that JLC populates per the BOM.
