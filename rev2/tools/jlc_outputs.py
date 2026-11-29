@@ -54,7 +54,12 @@ def main():
         "-o", gdir + "/", pcb)
     run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
         "--excellon-zeros-format", "decimal", "--excellon-oval-format", "alternate",
+        "--excellon-separate-th",   # unplated holes in their own file, never plated by mistake
         "--drill-origin", "plot", "-o", gdir + "/", pcb)
+    for f in os.listdir(gdir):             # drop an empty NPTH file (board with no unplated holes)
+        fp = os.path.join(gdir, f)
+        if f.endswith(".drl") and not any(l.startswith("T") and "C" in l for l in open(fp)):
+            os.remove(fp)
     zpath = os.path.join(out, f"{name}_gerbers.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(gdir)):

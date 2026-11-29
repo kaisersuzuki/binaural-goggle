@@ -60,7 +60,10 @@ def zone_rect(bd, layer, net, inset=0.4):
     z.SetNet(bd.net(net))
     z.SetLocalClearance(mm(0.25))
     z.SetMinThickness(mm(0.2))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    # Thermal spokes on through-hole pins so they solder well; vias and SMD stay solid.
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
+    z.SetThermalReliefGap(mm(0.3))
+    z.SetThermalReliefSpokeWidth(mm(0.4))
     ol = z.Outline()
     ol.NewOutline()
     for x, y in ((X0 + inset, Y0 + inset), (X1 - inset, Y0 + inset),
