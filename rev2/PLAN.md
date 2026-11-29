@@ -62,7 +62,12 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
      - A scratch board with U2, U3 and L1 passed autoroute, DRC 0/0/0 and `verify_netlist.py`. That shows paste-only pads don't upset `place()`, the IPC-D-356 check or Freerouting.
      - Expected CPL corrections: U2, U3 and L1 0°; J3 +90°.
      - Fixed: `drc_summary.py` crashed (TypeError) instead of printing the list when there were unconnected items. It still exited non-zero, so the gate held.
-   - To confirm from drawings: EC11E18244A5 has the push switch (JLC lists it) and pin names A/B/C/S1/S2; SMF5.0A cathode on pad 1; USB-C pad names against the HRO drawing.
+   - ~~To confirm from drawings: EC11E18244A5, SMF5.0A, USB-C.~~ Done 2026-11-29; evidence in spec 5.
+     - USB-C: the HRO layout and pin table match KiCad's pad names and geometry. The footprint is kept as it is (rear slot 1.2 mm against the drawing's 1.4, the same as EasyEDA).
+     - SMF5.0A: band = cathode = pad 1. New `rev2:D_SOD-123FL_MDD` uses MDD's 1.2 mm pads at 3.2 mm.
+     - EC11E18244A5: has the switch, and its pin names and handedness are confirmed. New `rev2:RotaryEncoder_Alps_EC11E18244A5` puts the mounting slots at Alps's 11.0 mm (KiCad has 11.2).
+     - TS-1187A buttons: the XKB drawing joins A-B (top row) and C-D (bottom row), the same as KiCad's pads 1 and 2. EasyEDA's symbol looks the other way and was misleading.
+     - **Step 4 done.** Every main-board footprint is now either a KiCad footprint checked against the maker's drawing or a rev2 footprint drawn from it. The remaining stock KiCad footprints are standard packages (0402/0603/0805, SOT-23, SOIC, TSSOP, the ESP32 module and JST): their pin 1 is checked when they are placed, in step 5.
 5. **Layout:**
    - Place by partition: power entry, audio, LED, MCU and antenna keep-out.
    - Route by hand (script) and lock the critical nets: LED supply and return, USB pair, audio path, decoupling. Then autoroute the rest.

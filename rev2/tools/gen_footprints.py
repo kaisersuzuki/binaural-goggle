@@ -1,4 +1,5 @@
-"""Write the drawn rev2 footprints: TI RPW0010A (TPS25947) and Sunlord SWPA4020S.
+"""Write the drawn rev2 footprints: TI RPW0010A (TPS25947), Sunlord SWPA4020S,
+MDD SOD-123FL (SMF5.0A) and Alps EC11E18244A5 (patched copy of KiCad's).
 
 usage: python3 rev2/tools/gen_footprints.py rev2/lib/rev2.pretty
 """
@@ -108,6 +109,71 @@ def swpa():
     return "".join(o)
 
 
+# ---------------------------------------------------------------- SOD-123FL (MDD SMF5.0A)
+sod_desc = (
+    "SOD-123FL per the MDD SMF5.0A datasheet (rev 2025A5, rev2/datasheets/MDD_SMF5.0A_C193402.pdf "
+    "p2 suggested pad layout): pads 1.2 x 1.2 mm, centres 3.2 mm apart, 2.0 mm gap, 4.4 mm overall. "
+    "KiCad's D_SOD-123F is smaller (1.1 x 1.1 at 2.8 mm); EasyEDA's C193402 footprint matches MDD "
+    "(1.2 x 1.2 at 3.27 mm). Pad 1 = cathode (colour band, p1 drawing; KiCad diode convention). "
+    "Expected JLC CPL correction 0 deg; check the band in the placement preview.")
+
+def sod123fl():
+    o = ['(footprint "D_SOD-123FL_MDD"\n\t(version 20241229)\n'
+         '\t(generator "rev2-hand")\n\t(layer "F.Cu")\n'
+         f'\t(descr "{sod_desc}")\n\t(tags "SOD-123FL diode TVS SMF5.0A")\n\t(attr smd)\n']
+    o.append(text("Reference", "REF**", 0, -2.0, "F.SilkS"))
+    o.append(text("Value", "D_SOD-123FL_MDD", 0, 2.0, "F.Fab"))
+    o.append(rect(-1.4, -0.9, 1.4, 0.9, "F.Fab", 0.1))
+    o.append(line(-0.9, -0.9, -0.9, 0.9, "F.Fab", 0.1))           # cathode band
+    o.append(line(-2.45, -1.05, 1.6, -1.05, "F.SilkS", 0.12))
+    o.append(line(-2.45, 1.05, 1.6, 1.05, "F.SilkS", 0.12))
+    o.append(line(-2.45, -1.05, -2.45, 1.05, "F.SilkS", 0.12))     # cathode side closed
+    o.append(rect(-2.7, -1.25, 2.7, 1.25, "F.CrtYd", 0.05))
+    for num, x in [("1", -1.6), ("2", 1.6)]:
+        o.append(f'\t(pad "{num}" smd rect (at {f(x)} 0) (size 1.2 1.2) (layers "F.Cu" "F.Paste" "F.Mask"))\n')
+    o.append(")\n")
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- Alps EC11E18244A5
+KICAD_FP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
+EC11_SRC = os.path.join(KICAD_FP, "Rotary_Encoder.pretty",
+                        "RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.kicad_mod")
+ec11_desc = (
+    "Alps EC11E18244A5 (LCSC C255515), vertical encoder with push switch. Copy of KiCad's "
+    "RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm with the mounting slots moved to the Alps "
+    "mounting-hole figure for this part (tech.alpsalpine.com product page, viewed from the mounting "
+    "side, 2026-11-29): slots 1.5(+0.1) x 2.6(+0.1) mm, 12.5 mm outer to outer, so centres 11.0 mm "
+    "apart (KiCad: 11.2) and 7.5 mm from the A-C-B row, 7.0 mm from the D-E row. Slot drill 1.6 x 2.7 "
+    "(top of tolerance). Terminal holes Alps 1.0(+0.1): drill 1.05. Terminal pitch 2.5 mm and the "
+    "14.5 mm row spacing match KiCad (EasyEDA uses 2.54 mm). Pad names: A, C (common, middle), B; "
+    "switch D/E = S1/S2 (no polarity). Handedness checked: viewed from the top with D-E above A-C-B, "
+    "A is on the left, as in KiCad; an A/B swap would only reverse the direction in firmware.")
+
+def ec11():
+    s = open(EC11_SRC).read()
+    reps = [
+        ('(footprint "RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"',
+         '(footprint "RotaryEncoder_Alps_EC11E18244A5"'),
+        ('(property "Value" "RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"',
+         '(property "Value" "RotaryEncoder_Alps_EC11E18244A5"'),
+        ('(at 7.5 -3.1)', '(at 7.5 -3)'),
+        ('(at 7.5 8.1)', '(at 7.5 8)'),
+        ('(drill oval 2.8 1.5)', '(drill oval 2.7 1.6)'),
+        ('(drill 1)', '(drill 1.05)'),
+    ]
+    for a, b in reps:
+        if a not in s:
+            raise SystemExit(f"EC11 source changed, missing: {a}")
+        s = s.replace(a, b)
+    import re
+    s, n = re.subn(r'\(descr "[^"]*"\)', f'(descr "{ec11_desc}")', s, count=1)
+    assert n == 1
+    return s
+
+
 open(os.path.join(LIB, "TI_RPW0010A_VQFN-HR-10_2x2mm.kicad_mod"), "w").write(rpw())
 open(os.path.join(LIB, "L_Sunlord_SWPA4020S.kicad_mod"), "w").write(swpa())
+open(os.path.join(LIB, "D_SOD-123FL_MDD.kicad_mod"), "w").write(sod123fl())
+open(os.path.join(LIB, "RotaryEncoder_Alps_EC11E18244A5.kicad_mod"), "w").write(ec11())
 print("written")

@@ -1,21 +1,21 @@
 ref,pin,pin_name,net,value,footprint,lcsc,mpn,dnp,datasheet
-J1,A1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A5,CC1,CC1,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B5,CC2,CC2,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,A8,SBU1,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,B8,SBU2,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
-J1,SH,shield,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1; pad names per KiCad footprint
+J1,A1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A5,CC1,CC1,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B5,CC2,CC2,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,A8,SBU1,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,B8,SBU2,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
+J1,SH,shield,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
 R1,1,,CC1,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC1, spec 4.6"
 R1,2,,GND,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC1, spec 4.6"
 R2,1,,CC2,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC2, spec 4.6"
@@ -28,8 +28,8 @@ R41,1,,CC2,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,
 R41,2,,CC2_ADC,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,
 C40,1,,CC2_ADC,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
 C40,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-D1,1,K,VBUS,SMF5.0A,Diode_SMD:D_SOD-123F,C193402,SMF5.0A,,pad 1 cathode per KiCad footprint; datasheet check in step 4
-D1,2,A,GND,SMF5.0A,Diode_SMD:D_SOD-123F,C193402,SMF5.0A,,pad 1 cathode per KiCad footprint; datasheet check in step 4
+D1,1,K,VBUS,SMF5.0A,rev2:D_SOD-123FL_MDD,C193402,SMF5.0A,,MDD_SMF5.0A_C193402.pdf p1 band = cathode = pad 1; p2 pad layout
+D1,2,A,GND,SMF5.0A,rev2:D_SOD-123FL_MDD,C193402,SMF5.0A,,MDD_SMF5.0A_C193402.pdf p1 band = cathode = pad 1; p2 pad layout
 U1,1,I/O1,USB_DN,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
 U1,2,GND,GND,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
 U1,3,I/O2,USB_DP,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
@@ -326,12 +326,12 @@ J3,T,tip,HP_L,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A
 J3,R1,ring 1,HP_R,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
 J3,R2,ring 2,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
 J3,S,sleeve,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
-SW3,A,A,ENC_A,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
-SW3,B,B,ENC_B,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
-SW3,C,common,GND,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
-SW3,S1,switch,ENC_SW,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
-SW3,S2,switch,GND,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
-SW3,MP,mount,GND,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
+SW3,A,A,ENC_A,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
+SW3,B,B,ENC_B,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
+SW3,C,common,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
+SW3,S1,switch,ENC_SW,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
+SW3,S2,switch,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
+SW3,MP,mount,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
 R37,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
 R37,2,,ENC_A,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
 C36,1,,ENC_A,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
