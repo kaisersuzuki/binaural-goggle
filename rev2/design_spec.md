@@ -85,9 +85,10 @@ What changed from rev 1.1, and why:
   - **Heat:** firmware limits the *average* power per eye (default 1 W) to keep the eye cups cool, and the pods are vented. The first article confirms the figure.
 
 ### 4.3 Eye boards
-- Round PCB, about 30 mm, 1.6 mm FR-4.
+- Round PCB, 34 mm, 4 layers (signals, GND plane, +5V plane, cable pads), 1.6 mm FR-4. 34 mm is the smallest that clears the edge connectors around a 7.6 mm-pitch LED cluster.
   - 7x SK9822, 100 nF per LED, 10 µF at the input.
-  - Eight large solder pads for the box cable (one per conductor), with a strain-relief slot.
+  - Eight solder pads on the back for the box cable (one per conductor, numbered as the RJ45 pins). Strain relief is a clamp in the printed pod, not a PCB slot.
+  - 0 Ω links in the clock and data inputs, plus unfitted footprints for an RC termination on each (100 Ω + 100 pF), so ringing on the long cable can be fixed in the BOM.
   - Two 4-pin JST-SH connectors (5V, GND, clock, data): **IN** in parallel with the cable pads, and **OUT** from the last LED's clock and data outputs.
 - **One board design, fitted identically for both eyes.** The left board takes the box cable on its pads and drives the right board from its OUT connector through a pre-made JST-SH 4-pin cable. The right board takes that cable on its IN connector, its pads stay empty and its OUT connector is unused. Fitting every part on every board keeps one BOM and one JLC order.
 - Soldering the box cable to the left board is the only soldering in the whole build, and it is at the goggles, which you asked for.

@@ -1,0 +1,8 @@
+# KiCad and pipeline by-products
+*/build/
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+manufacturing/*/gerbers/
+__pycache__/

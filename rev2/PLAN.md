@@ -13,7 +13,14 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
 - Commits are on branch `rev2-design`.
 
 ## Steps
-1. **Toolchain pilot on the eye board.** Checked 2026-11-29: KiCad 10.0.8 `kicad-cli` and headless `pcbnew` work through the bundled Python (`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`). OpenJDK 25 is present for Freerouting. Run netlist, placement, routing, DRC with JLC rules, Gerbers/drill/BOM/CPL end to end.
+1. ~~**Toolchain pilot on the eye board.**~~ Done 2026-11-29. `rev2/tools/make_eye.sh` runs netlist → placement → scripted power → Freerouting → DRC; `jlc_outputs.py` writes Gerbers, drill, BOM and CPL; `verify_netlist.py` diffs the board against `netlist.csv`. What the pilot proved and decided:
+   - **Freerouting 2.5.0** (`~/.local/share/freerouting/`) runs headless in seconds. It routes signals only. Power is drawn and locked by script (pad → track → via → plane), because Freerouting mishandles plane nets. `autoroute.py` patches the DSN: inner layers become power layers, and plane nets are removed.
+   - **DRC gate:** kicad-cli reads its rules from the `.kicad_pro`, so `pcbtools.write_project_rules()` writes the JLC rules there on every save. A planted short makes kicad-cli exit non-zero. Tracks at 0.15 mm and gaps at 0.152 mm fail under the defaults and pass once the rules are written, which shows they are loaded.
+   - **Netlist check:** pad nets come from kicad-cli's IPC-D-356 export, a separate code path from the build script. A planted wrong net is caught. Together with zero unconnected items in DRC, a clean result means the copper matches `netlist.csv`.
+   - **Pipeline failure lesson:** a crashed build step inside a shell pipe went unnoticed and DRC ran on a stale board. All scripts now run with `set -euo pipefail`.
+   - **Schematic PDF:** to be generated from `netlist.csv` as a KiCad schematic with a net label on every pin (no wires). kicad-cli then exports the PDF and also its own netlist, which gives a third cross-check. Not built yet; do it with step 3.
+   - **CPL rotation:** JLC's zero orientation for the SK9822 (C2829089) and the JST SM04B are unknown. Check pin 1 against the chamfer, and the connector openings, in JLC's placement preview, and correct the rotation in `jlc_outputs.py` if needed.
+   - **Eye board result:** 34 mm round, 4 layers (L2 GND, L3 +5V), single-sided assembly. All 7 LEDs share one orientation; the chain runs row by row. DRC: 0 errors, 0 unconnected, 2 silk-at-edge warnings. The JST jumper cable between the eyes must be pin 1 to pin 1.
 2. **Close open spec items:**
    - ~~Read the SK9822 (C2829089) datasheet~~ Done 2026-11-29: 5.0 x 5.4 mm, VDD 4.0-5.3 V, 17 mA constant-current per channel, 27 kHz PWM, own footprint needed (spec 4.2).
    - **No breadboard** (user decision, 2026-11-29). Settle the breadboard-dependent values with margin, and treat the first order of 5 as the test article:
