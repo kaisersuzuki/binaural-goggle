@@ -82,7 +82,7 @@ What changed from rev 1.1, and why:
 - **Why addressable:** 4 signals to the goggles regardless of LED count, colour per LED, both eyes in one chain, and frame-accurate timing. Brightness at the low end matters for fades; the 5-bit global brightness on top of 8-bit colour gives far more steps than plain 8-bit LEDs.
 - **Why 7 per eye:** a hexagonal cluster about 20 mm across fills a 30 mm diffuser evenly.
 - **Peak power:** 7 x 52 mA ≈ 0.36 A per eye at full white, 0.73 A for both.
-  - **Heat:** firmware limits the *average* power per eye (default 1 W) to keep the eye cups cool, and the pods are vented. The first article confirms the figure.
+  - **Heat:** firmware limits the *average* LED power per eye, to keep the eye cups cool, and the pods are vented. **Default 0.5 W per eye** (about 100 mA at 5 V, roughly a quarter of full white), and 1 W is the highest the setting allows. The first-article heat test (section 6) decides whether the default can rise. Flicker at 50 % duty already halves the average.
 
 ### 4.3 Eye boards
 - Round PCB, 34 mm, 4 layers (signals, GND plane, +5V plane, signals), 1.6 mm FR-4. 34 mm is the smallest that clears the edge connectors around a 7.6 mm-pitch LED cluster.
@@ -93,11 +93,17 @@ What changed from rev 1.1, and why:
 
 ### 4.3a Jack board (goggle end)
 - **No soldering anywhere in the build** (user decision, 2026-11-29): the box cable is an ordinary slim Cat6 patch cable with a plug on each end, so it is also replaceable off the shelf.
-- A small board that clips to the goggle frame or strap at the temple, so the eye pods stay small and light. It carries:
-  - RJ45 jack (8P8C, no magnetics, no LEDs). Candidate: Ckmtw R-RJ45R08P-A004, LCSC C385834, right-angle through-hole, about 99,000 in stock (2026-11-29). Footprint to be checked against its drawing.
+- A small board that clips to the goggle frame or strap at the temple, so the eye pods stay small and light. Built 2026-11-29 (`rev2/jack/`, `tools/make_board.sh jack`): 28 x 22.2 mm, 4 layers on the eye-board stackup (L2 GND, L3 +5V), single-sided assembly. It carries:
+  - RJ45 jack: Ckmtw R-RJ45R08P-A004, LCSC C385834 (JLC extended part, through-hole assembly), 8P8C, right angle, unshielded, no magnetics, no LEDs, tab up; about 71,000 in stock (2026-11-29). The opening sits on the bottom board edge, with the face 0.4 mm proud of it as drawn.
   - 10 kΩ from pin 8 (ID) to GND: the plug ID (section 4.4).
-  - 10 µF bulk capacitor, and an ESD array (USBLC6-2SC6, C7519) on clock, data and +5V, because this end is handled while unplugged.
-  - JST-SH 4-pin OUT to the left eye, and two M2 mounting holes.
+  - 10 µF bulk capacitor, and an ESD array (USBLC6-2SC6, C7519) on clock and data with its VBUS pin on +5V and 100 nF beside it, because this end is handled while unplugged.
+  - JST-SH 4-pin OUT to the left eye on the top edge, same pin map as the eye boards (1 GND, 2 CLK, 3 DATA, 4 +5V), and two M2 mounting holes beside the jack.
+- **RJ45 footprint** (`lib/rev2.pretty/RJ45_Ckmtw_R-RJ45R08P-A004.kicad_mod`): geometry from the maker's drawing (`datasheets/RJ45_C385834.pdf`): pitch 1.02 mm, rows 1.78 mm apart, near row 2.54 mm and far row 4.32 mm behind the pegs, pegs 12.70 mm apart, board edge 4.80 mm in front of the pegs. The drawing has no pin numbers. Three sources agree that pin 1 is in the near row, on the right when looking into the opening (odd pins in the near row):
+  - the LCSC/EasyEDA footprint for C385834 (pads match to 0.0001 mm);
+  - KiCad's tab-up Connfly DS1128-09 footprint, which has the same grid;
+  - the T568 rule that pin 1 is on the right looking into a tab-up jack.
+  The footprint origin and orientation match the EasyEDA one, so the CPL rotation for J1 should be 0. Peg holes are 3.30 mm (drawing 3.25, EasyEDA 3.40).
+- **Decision:** the main board uses the same jack (C385834) and the same footprint. With a straight-through patch cable, a numbering error would then cancel end to end; pins 4 and 5 (both +5 V) are symmetric anyway.
 - The extra JST hop adds about 0.07 V of drop at full white (two 28-30 AWG wires, about 15 cm).
 - **Optics:** each board sits at the back of a 3D-printed eye cup. A diffuser (opal acrylic disc or thin white print) about 10-15 mm in front of the LEDs gives a uniform field. A divider between the cups keeps the eyes separate for alternating modes. Cups are designed with the enclosure, around the real boards and the X400-style goggles; the diffuser distance is tuned on the first article with printed spacers.
 
@@ -147,14 +153,20 @@ What changed from rev 1.1, and why:
 **Decision (2026-11-29): 5 V on the cable, no 9 V path.** Even the worst case reaches the 4.0 V minimum, only blue dims there, and the firmware's 0.6 A default cap keeps it about 0.1 V higher. A 9 V PD path would add a PD sink, a buck on each eye board and a failure mode that puts 9 V on the LEDs next to the eyes. On a 5 V-only source its eye-board bucks would sit in dropout and do slightly worse than 5 V direct. Margin comes instead from:
 - **Firmware power budget:** the box measures VBUS under load (ADC divider) and knows the cable resistance, so it estimates the far-end voltage and caps LED current to keep it at or above 4.3 V. The default cap is 0.6 A.
 - **Low-resistance parts** on the LED path (eFuse, load switch, wide copper).
-- **Upper limit (open):** VDD max is 5.3 V. USB 2.0 allows up to 5.25 V, but USB Type-C vSafe5V is believed to allow up to 5.5 V; verify the figure. If it is 5.5 V, a dark LED string could see more than 5.3 V, and the box needs an LED-rail limit (a load switch with overvoltage cut-off, or a low-dropout clamp) in the main-board design.
+- **Upper limit:** a USB-C source may supply up to 5.5 V. The USB Type-C specification (R1.4) allows source VBUS up to 5.5 V at light loads, and USB PD defines vSafe5V as 4.75-5.5 V. The SK9822's only usable limit is VDD 5.3 V (maximum operating). Its absolute-maximum row is garbled ("-0.3~VDD+0.3") and gives no figure, so the design does not count on headroom above 5.3 V. A dark LED string on a 5.5 V charger would exceed it, so **the main board needs an LED-rail limit**. Which kind is an open decision (section 8):
+  - **Cut-off** (load switch or eFuse with overvoltage lockout at about 5.3 V): never above 5.3 V, but the goggles stay dark on a compliant charger that sits at 5.3-5.5 V.
+  - **Clamp or regulator** (low-dropout limit at 5.2-5.3 V): works on every charger, but adds parts, heat at full load and some dropout at the low end.
+  - Firmware also reads VBUS and can refuse LED power above a threshold as a second layer.
 
 ### 4.5 Audio: PCM5102A → fixed attenuator → TPA6132A2 → 3.5 mm jack
 - **DAC:** the PCM5102A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).
 - **Headphone amp:** a TPA6132A2, ground-referenced with no output capacitors. **This time HPVSS (pin 8) gets its 1 µF to GND**, with 1 µF input capacitors and gain set to -6 dB (G0 = G1 = low).
 - **Volume ceiling in hardware:** a resistor divider between DAC and amp sets digital full scale to the loudest level ever wanted, so a firmware fault cannot exceed it.
-  - V_max (the loudest level ever wanted, in AC volts across the headphone) comes from published sensitivity data for 16-300 Ω headphones, since there is no breadboard (plan step 2). Resistor-option footprints let the ratio change in the BOM alone.
-  - Divider ratio = 2 x V_max / 2.1 V: the amp at -6 dB halves the signal, and 2.1 V rms is the DAC's full scale. Example: V_max = 0.3 V gives a ratio of 0.29.
+  - V_max is the loudest level ever wanted, in AC volts rms across the headphone.
+  - Divider ratio = 2 x V_max / 2.1 V: the amp at -6 dB halves the signal, and 2.1 V rms is the DAC's full scale.
+  - **Chosen (2026-11-29): V_max = 0.45 V rms, ratio 0.43.** Sized for the least sensitive headphone in the 16-300 Ω range: the Sennheiser HD 600 (300 Ω) gives 97 dB SPL at 1 V rms (Sennheiser product page), so 0.45 V reaches about 90 dB SPL. That is loud for a meditation session but not harmful for short peaks.
+  - **Amp limit:** the TPA6132A2 delivers 25 mW into 16 Ω (0.63 V rms) and 1.1 V rms into 100 Ω or more, independent of supply voltage (datasheet 6.6). The ceiling sits below both.
+  - **Sensitive headphones** (in-ear monitors and earbuds are commonly 110-125 dB SPL/mW at 16-32 Ω; typical figures, not from one source) would be far too loud at this ceiling, by about 20-30 dB. The firmware therefore defaults to a low volume (-30 dB). The phone page offers a "sensitive headphones" maximum that caps the digital level 20 dB lower. A DNP resistor footprint on the divider allows a -20 dB hardware ceiling to be ordered in the BOM.
 - **Volume control** is digital, in the sample stream (32-bit I2S, so there is plenty of headroom at low levels).
 - **Noise:** the DAC gets its own low-noise LDO from 5 V. LED supply and return currents are routed away from the audio area and join ground only at the USB-C input (section 4.7).
 
@@ -217,7 +229,7 @@ There is no breadboard (user decision, 2026-11-29). The first JLC order of 5 mai
 | Heat: LEDs stuck at full white in a closed cup for 10 min | Cup and lens no more than warm to the touch |
 | LED clock and data over the full cut cable | No glitches at 2 MHz; frames clean at 1 kHz |
 | Far-end supply: all 14 LEDs at full white, powered through the real USB cable, charger and slim cable | At least 4.3 V at the far eye board at the firmware's default cap; white stays white, blue not visibly weaker |
-| Loudest wanted level (for the attenuator) | V_max measured in AC volts across the headphone |
+| Loudest wanted level (attenuator set for V_max = 0.45 V rms) | Full digital volume is loud but not painful on the user's headphones; with sensitive headphones the "sensitive" cap is comfortable |
 | Audio noise: LEDs at full flicker, audio silent, sensitive headphones | No audible flicker tone or buzz |
 | Power: pulsed LED load on the power bank and a laptop port | No brown-out, no source shutdown |
 | Sync | Light and isochronic click line up by ear and on a phone slow-motion video |
@@ -231,5 +243,7 @@ The steps are in `rev2/PLAN.md`: boards drawn by script in KiCad from `rev2/netl
 
 - **Headphones:** wired headphones you already like? The audio output is sized for 16-300 Ω.
 - **Phone or knob first:** the default is both; the web page is the full control, the knob covers start, pause, volume and brightness.
+- **LED-rail limit (section 4.4):** a cut-off at about 5.3 V (simple, but goggles stay dark on a 5.3-5.5 V charger), or a clamp or regulator (works on every charger, but adds parts and heat)?
+- **Jack board order:** a separate JLC order (its own BOM and CPL; recommended), or panelised with the eye boards?
 
 Settled: generic X400-style goggles for the first article; 1.5 m cable.

@@ -13,27 +13,32 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
 - Commits are on branch `rev2-design`.
 
 ## Steps
-1. ~~**Toolchain pilot on the eye board.**~~ Done 2026-11-29. `rev2/tools/make_eye.sh` runs netlist → placement → scripted power → Freerouting → DRC; `jlc_outputs.py` writes Gerbers, drill, BOM and CPL; `verify_netlist.py` diffs the board against `netlist.csv`. What the pilot proved and decided:
+1. ~~**Toolchain pilot on the eye board.**~~ Done 2026-11-29. `rev2/tools/make_board.sh eye` runs netlist → placement → scripted power → Freerouting → DRC; `jlc_outputs.py` writes Gerbers, drill, BOM and CPL; `verify_netlist.py` diffs the board against `netlist.csv`. What the pilot proved and decided:
    - **Freerouting 2.5.0** (`~/.local/share/freerouting/`) runs headless in seconds. It routes signals only. Power is drawn and locked by script (pad → track → via → plane), because Freerouting mishandles plane nets. `autoroute.py` patches the DSN: inner layers become power layers, and plane nets are removed.
    - **DRC gate:** kicad-cli reads its rules from the `.kicad_pro`, so `pcbtools.write_project_rules()` writes the JLC rules there on every save. A planted short makes kicad-cli exit non-zero. Tracks at 0.15 mm and gaps at 0.152 mm fail under the defaults and pass once the rules are written, which shows they are loaded.
    - **Netlist check:** pad nets come from kicad-cli's IPC-D-356 export, a separate code path from the build script. A planted wrong net is caught. Together with zero unconnected items in DRC, a clean result means the copper matches `netlist.csv`.
    - **Pipeline failure lesson:** a crashed build step inside a shell pipe went unnoticed and DRC ran on a stale board. All scripts now run with `set -euo pipefail`.
    - **Schematic PDF:** to be generated from `netlist.csv` as a KiCad schematic with a net label on every pin (no wires). kicad-cli then exports the PDF and also its own netlist, which gives a third cross-check. Not built yet; do it with step 3.
-   - **CPL rotation:** JLC's zero orientation for the SK9822 (C2829089) and the JST SM04B are unknown. Check pin 1 against the chamfer, and the connector openings, in JLC's placement preview, and correct the rotation in `jlc_outputs.py` if needed.
+   - **CPL rotation:** JLC's zero orientation for the SK9822 (C2829089) and the JST SM04B are unknown. Check pin 1 against the chamfer, and the connector openings, in JLC's placement preview, and correct the rotation in `jlc_outputs.py` if needed. On the jack board, J1 (RJ45) should need no correction because its footprint matches the EasyEDA one; check U1 (SOT-23-6) pin 1 and J2 the same way.
    - **Eye board result:** 34 mm round, 4 layers (L2 GND, L3 +5V), single-sided assembly, JST IN and OUT only. All 7 LEDs share one orientation; the chain runs row by row. DRC: 0 errors, 0 warnings, 0 unconnected. JST jumper cables must be pin 1 to pin 1.
    - **Gerber check:** the zip parsed with gerbonara has all 11 layers, the outline and 38 drills at 0.3 mm. The inner planes are filled, with clearance rings only around foreign-net vias.
-   - **One entry point:** `rev2/tools/make_eye.sh` runs build → autoroute → DRC → netlist check → JLC files and stops on any failure. Both gates (kicad-cli and `drc_summary.py`) exit non-zero on a planted short.
+   - **One entry point:** `rev2/tools/make_board.sh <board>` runs build → autoroute → DRC → netlist check → JLC files and stops on any failure. Both gates (kicad-cli and `drc_summary.py`) exit non-zero on a planted short.
    - **Goggle-end RJ45 (user decision, 2026-11-29):** no soldering anywhere. A stock patch cable runs from the box to a small **jack board** at the temple (spec 4.3a), which feeds the left eye over JST-SH. The cable pads and ID resistor moved off the eye board.
-2. **Close open spec items:**
-   - **Jack board:** read the C385834 RJ45 drawing (footprint, pin numbering, that it has no magnetics), then build it with the eye-board pipeline. Panelise it with the eye boards or order it separately.
-   - **USB upper voltage:** confirm the USB Type-C vSafe5V maximum (believed 5.5 V) against the SK9822's 5.3 V maximum; if needed, add an LED-rail limit to the main board (spec 4.4).
-   - **JLC capabilities:** read the current JLC 4-layer rules page and confirm the values in `pcbtools.RULES` before step 5.
+2. **Close open spec items.** Done 2026-11-29 except the two user decisions at the end.
+   - ~~**Jack board**~~ Built (spec 4.3a): `rev2/jack/`, 28 x 22.2 mm, 4 layers, RJ45 + plug-ID resistor + USBLC6 ESD + 10 µF + JST OUT + 2x M2. DRC 0/0/0, netlist check clean, JLC files in `manufacturing/jack/`.
+     - The RJ45 drawing (C385834) has no pin numbers. Pin 1 comes from three sources that agree (EasyEDA footprint, KiCad's Connfly tab-up footprint, the T568 rule); evidence is in the footprint `descr` and the spec. DRC and the netlist check cannot catch a footprint numbering error, so this was checked by hand.
+     - Decision: the main board uses the same jack and footprint, so a numbering error would cancel through a straight-through cable.
+     - `make_eye.sh` became `make_board.sh <board>`; both boards run through the same gates. Planted faults re-tested on the jack board: a wrong net in the CSV fails `verify_netlist.py`; a planted short fails both DRC gates. kicad-cli now runs with `--exit-code-violations`, which also fails on warnings (a planted 0.9 mm silk text is caught).
+     - Freerouting does not give the same route on every run; a rebuild changes the copper but not the BOM or CPL, and every rebuild goes through the gates.
+   - ~~**USB upper voltage**~~ Up to 5.5 V is allowed (Type-C R1.4, PD vSafe5V 4.75-5.5 V), above the SK9822's 5.3 V. **The main board needs an LED-rail limit**; cut-off or clamp is a user decision (spec 4.4, 8).
+   - ~~**JLC capabilities**~~ Read 2026-11-29. `pcbtools.RULES` already had margin on track, space and vias. Tightened in the project rules: hole clearance 0.30 mm (JLC PTH-to-track minimum 0.28), annular ring 0.15 mm, silkscreen text 1.0 mm. The eye board still passes DRC under the new rules.
    - ~~Read the SK9822 (C2829089) datasheet~~ Done 2026-11-29: 5.0 x 5.4 mm, VDD 4.0-5.3 V, 17 mA constant-current per channel, 27 kHz PWM, own footprint needed (spec 4.2).
-   - **No breadboard** (user decision, 2026-11-29). Settle the breadboard-dependent values with margin, and treat the first order of 5 as the test article:
+   - **No breadboard** (user decision, 2026-11-29). Breadboard-dependent values are settled with margin, and the first order of 5 is the test article:
      - ~~Far-end LED voltage~~ Decided 2026-11-29 with the advisor: 5 V direct on the cable, no 9 V path; firmware caps LED current from a VBUS reading (spec 4.4).
-     - **Attenuator:** pick the hardware volume ceiling from headphone sensitivity data covering 16-300 Ω headphones, with the digital volume defaulting low.
-     - **Heat:** conservative firmware cap on average power per eye, and vented pods.
-     - **Design-in options:** add solder-free adjustment points where cheap, such as 0 Ω jumper and resistor-option footprints that JLC populates per the BOM.
+     - ~~**Attenuator**~~ V_max = 0.45 V rms (ratio 0.43): about 90 dB SPL on an HD 600 (97 dB/V), the least sensitive 300 Ω headphone. Digital volume defaults to -30 dB, plus a "sensitive headphones" cap and a DNP -20 dB divider option (spec 4.5).
+     - ~~**Heat**~~ Firmware cap of 0.5 W average per eye by default, 1 W maximum, vented pods (spec 4.2).
+     - **Design-in options:** add solder-free adjustment points where cheap, such as 0 Ω jumper and resistor-option footprints that JLC populates per the BOM. Applies to the main board (step 3).
+   - **Open user decisions:** the LED-rail limit type, and whether the jack board is a separate JLC order (recommended) or panelised with the eye boards.
 3. **Single source of truth:** `rev2/netlist.csv`, one row per pin, with the LCSC C-number and datasheet page. Every part must be stocked, purchasable and JLC-assemblable (THT connectors included). No `C9900…` listings.
 4. **Footprints:** check each against the exact part's datasheet drawing (land pattern, pad numbers, pin 1). Highest risk: USB-C, RJ45, 3.5 mm jack, EC11, the TPA6132A2 WQFN thermal pad, and SK9822 pad order.
 5. **Layout:**

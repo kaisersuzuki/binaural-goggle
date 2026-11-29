@@ -13,7 +13,10 @@ KICAD_FP = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
 REV2 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBS = {"rev2": os.path.join(REV2, "lib", "rev2.pretty")}
 
-# JLCPCB 4-layer rules with margin (their minimum is 0.09 mm track/space).
+# JLCPCB multilayer rules with margin. Checked against jlcpcb.com/capabilities/pcb-capabilities
+# on 2026-11-29: track/space 0.09 mm, via 0.15/0.25 mm (preferred hole >= 0.2, diameter >= 0.45
+# to avoid a surcharge), PTH annular ring 0.15 min / 0.20 recommended, PTH to track 0.28 min /
+# 0.35 recommended, via hole to track 0.2, pad hole to hole 0.45, silkscreen text 1.0 mm / line 0.15.
 RULES = dict(
     track=0.15, clearance=0.15, via_d=0.6, via_drill=0.3,
     edge_clearance=0.3, hole_to_hole=0.5, silk_clearance=0.0,
@@ -189,6 +192,10 @@ class Board:
 def write_project_rules(pro):
     """Put the JLC rules into the .kicad_pro, which is where kicad-cli DRC reads them."""
     import json
+    if not os.path.exists(pro):            # new board: start from the eye board's project
+        d = json.load(open(os.path.join(REV2, "eye", "eye.kicad_pro")))
+        d["meta"]["filename"] = os.path.basename(pro)
+        json.dump(d, open(pro, "w"), indent=2)
     d = json.load(open(pro))
     r = d["board"]["design_settings"]["rules"]
     r.update(
@@ -196,11 +203,11 @@ def write_project_rules(pro):
         min_track_width=RULES["track"],
         min_copper_edge_clearance=RULES["edge_clearance"],
         min_hole_to_hole=RULES["hole_to_hole"],
-        min_hole_clearance=0.25,
+        min_hole_clearance=0.3,
         min_via_diameter=0.45,
-        min_via_annular_width=0.13,
+        min_via_annular_width=0.15,
         min_through_hole_diameter=0.3,
-        min_text_height=0.8,
+        min_text_height=1.0,
         min_text_thickness=0.15,
     )
     for c in d["net_settings"]["classes"]:
