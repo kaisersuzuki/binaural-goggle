@@ -11,7 +11,11 @@ python3 tools/check_netlist.py $B/netlist.csv
 python3 tools/gen_schematic.py $B
 python3 tools/check_schematic.py $B 2>&1 | { grep -v Fontconfig || true; }
 $KPY tools/build_$B.py 2>&1 | { grep -v wxApp || true; }
-python3 tools/autoroute.py $B/build/$B.dsn $B/build/$B.ses
+# Router arguments (plane nets, wider net classes) per board, if the board needs any.
+ARGS=""; [ -f $B/autoroute.args ] && ARGS=$(cat $B/autoroute.args)
+RC=0; python3 tools/autoroute.py $B/build/$B.dsn $B/build/$B.ses $ARGS || RC=$?
+# Exit 3 = Freerouting left connections open (a plane may close them): DRC decides. Else stop.
+[ "$RC" -eq 0 ] || [ "$RC" -eq 3 ] || { echo "autoroute failed (exit $RC)"; exit 1; }
 $KPY tools/build_$B.py --import-ses $B/build/$B.ses 2>&1 | { grep -v wxApp || true; }
 # Two DRC gates: kicad-cli's own exit code, and the summary of its report.
 DRC_RC=0
@@ -20,4 +24,24 @@ kicad-cli pcb drc --exit-code-violations --severity-all --refill-zones --format 
 python3 tools/drc_summary.py $B/build/drc.json
 [ "$DRC_RC" -eq 0 ] || { echo "kicad-cli DRC exit $DRC_RC"; exit 1; }
 python3 tools/verify_netlist.py $B/$B.kicad_pcb $B/netlist.csv
+# Board-specific layout checklist, where one exists (main/layout_checklist.md).
+if [ -f tools/check_layout_$B.py ]; then
+    $KPY tools/check_layout_$B.py 2>&1 | { grep -v wxApp || true; }
+fi
 python3 tools/jlc_outputs.py $B $B
+# Order quantity and assembly type, then the BOM against LCSC/EasyEDA records.
+read QTY ASM < $B/order.args
+python3 tools/check_bom.py $B $QTY
+python3 tools/order_sheet.py $B $B $QTY $ASM
+# Renders of this exact build, for review: 3D views and a copper image.
+R=manufacturing/$B/renders; mkdir -p $R
+kicad-cli pcb render --side top --background opaque -w 1600 -h 1100 --quality high -o $R/${B}_top.png $B/$B.kicad_pcb >/dev/null 2>&1
+kicad-cli pcb render --side bottom --background opaque -w 1600 -h 1100 --quality high -o $R/${B}_bottom.png $B/$B.kicad_pcb >/dev/null 2>&1
+kicad-cli pcb render --side top --rotate "-50,0,30" --perspective --background opaque -w 1600 -h 1100 --quality high -o $R/${B}_iso.png $B/$B.kicad_pcb >/dev/null 2>&1
+sh tools/render.sh $B/$B.kicad_pcb $R/${B}_copper.png "F.Cu,B.Cu,F.SilkS,Edge.Cuts" 1600 >/dev/null
+# Independent Gerber parse (needs gerbonara: set GERBER_PY to a python that has it).
+if [ -n "${GERBER_PY:-}" ]; then
+    $GERBER_PY -W ignore tools/check_gerbers.py $B $B | grep -v "^      "
+else
+    echo "gerber check skipped: set GERBER_PY to a python with gerbonara"
+fi

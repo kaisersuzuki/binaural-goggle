@@ -8,6 +8,7 @@ Settings follow JLCPCB's KiCad export guide: Protel extensions, no X2,
 soldermask subtracted from silk, Excellon in mm with PTH and NPTH separate.
 """
 import csv
+import math
 import os
 import shutil
 import subprocess
@@ -73,7 +74,14 @@ def main():
     with open(os.path.join(bdir, "netlist.csv"), newline="") as f:
         for row in csv.DictReader(f):
             parts.setdefault(row["ref"], row)
-    cpl = []
+    # Per-footprint corrections to JLC's (EasyEDA) footprint origin and orientation,
+    # derived by tools/cpl_corrections.py:  rot_jlc = rot - phi,  pos_jlc = pos - R(rot_jlc) t.
+    corr = {}
+    cpath = os.path.join(REV2, "lib", "jlc_cpl_corrections.csv")
+    if os.path.exists(cpath):
+        for c in csv.DictReader(open(cpath, newline="")):
+            corr[(c["footprint"], c["lcsc"])] = (float(c["phi_deg"]), float(c["tx_mm"]), float(c["ty_mm"]))
+    cpl, uncorrected = [], []
     with open(pos, newline="") as f:
         for r in csv.DictReader(f):
             ref = r["Ref"]
@@ -82,8 +90,19 @@ def main():
                 sys.exit(f"{ref} on board but not in netlist")
             if p["dnp"]:
                 continue
-            cpl.append([ref, f"{float(r['PosX']):.4f}mm", f"{float(r['PosY']):.4f}mm",
-                        "Top" if r["Side"] == "top" else "Bottom", f"{float(r['Rot']):.1f}"])
+            x, y, rot = float(r["PosX"]), -float(r["PosY"]), float(r["Rot"])   # y down, as on the board
+            k = (p["footprint"], p["lcsc"])
+            if k in corr and r["Side"] == "top":
+                phi, tx, ty = corr[k]
+                rot = (rot - phi) % 360
+                c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+                x, y = x - (tx * c + ty * s_), y - (-tx * s_ + ty * c)
+            else:
+                uncorrected.append(ref)
+            cpl.append([ref, f"{x:.4f}mm", f"{-y:.4f}mm",
+                        "Top" if r["Side"] == "top" else "Bottom", f"{rot:.1f}"])
+    if uncorrected:
+        sys.exit(f"no CPL correction for {sorted(uncorrected, key=natural)}: run tools/cpl_corrections.py")
     os.remove(pos)
     cpl.sort(key=lambda x: natural(x[0]))
     with open(os.path.join(out, f"{name}_cpl.csv"), "w", newline="") as f:

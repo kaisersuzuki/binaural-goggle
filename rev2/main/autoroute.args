@@ -1,0 +1,1 @@
+GND +3V3 +5V_LED --class HICUR=0.5:VBUS,BUCK_SW --class PWR=0.25:+5V
