@@ -30,9 +30,10 @@ if [ -f tools/check_layout_$B.py ]; then
 fi
 python3 tools/jlc_outputs.py $B $B
 # Order quantity and assembly type, then the BOM against LCSC/EasyEDA records.
-read QTY ASM < $B/order.args
-python3 tools/check_bom.py $B $QTY
-python3 tools/order_sheet.py $B $B $QTY $ASM
+# order.args: <pcb_qty> <pcba_qty> <standard|economic>
+read QTY PCBA ASM < $B/order.args
+python3 tools/check_bom.py $B $PCBA
+python3 tools/order_sheet.py $B $B $QTY $PCBA $ASM
 # Renders of this exact build, for review: 3D views and a copper image.
 R=manufacturing/$B/renders; mkdir -p $R
 kicad-cli pcb render --side top --background opaque -w 1600 -h 1100 --quality high -o $R/${B}_top.png $B/$B.kicad_pcb >/dev/null 2>&1

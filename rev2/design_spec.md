@@ -105,7 +105,7 @@ What changed from rev 1.1, and why:
   The footprint origin and orientation match the EasyEDA one, so the CPL rotation for J1 should be 0. Peg holes are 3.30 mm (drawing 3.25, EasyEDA 3.40).
 - **Decision:** the main board uses the same jack (C385834) and the same footprint. With a straight-through patch cable, a numbering error would then cancel end to end; pins 4 and 5 (both +5 V) are symmetric anyway.
 - The extra JST hop adds about 0.07 V of drop at full white (two 28-30 AWG wires, about 15 cm).
-- **Optics:** each board sits at the back of a 3D-printed eye cup. A diffuser (opal acrylic disc or thin white print) about 10-15 mm in front of the LEDs gives a uniform field. A divider between the cups keeps the eyes separate for alternating modes. Cups are designed with the enclosure, around the real boards and the X400-style goggles; the diffuser distance is tuned on the first article with printed spacers.
+- **Optics:** each board sits at the front of a 3D-printed eye pod, LEDs facing the eye, with a 1.0 mm white PETG diffuser in the pod's rear end, 10, 12.5 or 15 mm from the LED tops (three cup prints; spec 6 picks one). The goggle lens pops out and the space behind it is under 20 mm (user, 2026-11-29), so a printed plate replaces the lens and the pods sit in front of it, with only the diffuser end (about 1.4 mm) reaching inside. The two pods are separate opaque cups, which keeps the eyes apart for alternating modes. Design: `rev2/enclosure/` (step 8).
 
 ### 4.4 Goggle cable: slim Cat6 patch cable, RJ45 at the box
 - **Construction:** a stock pure-copper slim Cat6 patch cable (28 AWG, about 3.8 mm thick), plugs on both ends, uncut: box jack to jack board.
@@ -306,7 +306,7 @@ Positions in mm from the board's top-left corner, x right, y down, top view. The
 | J3 3.5 mm jack | x 8.0, mouth through the bottom edge | body front on the edge, 2.0 mm barrel proud |
 | J2 RJ45 | x 42.0 (pin-field centre), opening through the bottom edge | face 0.45 mm proud (Ckmtw drawing) |
 | J1 USB-C | x 63.5, mouth through the bottom edge | about 1.0 mm proud (HRO drawing: edge = front shell slot + 5.79) |
-| Knob shaft (SW3) | x 60.0, y 14.6 | EC11E vertical; shaft length and lid clearance to be checked against the Alps drawing in step 8 |
+| Knob shaft (SW3) | x 60.0, y 14.6 | EC11E vertical; shaft tip 24.5 mm above the board (Alps drawing, step 8) |
 | Status LED D2 | x 49.5, y 12.0 | by the knob (spec 4.8) |
 | RESET / BOOT buttons SW1, SW2 | x 19.5 and 28.0, y 46.0 | top-actuated, 4 mm in from the connector edge: pinholes in the lid, or lid off |
 | ESP32 module, antenna end | top edge, x 19-37 | keep-out band x 4-52, y 0-6: no metal in the enclosure there |
@@ -315,7 +315,7 @@ Positions in mm from the board's top-left corner, x right, y down, top view. The
 - **Layers:** F.Cu signals; In1 GND, In2 +3V3, both unbroken apart from the antenna keep-out; B.Cu signals. The audio strip runs down the left edge (U8 LDO, U9 DAC, attenuator, U10 amp, J3). The LED loop (J1, U2, U3, J2) sits in the bottom-right corner, and every audio part lies left of it. This is how spec 4.5's "LED return joins ground only at USB-C" is met without cutting the plane: the LED current returns through the plane under its own short loop, far from the audio parts.
 - **High-current copper is drawn by script**, not left to the autorouter: VBUS 0.5 mm with an 0.8 mm B.Cu join, +5V U2 to U3 0.8 mm, +5V_LED 0.5 mm, buck switch node 0.5 mm. The TVS sits beside the USB-C VBUS pads.
 - **USB-C edge:** the HRO drawing's 5.79 mm to the PCB edge is measured from the front shell-slot line, as read here. The drawing is not to scale and the dimension could also be read from a line about 0.5 mm away. Either reading leaves the mouth proud and the rear shell legs well inside the board. Check the mouth against the enclosure wall on the first article.
-- **Knob and lid (for step 8):** the RJ45 is about 12.6 mm tall (Ckmtw drawing). The encoder shaft tip is 20 mm above the board (Alps catalogue, vertical with push switch; KiCad's footprint name says H20). Under a 2 mm lid that leaves about 5 mm of shaft. A low knob works; a longer-shaft EC11E on the same footprint is a BOM-only change.
+- **Knob and lid (closed in step 8):** the RJ45 is 12.6 mm tall (Ckmtw drawing) and sets the lid underside at 13.8 mm above the board. The Alps drawing for EC11E18244A5 puts the shaft tip **24.5 mm** above the board: body 4.5, then L1 = 20 from the body top (a Ø7 boss 7 long, then a Ø6 D-shaft with a 4.5 mm flat on the top 10 mm). The step-5 note's 20 mm was L1, not the height; Alps's STEP model agrees (seating plane to tip 24.5). Push travel is 1.5 ± 0.5 mm. With a 2 mm lid, 8.7 mm of flatted shaft stands above the lid. The printed knob sits 2.5 mm above the lid, which covers the 2.0 mm maximum travel plus 0.5 mm, and grips 6.2 mm of the flat. No encoder change needed.
 - **Known compromise:** USB D+/D- are long (70-80 mm; the exact figure changes with each routing run), because the module's USB pins face left and USB-C is in the right corner. At full speed (12 Mb/s) this has no electrical cost.
 
 ## 6. First-article tests
