@@ -104,7 +104,10 @@ class Board:
                 continue
             if num not in part["pins"]:
                 raise ValueError(f"{ref} pad {num} not in netlist")
-            pad.SetNet(self.net(part["pins"][num]))
+            if part["pins"][num] == "":          # empty net in the CSV = no connect
+                pad.SetNetCode(0)
+            else:
+                pad.SetNet(self.net(part["pins"][num]))
             pads.setdefault(num, []).append(pad)
         missing = set(part["pins"]) - set(pads)
         if missing:

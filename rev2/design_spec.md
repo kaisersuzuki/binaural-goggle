@@ -43,7 +43,7 @@ USB-C 5 V ──┬── input protection ──┬── LED load switch ─�
             │                      │   (EN pulled down)    (plug ID)            7x RGB          7x RGB
             │                      ├── 3.3 V buck ── ESP32-S3 (WiFi, web UI, audio + light engine)
             │                      │                   │ I2S         │ SPI (clock + data, via 5 V buffer)
-            │                      └── audio LDO ── PCM5102A DAC ── attenuator ── TPA6132A2 ── 3.5 mm jack
+            │                      └── audio LDO ── PCM5102A DAC ── attenuator ── TPA6138A2 ── 3.5 mm jack
             └── USB data ── ESP32-S3 native USB (flashing, logs)
                               knob (rotary encoder + push), status LED
 ```
@@ -154,41 +154,53 @@ What changed from rev 1.1, and why:
 - **Firmware power budget:** the box measures VBUS under load (ADC divider) and knows the cable resistance, so it estimates the far-end voltage and caps LED current to keep it at or above 4.3 V. The default cap is 0.6 A.
 - **Low-resistance parts** on the LED path (eFuse, load switch, wide copper).
 - **Upper limit:** a USB-C source may supply up to 5.5 V. USB PD defines vSafe5V as 4.75-5.5 V, and the USB Type-C specification allows a source's VBUS up to 5.5 V at light loads. Both figures come from secondary sources (a search excerpt of the Type-C R1.4 text and a forum quote of the PD table); the specifications themselves were not opened. The SK9822's only usable limit is VDD 5.3 V (maximum operating). Its absolute-maximum row is garbled ("-0.3~VDD+0.3") and gives no figure, so the design does not count on headroom above 5.3 V. A dark LED string on a 5.5 V charger would exceed it, so **the main board needs an LED-rail limit**.
-  - **Decision (user, 2026-11-29): cut-off**, the simpler option. The LED load switch gets overvoltage lockout at about 5.3 V, so the LEDs never see more. The trade-off: on a charger whose output sits above the trip point, the switch stays open, and the goggles give no light while sound still works. Most chargers sit at 5.0-5.2 V, so this should be rare.
+  - **Decision (user, 2026-11-29): cut-off**, the simpler option. The LED load switch gets overvoltage lockout at about 5.3 V (the exact band, 5.25-5.45 V, and the firmware cut-off that covers its top are below). The trade-off: on a charger whose output sits above the trip point, the switch stays open, and the goggles give no light while sound still works. Most chargers sit at 5.0-5.2 V, so this should be rare.
   - When it happens, the firmware (which reads VBUS) says so on the phone page and blinks the status LED, so a dark session is never a mystery.
   - Part selection (step 3) picks the trip point with its tolerance so that the lowest trip stays above about 5.25 V; otherwise ordinary 5.2 V chargers could trip it.
   - Rejected: a clamp or regulator (works on every charger, but more parts and heat at full load).
+  - **Part and band (step 3, user decision 2026-11-29):** TPS259470ARPWR eFuse (C3662799) as the LED switch. Its OVLO pin trips at 1.183-1.223 V (`TPS25947.pdf` p9), so no divider can hold exactly 5.3 V. The user chose the band 5.25-5.45 V plus a firmware cut-off:
+    - Divider 34.8 kΩ / 10.1 kΩ, both 0.1 %: nominal 5.33 V, worst case 5.25-5.45 V. No 5.2 V charger trips it. On a rare charger between 5.30 and 5.45 V the hardware lets the LEDs see up to 0.15 V over the SK9822 rating, so **firmware turns the LEDs off when VBUS_SENSE reads above 5.30 V**; the hardware only catches what firmware misses.
+    - **Hysteresis:** the falling threshold is 1.09 V, so after a trip the switch stays off until +5V drops below about 4.9 V, which in practice means unplugging. A plug-in spike could therefore keep the LEDs off for the whole session, so the OVLO pin has 100 nF across its divider (0.8 ms), and the input eFuse already clamps spikes at 5.7 V.
+    - **Reporting:** the FLT pin does not assert on OVLO (Table 7-3, p38). AUXOFF does go low on OVLO, and also while EN is low or inrush is running (p38-39), so AUXOFF, pulled up to 3.3 V, is the LED rail-good signal `LED_PG` on IO41. Firmware enables the clock and data buffer only while `LED_PG` is high, and shows the cut-off on the phone page when EN is high but `LED_PG` stays low.
+  - Current limit 1.22 A (R_ILM 2.74 kΩ, `ILIM = 3334 / R_ILM`, p30); soft start 4.7 nF (0.43 V/ms); an unfitted ITIMER capacitor footprint can add overcurrent blanking if LED current peaks ever trip the limit.
 
-### 4.5 Audio: PCM5102A → fixed attenuator → TPA6132A2 → 3.5 mm jack
+### 4.5 Audio: PCM5102A → fixed attenuator → TPA6138A2 → 3.5 mm jack
 - **DAC:** the PCM5102A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).
-- **Headphone amp:** a TPA6132A2, ground-referenced with no output capacitors. **This time HPVSS (pin 8) gets its 1 µF to GND**, with 1 µF input capacitors and gain set to -6 dB (G0 = G1 = low).
+- **Headphone amp (user decision, 2026-11-29): TPA6138A2PWR** (LCSC C183097, 3,092 in JLC stock). JLC had only 2 TPA6132A2 (C2863070; the RTER reel C69901 at 0), too few for 5 boards.
+  - Also TI DirectPath: ground-referenced outputs with no output capacitors, 40 mW into 32 Ω, 3.0-3.6 V supply (it runs from the audio LDO), active-low Mute pin.
+  - TSSOP-14 with no thermal pad, so the WQFN footprint risk goes away.
+  - Gain is set by resistors (Rfb/Rin, ±1 to ±10 V/V, `tpa6138a2.pdf` p11 table 1). It runs at -1 V/V (10 kΩ / 10 kΩ), single-ended, with the + inputs grounded and 2.2 µF input capacitors (7 Hz corner).
+  - Charge-pump flying capacitor 1 µF and VSS capacitor 1 µF (p13), 2.2 µF on VDD within 5 mm (p14).
+  - UVP pin: a divider from +5V (100k/47k) mutes the amp below about 3.9 V, before the rails collapse, for a pop-free power-off.
 - **Volume ceiling in hardware:** a resistor divider between DAC and amp sets digital full scale to the loudest level ever wanted, so a firmware fault cannot exceed it.
   - V_max is the loudest level ever wanted, in AC volts rms across the headphone.
-  - Divider ratio = 2 x V_max / 2.1 V: the amp at -6 dB halves the signal, and 2.1 V rms is the DAC's full scale.
-  - **Decision (user, 2026-11-29): studio monitor headphones. V_max = 0.15 V rms, ratio 0.14.** Studio monitors span roughly 102-118 dB SPL per volt. Manufacturer ratings, quoted from memory and not re-checked: Beyerdynamic DT 770 PRO 250 Ω about 96 dB/mW (about 102 dB/V); Audio-Technica ATH-M50x 38 Ω about 99 dB/mW (about 113 dB/V); Sony MDR-7506 63 Ω about 106 dB/mW (about 118 dB/V). At 0.15 V that gives about 86, 96 and 101 dB SPL at full digital volume. Meditation listening sits far below that, and the ceiling only has to stop a firmware fault from going louder.
-  - If the user names the exact model, the ratio is a BOM-only change. The divider has footprints for 0.45 V, 0.15 V and 0.045 V.
+  - Circuit per channel: DAC out → 10 kΩ → node → R_bottom to GND (with 2.2 nF C0G across it) → 2.2 µF → Rin 10 kΩ → amp. Rin loads the node, so the ratio is (R_bottom ∥ 10k) / (10k + R_bottom ∥ 10k), and the amp gain is 1.
+  - The 2.2 nF and the divider's 758 Ω source give a 95 kHz low-pass, which replaces the DAC's recommended 470 Ω / 2.2 nF output filter.
+  - **Decision (user, 2026-11-29): studio monitor headphones. V_max = 0.15 V rms: R_bottom = 820 Ω gives 2.1 V x 0.0705 = 0.148 V.**
+  - Other ceilings are a change to R27 and R31 only: 3.9 kΩ gives 0.46 V, 220 Ω gives 0.045 V. Studio monitors span roughly 102-118 dB SPL per volt. Manufacturer ratings, quoted from memory and not re-checked: Beyerdynamic DT 770 PRO 250 Ω about 96 dB/mW (about 102 dB/V); Audio-Technica ATH-M50x 38 Ω about 99 dB/mW (about 113 dB/V); Sony MDR-7506 63 Ω about 106 dB/mW (about 118 dB/V). At 0.15 V that gives about 86, 96 and 101 dB SPL at full digital volume. Meditation listening sits far below that, and the ceiling only has to stop a firmware fault from going louder.
+  - If the user names the exact model, the ratio is a BOM-only change (R27, R31).
   - Background, why one ceiling cannot suit the whole 16-300 Ω range (sensitivity spans about 40 dB):
     - **Insensitive example:** the Sennheiser HD 600 (300 Ω) gives 97 dB SPL at 1 V rms (Sennheiser product page). V_max = 0.45 V rms (ratio 0.43) reaches about 90 dB SPL on it.
     - **Sensitive example:** in-ear monitors and earbuds are commonly 110-125 dB SPL/mW at 16-32 Ω (typical figures, not from one source). At 0.45 V they would be 20-30 dB too loud, so the hardware ceiling would no longer protect against a firmware fault.
     - **Low option:** V_max = 0.045 V rms (-20 dB, ratio 0.043) suits sensitive headphones but leaves an HD 600 at about 70 dB SPL.
   - **Firmware** starts at a low volume (-30 dB of its range).
-  - **Amp limit:** the TPA6132A2 delivers 25 mW into 16 Ω (0.63 V rms) and 1.1 V rms into 100 Ω or more, independent of supply voltage (datasheet 6.6). All three options sit below that.
+  - **Amp limit:** the TPA6138A2 swings 3.1 V to -3.05 V at 3.3 V (`tpa6138a2.pdf` p5), about 2.1 V rms, and has a 50 mA current limit. All three options sit far below that.
 - **Volume control** is digital, in the sample stream (32-bit I2S, so there is plenty of headroom at low levels).
-- **Noise:** the DAC gets its own low-noise LDO from 5 V. LED supply and return currents are routed away from the audio area and join ground only at the USB-C input (section 4.7).
+- **Noise:** the DAC's analog and charge-pump supplies and the amp get their own low-noise LDO (LP5907-3.3) from 5 V; the DAC's digital supply is the 3.3 V buck, which also sets its I/O level. The LP5907 allows at most 10 µF on its output (`lp5907.pdf` p6), so the DAC's AVDD and CPVDD get 2.2 µF each instead of the 10 µF in its figure 33; the +3V3A rail totals 7.8 µF. LED supply and return currents are routed away from the audio area and join ground only at the USB-C input (section 4.7).
 
 ### 4.6 Power: USB-C 5 V only
 - **Supply:** a USB-C receptacle with 5.1 kΩ on CC1 and CC2. Any charger or power bank rated 5 V / 2 A or more works. No battery or charger on the board; a power bank gives portability with no extra circuitry.
-- **Protection:** input eFuse (current-limited, low resistance) and TVS; ESD protection on USB D+/D-.
-- **3.3 V rail:** a buck converter (about 2 A class) for the ESP32.
-- **LED rail:** a current-limited load switch (about 1.2 A limit, fault output to a GPIO) from the 5 V input to RJ45 pins 4 and 5.
-- **Source detection:** CC1/CC2 voltages go to ADC pins, so firmware can read the source's advertised current (default, 1.5 A or 3 A) and set the LED power budget to match.
+- **Protection:** SMF5.0A TVS on VBUS, then a TPS259472ARPWR input eFuse (C3662789): OVCSEL open clamps the output at 5.25-6.2 V (5.7 V typical), current limit 2.5 A (1.33 kΩ), UVLO 4.28 V (100k/39k), soft start 4.7 nF. USBLC6-2SC6 on USB D+/D-.
+- **3.3 V rail:** TLV62569DBVR buck (2 A, C141836), 2.2 µH (Sunlord SWPA4020S2R2MT) and 22 µF, the standard LC pair in `tlv62569.pdf` p9 table 4; feedback 453k/100k gives 3.32 V.
+- **LED rail:** the TPS259470A eFuse of section 4.4 from +5V to RJ45 pins 4 and 5.
+- **Source detection:** CC1/CC2 voltages go to ADC pins through 100 kΩ (100 nF at the pin), so firmware can read the source's advertised current (default, 1.5 A or 3 A) and set the LED power budget to match. The resistors matter: before VBUS is up the ESP32 is unpowered, and its clamp diodes would hold CC near 0.6 V, which a source reads as Ra rather than Rd and may never turn VBUS on.
 
 ### 4.7 Fail dark and silent
 If the ESP32 hangs, reboots or is being flashed, the goggles go dark and the headphones go quiet:
 - **LED load switch EN:** 100 kΩ pull-down, so no power to the eyes unless firmware asserts it. SK9822s hold their last frame, so the switch is what turns them off.
-- **TPA6132A2 EN:** pull-down (the rev 1.1 floating-enable lesson).
+- **TPA6138A2 Mute (active low):** pull-down (the rev 1.1 floating-enable lesson).
 - **PCM5102A XSMT:** pull-down (muted).
-- **LED buffer output enable:** pulled to the disabled state, so clock and data never drive the LEDs while their rail is off (no back-powering through the data pins). 10 kΩ pull-downs on clock and data at the main board's RJ45 (the jack board has none).
+- **LED buffer output enable:** pulled to the disabled state, so clock and data never drive the LEDs while their rail is off (no back-powering through the data pins). Firmware enables it only while `LED_PG` (section 4.4) is high, and drops it as soon as `LED_PG` falls. 10 kΩ pull-downs on clock and data at the main board's RJ45 (the jack board has none).
 - **Hang, not just reset:** a hung ESP32 keeps its outputs driven, so the pull-downs alone do not help. The stimulation loop feeds the ESP32's hardware watchdog (RTC watchdog, about 500 ms timeout). If the loop stops, the chip resets, the pins float and the pull-downs take over.
 
 ### 4.8 Controls and feel
@@ -205,25 +217,54 @@ If the ESP32 hangs, reboots or is being flashed, the goggles go dark and the hea
 
 Size about 60 x 45 mm, 4 layers with a solid ground plane. All connectors along one edge: USB-C, RJ45 (8P8C **without** magnetics), 3.5 mm stereo jack. The knob goes through the lid.
 
-Proposed ESP32-S3 pin map. Check it against the module datasheet during capture. Avoid GPIO 26-32 (flash), 33-37 (octal PSRAM on R8 modules), 0/3/45/46 (strapping) and 19/20 (USB).
+The netlist is `rev2/main/netlist.csv`, generated by `rev2/main/gen_netlist.py` (never edited by hand; `tools/check_netlist.py` fails if the two differ). It has one row per pin, 105 parts (100 fitted), with the datasheet page for each part. The ESP32-S3 pin map, checked against `ESP32-S3-WROOM-1.pdf` p11-12 table 3-1 (GPIO 26-32 flash, 33-37 octal PSRAM, 0/3/45/46 straps and 19/20 USB avoided; IO35-37 and the straps IO3/45/46 are left open):
 
-| Function | GPIO | Notes |
+| Function | GPIO (module pin) | Notes |
 |---|---|---|
-| I2S BCK / LRCK / DOUT | 4 / 5 / 6 | to PCM5102A (SCK pin tied to GND: internal PLL) |
-| DAC XSMT | 7 | pull-down |
-| CC1 / CC2 sense | 8 / 9 | ADC1 |
-| VBUS sense | 2 | ADC1; divider from 5 V for the LED power budget (section 4.4) |
-| LED clock / data | 12 / 11 | SPI2 native pins, through a 74AHCT125 (5 V) with 33 Ω series resistors |
-| LED load switch EN | 13 | pull-down |
-| LED plug ID | 1 | ADC1 (ADC2 is unreliable while WiFi runs); 10 kΩ pull-up to 3.3 V; window 1.3-2.0 V = goggles present |
-| LED buffer OE | 16 | pull-up (74AHCT125 OE is active low: pulled up = disabled) |
-| LED load switch fault | 10 | open-drain, pull-up |
-| Amp EN | 15 | pull-down |
-| Encoder A / B / push | 38 / 39 / 40 | |
-| Headphone jack detect | 41 | optional |
-| Status LED | 48 | |
-| UART0 TX/RX | 43 / 44 | test pads only |
-| BOOT, RESET | 0, EN | buttons; EN has 10 kΩ + 1 µF |
+| I2S BCK / LRCK / DOUT | 4 / 5 / 6 (4/5/6) | to PCM5102A; its SCK pin is grounded (internal PLL) |
+| DAC XSMT | 7 (7) | 100k pull-down |
+| CC1 / CC2 sense | 8 / 9 (12/17) | ADC1, through 100 kΩ (section 4.6) |
+| VBUS sense | 2 (38) | ADC1; 100k/47k from +5V (5.5 V reads 1.76 V) |
+| LED clock / data | 12 / 11 (20/19) | SPI2 native pins, through a 74AHCT125 at 5 V with 33 Ω series resistors |
+| LED switch EN | 13 (21) | 100k pull-down |
+| LED plug ID | 1 (39) | ADC1; 10 kΩ pull-up to 3.3 V at the jack, 1 kΩ series, 100 nF |
+| LED buffer OE | 16 (9) | 10k pull-up (74AHCT125 OE is active low: pulled up = disabled) |
+| LED switch fault | 10 (18) | FLT, open-drain, 10k pull-up |
+| LED rail good | 41 (34) | AUXOFF, open-drain, 10k pull-up (section 4.4) |
+| Amp enable | 15 (8) | TPA6138A2 Mute, active low; 100k pull-down |
+| Encoder A / B / push | 38 / 39 / 40 (31/32/33) | 10k pull-ups, 10 nF debounce |
+| Status LED | 48 (25) | red 0603, 1 kΩ (about 1.3 mA, dim) |
+| UART0 TX/RX | 43 / 44 (37/36) | test pads only |
+| BOOT, RESET | 0, EN | buttons; EN has 10 kΩ + 1 µF, IO0 a 10 kΩ pull-up |
+
+Headphone jack detect was dropped: the chosen jack has no switch contact.
+
+**Parts and stock** (JLCPCB parts library, 2026-11-29). Every part is stocked at JLC; none is a `C9900…` listing.
+- **The ESP32 module is a "Standard PCBA only" part, so the main board is a Standard PCBA order** (the Economic question applies to the eye and jack boards only).
+- Through-hole parts assembled by JLC: RJ45 C385834 (99,351) and encoder C255515 (267).
+
+| Ref | Part | LCSC | JLC stock | Type |
+|---|---|---|---|---|
+| U5 | ESP32-S3-WROOM-1-N16R8 | C2913202 | 29,169 | extended, Standard only |
+| J1 | HRO TYPE-C-31-M-12 | C165948 | 387,721 | extended |
+| D1 | SMF5.0A (MDD) | C193402 | 426,427 | extended |
+| U1, U7 | USBLC6-2SC6 | C7519 | 46,730 | extended |
+| U2 | TPS259472ARPWR (input eFuse) | C3662789 | 6,738 | extended |
+| U3 | TPS259470ARPWR (LED switch) | C3662799 | 3,557 | extended |
+| U4 | TLV62569DBVR | C141836 | 423,902 | extended |
+| L1 | Sunlord SWPA4020S2R2MT 2.2 µH | C83423 | 12,032 | extended |
+| U8 | LP5907MFX-3.3/NOPB | C80670 | 4,194 | extended |
+| U9 | PCM5102APWR | C107671 | 6,022 | extended |
+| U10 | TPA6138A2PWR | C183097 | 3,092 | extended |
+| U6 | SN74AHCT125PWR | C36365 | 5,421 | extended |
+| J2 | Ckmtw R-RJ45R08P-A004 | C385834 | 99,351 | extended, THT |
+| J3 | Hroparts PJ-320D-4A (TRRS) | C95562 | 2,933 | extended |
+| SW3 | Alps EC11E18244A5 (36 detents, 18 pulses, push switch) | C255515 | 267 | extended, THT |
+| SW1, SW2 | XKB TS-1187A-B-A-B | C318884 | 603,063 | basic |
+| D2 | KENTO KT-0603R red | C2286 | 8,350,928 | basic |
+| R7, R8 | 34.8 kΩ / 10.1 kΩ 0.1 % (OVLO) | C2692902 / C4353204 | 29,731 / 9,927 | extended |
+
+Other passives are JLC basic parts where one exists, otherwise extended parts with stock above 10,000 (the 1.33 kΩ C423242 has 11,525). The values and C-numbers are in the generator.
 
 ## 6. First-article tests
 

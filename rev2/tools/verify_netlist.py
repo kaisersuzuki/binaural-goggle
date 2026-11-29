@@ -50,6 +50,8 @@ def main():
     bad = 0
     for k, net in sorted(want.items()):
         g = got.get(k)
+        if net == "":                       # empty net in the CSV = no connect
+            net = "N/C"
         if g is None:
             print(f"MISSING on board: {k[0]}.{k[1]} (want {net})"); bad += 1
         elif g != {net}:
