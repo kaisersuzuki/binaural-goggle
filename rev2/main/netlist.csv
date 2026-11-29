@@ -1,346 +1,346 @@
-ref,pin,pin_name,net,value,footprint,lcsc,mpn,dnp,datasheet
-J1,A1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A5,CC1,CC1,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B5,CC2,CC2,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,A8,SBU1,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,B8,SBU2,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-J1,SH,shield,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match
-R1,1,,CC1,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC1, spec 4.6"
-R1,2,,GND,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC1, spec 4.6"
-R2,1,,CC2,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC2, spec 4.6"
-R2,2,,GND,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC2, spec 4.6"
-R40,1,,CC1,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,keeps the unpowered ESP32's clamp diodes off CC
-R40,2,,CC1_ADC,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,keeps the unpowered ESP32's clamp diodes off CC
-C39,1,,CC1_ADC,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-C39,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-R41,1,,CC2,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,
-R41,2,,CC2_ADC,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,
-C40,1,,CC2_ADC,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-C40,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-D1,1,K,VBUS,SMF5.0A,rev2:D_SOD-123FL_MDD,C193402,SMF5.0A,,MDD_SMF5.0A_C193402.pdf p1 band = cathode = pad 1; p2 pad layout
-D1,2,A,GND,SMF5.0A,rev2:D_SOD-123FL_MDD,C193402,SMF5.0A,,MDD_SMF5.0A_C193402.pdf p1 band = cathode = pad 1; p2 pad layout
-U1,1,I/O1,USB_DN,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
-U1,2,GND,GND,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
-U1,3,I/O2,USB_DP,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
-U1,4,I/O2,USB_DP,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
-U1,5,VBUS,VBUS,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
-U1,6,I/O1,USB_DN,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
-C1,1,,VBUS,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,"VBUS bulk, USB limit 10 uF"
-C1,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,"VBUS bulk, USB limit 10 uF"
-U2,1,EN/UVLO,EFI_EN,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,2,OVCSEL,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,3,PG,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,4,PGTH,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,5,IN,VBUS,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,6,OUT,+5V,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,7,DVDT,EFI_DVDT,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,8,GND,GND,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,9,ILM,EFI_ILM,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,10,ITIMER,EFI_ITIMER,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-R3,1,,VBUS,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVLO 1.20 x 139/39 = 4.28 V rising
-R3,2,,EFI_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVLO 1.20 x 139/39 = 4.28 V rising
-R4,1,,EFI_EN,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,
-R4,2,,GND,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,
-R5,1,,EFI_ILM,1.33k,Resistor_SMD:R_0402_1005Metric,C423242,0402WGF1331TCE,,ILIM = 3334 / 1330 = 2.5 A
-R5,2,,GND,1.33k,Resistor_SMD:R_0402_1005Metric,C423242,0402WGF1331TCE,,ILIM = 3334 / 1330 = 2.5 A
-C2,1,,EFI_DVDT,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,slew 2000 / 4700 pF = 0.43 V/ms
-C2,2,,GND,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,slew 2000 / 4700 pF = 0.43 V/ms
-C3,1,,EFI_ITIMER,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: overcurrent blanking
-C3,2,,GND,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: overcurrent blanking
-C4,1,,+5V,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,
-C4,2,,GND,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,
-U3,1,EN/UVLO,LED_EN,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,2,OVLO,LED_OVLO,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,3,AUXOFF,LED_PG,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,4,FLT,LED_FLT_N,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,5,IN,+5V,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,6,OUT,+5V_LED,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,7,DVDT,LED_DVDT,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,8,GND,GND,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,9,ILM,LED_ILM,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-U3,10,ITIMER,LED_ITIMER,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
-R6,1,,LED_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"fail dark, spec 4.7"
-R6,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"fail dark, spec 4.7"
-R7,1,,+5V,34.8k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692902,PTFR0402B34K8P9,,OVLO 1.20 x 44.9/10.1 = 5.33 V; band 5.25-5.45 V (spec 4.4)
-R7,2,,LED_OVLO,34.8k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692902,PTFR0402B34K8P9,,OVLO 1.20 x 44.9/10.1 = 5.33 V; band 5.25-5.45 V (spec 4.4)
-R8,1,,LED_OVLO,10.1k 0.1%,Resistor_SMD:R_0603_1608Metric,C4353204,TNPW060310K1BEEA,,
-R8,2,,GND,10.1k 0.1%,Resistor_SMD:R_0603_1608Metric,C4353204,TNPW060310K1BEEA,,
-C5,1,,LED_OVLO,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,filters hot-plug spikes: hysteresis would hold OVLO off
-C5,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,filters hot-plug spikes: hysteresis would hold OVLO off
-R9,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,open-drain fault pull-up
-R9,2,,LED_FLT_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,open-drain fault pull-up
-R42,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"AUXOFF high = rail on and valid; low on OVLO (FLT is not), p38"
-R42,2,,LED_PG,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"AUXOFF high = rail on and valid; low on OVLO (FLT is not), p38"
-R10,1,,LED_ILM,2.74k,Resistor_SMD:R_0402_1005Metric,C185430,RC0402FR-072K74L,,ILIM = 3334 / 2740 = 1.22 A
-R10,2,,GND,2.74k,Resistor_SMD:R_0402_1005Metric,C185430,RC0402FR-072K74L,,ILIM = 3334 / 2740 = 1.22 A
-C6,1,,LED_DVDT,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,
-C6,2,,GND,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,
-C7,1,,LED_ITIMER,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: blanking for LED current peaks
-C7,2,,GND,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: blanking for LED current peaks
-C8,1,,+5V_LED,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,
-C8,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,
-U4,1,EN,+5V,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
-U4,2,GND,GND,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
-U4,3,SW,BUCK_SW,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
-U4,4,VIN,+5V,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
-U4,5,FB,BUCK_FB,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
-L1,1,,BUCK_SW,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,"Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)"
-L1,2,,+3V3,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,"Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)"
-C9,1,,+5V,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,buck input
-C9,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,buck input
-C10,1,,+3V3,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,buck output
-C10,2,,GND,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,buck output
-R11,1,,+3V3,453k,Resistor_SMD:R_0402_1005Metric,C27009,0402WGF4533TCE,,VOUT = 0.6 x (1 + 453/100) = 3.32 V
-R11,2,,BUCK_FB,453k,Resistor_SMD:R_0402_1005Metric,C27009,0402WGF4533TCE,,VOUT = 0.6 x (1 + 453/100) = 3.32 V
-R12,1,,BUCK_FB,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,
-R12,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,
-C11,1,,+3V3,6.8pF,Capacitor_SMD:C_0402_1005Metric,C189470,CC0402CRNPO9BN6R8,,"feed-forward, tlv62569.pdf p8"
-C11,2,,BUCK_FB,6.8pF,Capacitor_SMD:C_0402_1005Metric,C189470,CC0402CRNPO9BN6R8,,"feed-forward, tlv62569.pdf p8"
-U5,1,GND,GND,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,2,3V3,+3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,3,EN,ESP_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,4,IO4,I2S_BCK,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,5,IO5,I2S_LRCK,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,6,IO6,I2S_DOUT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,7,IO7,DAC_XSMT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,8,IO15,AMP_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,9,IO16,LED_OE_N,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,10,IO17,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,11,IO18,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,12,IO8,CC1_ADC,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,13,IO19,USB_DN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,14,IO20,USB_DP,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,15,IO3,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,16,IO46,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,17,IO9,CC2_ADC,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,18,IO10,LED_FLT_N,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,19,IO11,LED_DAT_3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,20,IO12,LED_CLK_3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,21,IO13,LED_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,22,IO14,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,23,IO21,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,24,IO47,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,25,IO48,STATUS_LED,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,26,IO45,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,27,IO0,BOOT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,28,IO35,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,29,IO36,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,30,IO37,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,31,IO38,ENC_A,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,32,IO39,ENC_B,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,33,IO40,ENC_SW,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,34,IO41,LED_PG,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,35,IO42,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,36,RXD0,UART_RX,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,37,TXD0,UART_TX,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,38,IO2,VBUS_SENSE,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,39,IO1,PLUG_ID,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,40,GND,GND,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-U5,41,EPAD,GND,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open
-C12,1,,+3V3,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,module bulk
-C12,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,module bulk
-C13,1,,+3V3,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,module pin 2
-C13,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,module pin 2
-R13,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"EN RC, spec 5"
-R13,2,,ESP_EN,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"EN RC, spec 5"
-C14,1,,ESP_EN,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,
-C14,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,
-R14,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,
-R14,2,,BOOT,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,
-SW1,1,,ESP_EN,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; RESET"
-SW1,2,,GND,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; RESET"
-SW2,1,,BOOT,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; BOOT"
-SW2,2,,GND,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; BOOT"
-R15,1,,STATUS_LED,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,about 1.3 mA: dim on purpose
-R15,2,,STATUS_LED_A,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,about 1.3 mA: dim on purpose
-D2,1,K,GND,red,LED_SMD:LED_0603_1608Metric,C2286,KT-0603R,,pad 1 cathode
-D2,2,A,STATUS_LED_A,red,LED_SMD:LED_0603_1608Metric,C2286,KT-0603R,,pad 1 cathode
-R16,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.76 V
-R16,2,,VBUS_SENSE,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.76 V
-R17,1,,VBUS_SENSE,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,
-R17,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,
-C15,1,,VBUS_SENSE,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-C15,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-TP1,1,,UART_TX,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad
-TP2,1,,UART_RX,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad
-TP3,1,,GND,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad
-U6,1,1OE,LED_OE_N,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,2,1A,LED_CLK_3V3,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,3,1Y,LED_CLK_BUF,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,4,2OE,LED_OE_N,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,5,2A,LED_DAT_3V3,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,6,2Y,LED_DAT_BUF,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,7,GND,GND,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,8,3Y,,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,9,3A,GND,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,10,3OE,+5V,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,11,4Y,,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,12,4A,GND,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,13,4OE,+5V,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-U6,14,VCC,+5V,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled"
-C16,1,,+5V,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,U6 decoupling
-C16,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,U6 decoupling
-R18,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pulled up = outputs off, spec 4.7"
-R18,2,,LED_OE_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pulled up = outputs off, spec 4.7"
-R19,1,,LED_CLK_BUF,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,series termination
-R19,2,,LED_CLK,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,series termination
-R20,1,,LED_DAT_BUF,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,
-R20,2,,LED_DAT,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,
-R21,1,,LED_CLK,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pull-down at the jack, spec 4.7"
-R21,2,,GND,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pull-down at the jack, spec 4.7"
-R22,1,,LED_DAT,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,
-R22,2,,GND,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,
-U7,1,I/O1,LED_CLK,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD
-U7,2,GND,GND,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD
-U7,3,I/O2,LED_DAT,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD
-U7,4,I/O2,LED_DAT,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD
-U7,5,VBUS,+5V,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD
-U7,6,I/O1,LED_CLK,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD
-J2,1,LED clock,LED_CLK,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,2,GND,GND,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,3,LED data,LED_DAT,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,4,+5V LED,+5V_LED,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,5,+5V LED,+5V_LED,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,6,GND,GND,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,7,GND,GND,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-J2,8,plug ID,PLUG_ID_RJ,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4
-R23,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"ID pull-up; goggles read 1.65 V, spec 4.4"
-R23,2,,PLUG_ID_RJ,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"ID pull-up; goggles read 1.65 V, spec 4.4"
-R24,1,,PLUG_ID_RJ,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,series protection for the ADC pin
-R24,2,,PLUG_ID,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,series protection for the ADC pin
-C17,1,,PLUG_ID,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-C17,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,
-U8,1,IN,+5V,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV)
-U8,2,GND,GND,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV)
-U8,3,EN,+5V,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV)
-U8,4,N/C,,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV)
-U8,5,OUT,+3V3A,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV)
-C18,1,,+5V,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO input
-C18,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO input
-C19,1,,+3V3A,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO output
-C19,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO output
-U9,1,CPVDD,+3V3A,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,2,CAPP,DAC_CAPP,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,3,CPGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,4,CAPM,DAC_CAPM,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,5,VNEG,DAC_VNEG,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,6,OUTL,DAC_L,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,7,OUTR,DAC_R,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,8,AVDD,+3V3A,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,9,AGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,10,DEMP,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,11,FLT,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,12,SCK,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,13,BCK,I2S_BCK,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,14,DIN,I2S_DOUT,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,15,LRCK,I2S_LRCK,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,16,FMT,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,17,XSMT,DAC_XSMT,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,18,LDOO,DAC_LDOO,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,19,DGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-U9,20,DVDD,+3V3,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL"
-C20,1,,DAC_CAPP,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,charge-pump flying cap; 25 V part keeps its value at bias
-C20,2,,DAC_CAPM,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,charge-pump flying cap; 25 V part keeps its value at bias
-C21,1,,DAC_VNEG,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,
-C21,2,,GND,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,
-C22,1,,DAC_LDOO,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,fig 33: 0.1 uF + 10 uF
-C22,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,fig 33: 0.1 uF + 10 uF
-C41,1,,DAC_LDOO,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,
-C41,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,
-C23,1,,+3V3A,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,AVDD
-C23,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,AVDD
-C24,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"AVDD; 2.2 uF not 10 uF: LP5907 COUT max 10 uF (lp5907.pdf p6), +3V3A total 7.8 uF"
-C24,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"AVDD; 2.2 uF not 10 uF: LP5907 COUT max 10 uF (lp5907.pdf p6), +3V3A total 7.8 uF"
-C25,1,,+3V3A,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,CPVDD
-C25,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,CPVDD
-C26,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,CPVDD
-C26,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,CPVDD
-C27,1,,+3V3,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,DVDD
-C27,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,DVDD
-C28,1,,+3V3,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,DVDD
-C28,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,DVDD
-R25,1,,DAC_XSMT,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7"
-R25,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7"
-R26,1,,DAC_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top
-R26,2,,ATT_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top
-R27,1,,ATT_L,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling
-R27,2,,GND,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling
-C29,1,,ATT_L,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz
-C29,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz
-C30,1,,ATT_L,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k"
-C30,2,,AMP_CL,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k"
-R28,1,,AMP_CL,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN
-R28,2,,AMP_INL_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN
-R29,1,,AMP_INL_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1"
-R29,2,,HP_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1"
-R30,1,,DAC_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top
-R30,2,,ATT_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top
-R31,1,,ATT_R,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling
-R31,2,,GND,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling
-C31,1,,ATT_R,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz
-C31,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz
-C32,1,,ATT_R,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k"
-C32,2,,AMP_CR,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k"
-R32,1,,AMP_CR,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN
-R32,2,,AMP_INR_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN
-R33,1,,AMP_INR_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1"
-R33,2,,HP_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1"
-U10,1,+INR,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,2,-INR,AMP_INR_N,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,3,OUTR,HP_R,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,4,GND,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,5,Mute,AMP_EN,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,6,VSS,AMP_VSS,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,7,CN,AMP_CN,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,8,CP,AMP_CP,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,9,VDD,+3V3A,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,10,GND,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,11,UVP,AMP_UVP,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,12,OUTL,HP_L,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,13,-INL,AMP_INL_N,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-U10,14,+INL,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded"
-C33,1,,AMP_CP,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"flying cap, p13"
-C33,2,,AMP_CN,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"flying cap, p13"
-C34,1,,AMP_VSS,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"VSS cap >= flying cap, p13"
-C34,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"VSS cap >= flying cap, p13"
-C35,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"VDD within 5 mm, p14"
-C35,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"VDD within 5 mm, p14"
-R34,1,,AMP_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7"
-R34,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7"
-R35,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies
-R35,2,,AMP_UVP,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies
-R36,1,,AMP_UVP,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,
-R36,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,
-J3,T,tip,HP_L,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
-J3,R1,ring 1,HP_R,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
-J3,R2,ring 2,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
-J3,S,sleeve,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
-SW3,A,A,ENC_A,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
-SW3,B,B,ENC_B,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
-SW3,C,common,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
-SW3,S1,switch,ENC_SW,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
-SW3,S2,switch,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
-SW3,MP,mount,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2
-R37,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
-R37,2,,ENC_A,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
-C36,1,,ENC_A,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
-C36,2,,GND,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
-R38,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
-R38,2,,ENC_B,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
-C37,1,,ENC_B,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
-C37,2,,GND,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
-R39,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
-R39,2,,ENC_SW,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up
-C38,1,,ENC_SW,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
-C38,2,,GND,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us"
+ref,pin,pin_name,net,value,footprint,lcsc,mpn,dnp,datasheet,section
+J1,A1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B1,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B12,GND,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B4,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B9,VBUS,VBUS,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A5,CC1,CC1,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B5,CC2,CC2,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B6,D+,USB_DP,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B7,D-,USB_DN,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,A8,SBU1,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,B8,SBU2,,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+J1,SH,shield,GND,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,,USB-C_TYPE-C-31-M-12_C165948.pdf p1 layout + pin table; KiCad pad names match,USB-C input
+R1,1,,CC1,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC1, spec 4.6",USB-C input
+R1,2,,GND,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC1, spec 4.6",USB-C input
+R2,1,,CC2,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC2, spec 4.6",USB-C input
+R2,2,,GND,5.1k,Resistor_SMD:R_0402_1005Metric,C25905,0402WGF5101TCE,,"sink Rd on CC2, spec 4.6",USB-C input
+R40,1,,CC1,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,keeps the unpowered ESP32's clamp diodes off CC,USB-C input
+R40,2,,CC1_ADC,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,keeps the unpowered ESP32's clamp diodes off CC,USB-C input
+C39,1,,CC1_ADC,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,USB-C input
+C39,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,USB-C input
+R41,1,,CC2,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,,USB-C input
+R41,2,,CC2_ADC,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,,USB-C input
+C40,1,,CC2_ADC,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,USB-C input
+C40,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,USB-C input
+D1,1,K,VBUS,SMF5.0A,rev2:D_SOD-123FL_MDD,C193402,SMF5.0A,,MDD_SMF5.0A_C193402.pdf p1 band = cathode = pad 1; p2 pad layout,USB-C input
+D1,2,A,GND,SMF5.0A,rev2:D_SOD-123FL_MDD,C193402,SMF5.0A,,MDD_SMF5.0A_C193402.pdf p1 band = cathode = pad 1; p2 pad layout,USB-C input
+U1,1,I/O1,USB_DN,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD,USB-C input
+U1,2,GND,GND,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD,USB-C input
+U1,3,I/O2,USB_DP,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD,USB-C input
+U1,4,I/O2,USB_DP,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD,USB-C input
+U1,5,VBUS,VBUS,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD,USB-C input
+U1,6,I/O1,USB_DN,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD,USB-C input
+C1,1,,VBUS,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,"VBUS bulk, USB limit 10 uF",USB-C input
+C1,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,"VBUS bulk, USB limit 10 uF",USB-C input
+U2,1,EN/UVLO,EFI_EN,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,2,OVCSEL,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,3,PG,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,4,PGTH,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,5,IN,VBUS,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,6,OUT,+5V,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,7,DVDT,EFI_DVDT,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,8,GND,GND,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,9,ILM,EFI_ILM,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+U2,10,ITIMER,EFI_ITIMER,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions",input eFuse: VBUS -> +5V
+R3,1,,VBUS,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVLO 1.20 x 139/39 = 4.28 V rising,input eFuse: VBUS -> +5V
+R3,2,,EFI_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVLO 1.20 x 139/39 = 4.28 V rising,input eFuse: VBUS -> +5V
+R4,1,,EFI_EN,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,,input eFuse: VBUS -> +5V
+R4,2,,GND,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,,input eFuse: VBUS -> +5V
+R5,1,,EFI_ILM,1.33k,Resistor_SMD:R_0402_1005Metric,C423242,0402WGF1331TCE,,ILIM = 3334 / 1330 = 2.5 A,input eFuse: VBUS -> +5V
+R5,2,,GND,1.33k,Resistor_SMD:R_0402_1005Metric,C423242,0402WGF1331TCE,,ILIM = 3334 / 1330 = 2.5 A,input eFuse: VBUS -> +5V
+C2,1,,EFI_DVDT,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,slew 2000 / 4700 pF = 0.43 V/ms,input eFuse: VBUS -> +5V
+C2,2,,GND,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,slew 2000 / 4700 pF = 0.43 V/ms,input eFuse: VBUS -> +5V
+C3,1,,EFI_ITIMER,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: overcurrent blanking,input eFuse: VBUS -> +5V
+C3,2,,GND,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: overcurrent blanking,input eFuse: VBUS -> +5V
+C4,1,,+5V,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,,input eFuse: VBUS -> +5V
+C4,2,,GND,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,,input eFuse: VBUS -> +5V
+U3,1,EN/UVLO,LED_EN,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,2,OVLO,LED_OVLO,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,3,AUXOFF,LED_PG,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,4,FLT,LED_FLT_N,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,5,IN,+5V,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,6,OUT,+5V_LED,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,7,DVDT,LED_DVDT,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,8,GND,GND,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,9,ILM,LED_ILM,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+U3,10,ITIMER,LED_ITIMER,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73,"LED rail switch: +5V -> +5V_LED, OVLO"
+R6,1,,LED_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"fail dark, spec 4.7","LED rail switch: +5V -> +5V_LED, OVLO"
+R6,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"fail dark, spec 4.7","LED rail switch: +5V -> +5V_LED, OVLO"
+R7,1,,+5V,34.8k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692902,PTFR0402B34K8P9,,OVLO 1.20 x 44.9/10.1 = 5.33 V; band 5.25-5.45 V (spec 4.4),"LED rail switch: +5V -> +5V_LED, OVLO"
+R7,2,,LED_OVLO,34.8k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692902,PTFR0402B34K8P9,,OVLO 1.20 x 44.9/10.1 = 5.33 V; band 5.25-5.45 V (spec 4.4),"LED rail switch: +5V -> +5V_LED, OVLO"
+R8,1,,LED_OVLO,10.1k 0.1%,Resistor_SMD:R_0603_1608Metric,C4353204,TNPW060310K1BEEA,,,"LED rail switch: +5V -> +5V_LED, OVLO"
+R8,2,,GND,10.1k 0.1%,Resistor_SMD:R_0603_1608Metric,C4353204,TNPW060310K1BEEA,,,"LED rail switch: +5V -> +5V_LED, OVLO"
+C5,1,,LED_OVLO,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,filters hot-plug spikes: hysteresis would hold OVLO off,"LED rail switch: +5V -> +5V_LED, OVLO"
+C5,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,filters hot-plug spikes: hysteresis would hold OVLO off,"LED rail switch: +5V -> +5V_LED, OVLO"
+R9,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,open-drain fault pull-up,"LED rail switch: +5V -> +5V_LED, OVLO"
+R9,2,,LED_FLT_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,open-drain fault pull-up,"LED rail switch: +5V -> +5V_LED, OVLO"
+R42,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"AUXOFF high = rail on and valid; low on OVLO (FLT is not), p38","LED rail switch: +5V -> +5V_LED, OVLO"
+R42,2,,LED_PG,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"AUXOFF high = rail on and valid; low on OVLO (FLT is not), p38","LED rail switch: +5V -> +5V_LED, OVLO"
+R10,1,,LED_ILM,2.74k,Resistor_SMD:R_0402_1005Metric,C185430,RC0402FR-072K74L,,ILIM = 3334 / 2740 = 1.22 A,"LED rail switch: +5V -> +5V_LED, OVLO"
+R10,2,,GND,2.74k,Resistor_SMD:R_0402_1005Metric,C185430,RC0402FR-072K74L,,ILIM = 3334 / 2740 = 1.22 A,"LED rail switch: +5V -> +5V_LED, OVLO"
+C6,1,,LED_DVDT,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,,"LED rail switch: +5V -> +5V_LED, OVLO"
+C6,2,,GND,4.7nF,Capacitor_SMD:C_0402_1005Metric,C1538,0402B472K500NT,,,"LED rail switch: +5V -> +5V_LED, OVLO"
+C7,1,,LED_ITIMER,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: blanking for LED current peaks,"LED rail switch: +5V -> +5V_LED, OVLO"
+C7,2,,GND,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: blanking for LED current peaks,"LED rail switch: +5V -> +5V_LED, OVLO"
+C8,1,,+5V_LED,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,,"LED rail switch: +5V -> +5V_LED, OVLO"
+C8,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,,"LED rail switch: +5V -> +5V_LED, OVLO"
+U4,1,EN,+5V,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4,3.3 V buck
+U4,2,GND,GND,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4,3.3 V buck
+U4,3,SW,BUCK_SW,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4,3.3 V buck
+U4,4,VIN,+5V,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4,3.3 V buck
+U4,5,FB,BUCK_FB,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4,3.3 V buck
+L1,1,,BUCK_SW,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,"Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)",3.3 V buck
+L1,2,,+3V3,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,"Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)",3.3 V buck
+C9,1,,+5V,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,buck input,3.3 V buck
+C9,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,buck input,3.3 V buck
+C10,1,,+3V3,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,buck output,3.3 V buck
+C10,2,,GND,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,buck output,3.3 V buck
+R11,1,,+3V3,453k,Resistor_SMD:R_0402_1005Metric,C27009,0402WGF4533TCE,,VOUT = 0.6 x (1 + 453/100) = 3.32 V,3.3 V buck
+R11,2,,BUCK_FB,453k,Resistor_SMD:R_0402_1005Metric,C27009,0402WGF4533TCE,,VOUT = 0.6 x (1 + 453/100) = 3.32 V,3.3 V buck
+R12,1,,BUCK_FB,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,,3.3 V buck
+R12,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,,3.3 V buck
+C11,1,,+3V3,6.8pF,Capacitor_SMD:C_0402_1005Metric,C189470,CC0402CRNPO9BN6R8,,"feed-forward, tlv62569.pdf p8",3.3 V buck
+C11,2,,BUCK_FB,6.8pF,Capacitor_SMD:C_0402_1005Metric,C189470,CC0402CRNPO9BN6R8,,"feed-forward, tlv62569.pdf p8",3.3 V buck
+U5,1,GND,GND,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,2,3V3,+3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,3,EN,ESP_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,4,IO4,I2S_BCK,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,5,IO5,I2S_LRCK,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,6,IO6,I2S_DOUT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,7,IO7,DAC_XSMT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,8,IO15,AMP_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,9,IO16,LED_OE_N,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,10,IO17,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,11,IO18,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,12,IO8,CC1_ADC,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,13,IO19,USB_DN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,14,IO20,USB_DP,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,15,IO3,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,16,IO46,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,17,IO9,CC2_ADC,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,18,IO10,LED_FLT_N,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,19,IO11,LED_DAT_3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,20,IO12,LED_CLK_3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,21,IO13,LED_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,22,IO14,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,23,IO21,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,24,IO47,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,25,IO48,STATUS_LED,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,26,IO45,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,27,IO0,BOOT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,28,IO35,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,29,IO36,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,30,IO37,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,31,IO38,ENC_A,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,32,IO39,ENC_B,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,33,IO40,ENC_SW,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,34,IO41,LED_PG,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,35,IO42,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,36,RXD0,UART_RX,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,37,TXD0,UART_TX,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,38,IO2,VBUS_SENSE,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,39,IO1,PLUG_ID,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,40,GND,GND,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,41,EPAD,GND,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+C12,1,,+3V3,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,module bulk,ESP32-S3 module
+C12,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,module bulk,ESP32-S3 module
+C13,1,,+3V3,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,module pin 2,ESP32-S3 module
+C13,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,module pin 2,ESP32-S3 module
+R13,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"EN RC, spec 5",ESP32-S3 module
+R13,2,,ESP_EN,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"EN RC, spec 5",ESP32-S3 module
+C14,1,,ESP_EN,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,,ESP32-S3 module
+C14,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,,ESP32-S3 module
+R14,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,,ESP32-S3 module
+R14,2,,BOOT,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,,ESP32-S3 module
+SW1,1,,ESP_EN,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; RESET",ESP32-S3 module
+SW1,2,,GND,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; RESET",ESP32-S3 module
+SW2,1,,BOOT,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; BOOT",ESP32-S3 module
+SW2,2,,GND,TS-1187A-B-A-B,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,TS-1187A-B-A-B,,"2 pads per side, joined; BOOT",ESP32-S3 module
+R15,1,,STATUS_LED,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,about 1.3 mA: dim on purpose,ESP32-S3 module
+R15,2,,STATUS_LED_A,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,about 1.3 mA: dim on purpose,ESP32-S3 module
+D2,1,K,GND,red,LED_SMD:LED_0603_1608Metric,C2286,KT-0603R,,pad 1 cathode,ESP32-S3 module
+D2,2,A,STATUS_LED_A,red,LED_SMD:LED_0603_1608Metric,C2286,KT-0603R,,pad 1 cathode,ESP32-S3 module
+R16,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.76 V,ESP32-S3 module
+R16,2,,VBUS_SENSE,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.76 V,ESP32-S3 module
+R17,1,,VBUS_SENSE,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,ESP32-S3 module
+R17,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,ESP32-S3 module
+C15,1,,VBUS_SENSE,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,ESP32-S3 module
+C15,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,ESP32-S3 module
+TP1,1,,UART_TX,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
+TP2,1,,UART_RX,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
+TP3,1,,GND,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
+U6,1,1OE,LED_OE_N,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,2,1A,LED_CLK_3V3,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,3,1Y,LED_CLK_BUF,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,4,2OE,LED_OE_N,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,5,2A,LED_DAT_3V3,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,6,2Y,LED_DAT_BUF,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,7,GND,GND,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,8,3Y,,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,9,3A,GND,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,10,3OE,+5V,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,11,4Y,,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,12,4A,GND,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,13,4OE,+5V,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+U6,14,VCC,+5V,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
+C16,1,,+5V,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,U6 decoupling,LED clock and data to RJ45
+C16,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,U6 decoupling,LED clock and data to RJ45
+R18,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pulled up = outputs off, spec 4.7",LED clock and data to RJ45
+R18,2,,LED_OE_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pulled up = outputs off, spec 4.7",LED clock and data to RJ45
+R19,1,,LED_CLK_BUF,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,series termination,LED clock and data to RJ45
+R19,2,,LED_CLK,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,series termination,LED clock and data to RJ45
+R20,1,,LED_DAT_BUF,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,,LED clock and data to RJ45
+R20,2,,LED_DAT,33R,Resistor_SMD:R_0402_1005Metric,C25105,0402WGF330JTCE,,,LED clock and data to RJ45
+R21,1,,LED_CLK,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pull-down at the jack, spec 4.7",LED clock and data to RJ45
+R21,2,,GND,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"pull-down at the jack, spec 4.7",LED clock and data to RJ45
+R22,1,,LED_DAT,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,,LED clock and data to RJ45
+R22,2,,GND,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,,LED clock and data to RJ45
+U7,1,I/O1,LED_CLK,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD,LED clock and data to RJ45
+U7,2,GND,GND,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD,LED clock and data to RJ45
+U7,3,I/O2,LED_DAT,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD,LED clock and data to RJ45
+U7,4,I/O2,LED_DAT,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD,LED clock and data to RJ45
+U7,5,VBUS,+5V,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD,LED clock and data to RJ45
+U7,6,I/O1,LED_CLK,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; RJ45 ESD,LED clock and data to RJ45
+J2,1,LED clock,LED_CLK,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,2,GND,GND,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,3,LED data,LED_DAT,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,4,+5V LED,+5V_LED,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,5,+5V LED,+5V_LED,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,6,GND,GND,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,7,GND,GND,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+J2,8,plug ID,PLUG_ID_RJ,R-RJ45R08P-A004,rev2:RJ45_Ckmtw_R-RJ45R08P-A004,C385834,R-RJ45R08P-A004,,RJ45_C385834.pdf; numbering per footprint descr; pin map spec 4.4,LED clock and data to RJ45
+R23,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"ID pull-up; goggles read 1.65 V, spec 4.4",LED clock and data to RJ45
+R23,2,,PLUG_ID_RJ,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"ID pull-up; goggles read 1.65 V, spec 4.4",LED clock and data to RJ45
+R24,1,,PLUG_ID_RJ,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,series protection for the ADC pin,LED clock and data to RJ45
+R24,2,,PLUG_ID,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,series protection for the ADC pin,LED clock and data to RJ45
+C17,1,,PLUG_ID,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,LED clock and data to RJ45
+C17,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,LED clock and data to RJ45
+U8,1,IN,+5V,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV),audio
+U8,2,GND,GND,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV),audio
+U8,3,EN,+5V,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV),audio
+U8,4,N/C,,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV),audio
+U8,5,OUT,+3V3A,LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,C80670,LP5907MFX-3.3/NOPB,,lp5907.pdf p3-4 table 4-2 (DBV),audio
+C18,1,,+5V,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO input,audio
+C18,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO input,audio
+C19,1,,+3V3A,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO output,audio
+C19,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO output,audio
+U9,1,CPVDD,+3V3A,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,2,CAPP,DAC_CAPP,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,3,CPGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,4,CAPM,DAC_CAPM,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,5,VNEG,DAC_VNEG,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,6,OUTL,DAC_L,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,7,OUTR,DAC_R,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,8,AVDD,+3V3A,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,9,AGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,10,DEMP,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,11,FLT,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,12,SCK,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,13,BCK,I2S_BCK,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,14,DIN,I2S_DOUT,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,15,LRCK,I2S_LRCK,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,16,FMT,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,17,XSMT,DAC_XSMT,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,18,LDOO,DAC_LDOO,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,19,DGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,20,DVDD,+3V3,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+C20,1,,DAC_CAPP,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,charge-pump flying cap; 25 V part keeps its value at bias,audio
+C20,2,,DAC_CAPM,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,charge-pump flying cap; 25 V part keeps its value at bias,audio
+C21,1,,DAC_VNEG,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,,audio
+C21,2,,GND,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,,audio
+C22,1,,DAC_LDOO,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,fig 33: 0.1 uF + 10 uF,audio
+C22,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,fig 33: 0.1 uF + 10 uF,audio
+C41,1,,DAC_LDOO,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,,audio
+C41,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,,audio
+C23,1,,+3V3A,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,AVDD,audio
+C23,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,AVDD,audio
+C24,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"AVDD; 2.2 uF not 10 uF: LP5907 COUT max 10 uF (lp5907.pdf p6), +3V3A total 7.8 uF",audio
+C24,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"AVDD; 2.2 uF not 10 uF: LP5907 COUT max 10 uF (lp5907.pdf p6), +3V3A total 7.8 uF",audio
+C25,1,,+3V3A,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,CPVDD,audio
+C25,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,CPVDD,audio
+C26,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,CPVDD,audio
+C26,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,CPVDD,audio
+C27,1,,+3V3,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,DVDD,audio
+C27,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,DVDD,audio
+C28,1,,+3V3,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,DVDD,audio
+C28,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,DVDD,audio
+R25,1,,DAC_XSMT,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
+R25,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
+R26,1,,DAC_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
+R26,2,,ATT_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
+R27,1,,ATT_L,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
+R27,2,,GND,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
+C29,1,,ATT_L,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
+C29,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
+C30,1,,ATT_L,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
+C30,2,,AMP_CL,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
+R28,1,,AMP_CL,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN,audio
+R28,2,,AMP_INL_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN,audio
+R29,1,,AMP_INL_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1",audio
+R29,2,,HP_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1",audio
+R30,1,,DAC_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
+R30,2,,ATT_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
+R31,1,,ATT_R,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
+R31,2,,GND,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
+C31,1,,ATT_R,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
+C31,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
+C32,1,,ATT_R,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
+C32,2,,AMP_CR,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
+R32,1,,AMP_CR,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN,audio
+R32,2,,AMP_INR_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN,audio
+R33,1,,AMP_INR_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1",audio
+R33,2,,HP_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1",audio
+U10,1,+INR,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,2,-INR,AMP_INR_N,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,3,OUTR,HP_R,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,4,GND,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,5,Mute,AMP_EN,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,6,VSS,AMP_VSS,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,7,CN,AMP_CN,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,8,CP,AMP_CP,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,9,VDD,+3V3A,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,10,GND,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,11,UVP,AMP_UVP,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,12,OUTL,HP_L,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,13,-INL,AMP_INL_N,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+U10,14,+INL,GND,TPA6138A2PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C183097,TPA6138A2PWR,,"tpa6138a2.pdf p3 pin functions; p11 table 1; p13; single-ended inverting, + inputs grounded",audio
+C33,1,,AMP_CP,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"flying cap, p13",audio
+C33,2,,AMP_CN,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"flying cap, p13",audio
+C34,1,,AMP_VSS,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"VSS cap >= flying cap, p13",audio
+C34,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,"VSS cap >= flying cap, p13",audio
+C35,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"VDD within 5 mm, p14",audio
+C35,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"VDD within 5 mm, p14",audio
+R34,1,,AMP_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
+R34,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
+R35,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies,audio
+R35,2,,AMP_UVP,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies,audio
+R36,1,,AMP_UVP,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,audio
+R36,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,audio
+J3,T,tip,HP_L,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
+J3,R1,ring 1,HP_R,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
+J3,R2,ring 2,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
+J3,S,sleeve,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
+SW3,A,A,ENC_A,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
+SW3,B,B,ENC_B,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
+SW3,C,common,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
+SW3,S1,switch,ENC_SW,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
+SW3,S2,switch,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
+SW3,MP,mount,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
+R37,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up,knob
+R37,2,,ENC_A,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up,knob
+C36,1,,ENC_A,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us",knob
+C36,2,,GND,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us",knob
+R38,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up,knob
+R38,2,,ENC_B,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up,knob
+C37,1,,ENC_B,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us",knob
+C37,2,,GND,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us",knob
+R39,1,,+3V3,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up,knob
+R39,2,,ENC_SW,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,encoder pull-up,knob
+C38,1,,ENC_SW,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us",knob
+C38,2,,GND,10nF,Capacitor_SMD:C_0402_1005Metric,C15195,CL05B103KB5NNNC,,"debounce, 100 us",knob

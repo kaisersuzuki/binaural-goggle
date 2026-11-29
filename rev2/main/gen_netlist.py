@@ -87,6 +87,12 @@ T = {
 DNP = {"C1n_dnp", "TP"}
 
 rows = []
+SECTION = [""]
+
+
+def section(name):
+    """Start a schematic page: parts that follow are drawn on the page named name."""
+    SECTION[0] = name
 
 
 def part(ref, typ, pins, note=""):
@@ -95,6 +101,7 @@ def part(ref, typ, pins, note=""):
     for pin, v in pins.items():
         name, net = v if isinstance(v, tuple) else ("", v)
         rows.append(dict(ref=ref, pin=str(pin), pin_name=name, net=net, value=value,
+                         section=SECTION[0],
                          footprint=fp, lcsc=lcsc, mpn=mpn,
                          dnp="dnp" if typ in DNP else "",
                          datasheet="; ".join(x for x in (ds, note) if x)))
@@ -105,6 +112,7 @@ def two(ref, typ, a, b, note=""):
 
 
 # ---------------------------------------------------------------- USB-C input
+section("USB-C input")
 part("J1", "USBC", {
     "A1": ("GND", "GND"), "B1": ("GND", "GND"), "A12": ("GND", "GND"), "B12": ("GND", "GND"),
     "A4": ("VBUS", "VBUS"), "B4": ("VBUS", "VBUS"), "A9": ("VBUS", "VBUS"), "B9": ("VBUS", "VBUS"),
@@ -125,6 +133,7 @@ part("U1", "USBLC6", {1: ("I/O1", "USB_DN"), 2: ("GND", "GND"), 3: ("I/O2", "USB
 two("C1", "C10u", "VBUS", "GND", "VBUS bulk, USB limit 10 uF")
 
 # ------------------------------------------------- input eFuse: VBUS -> +5V
+section("input eFuse: VBUS -> +5V")
 part("U2", "EFUSE_IN", {
     1: ("EN/UVLO", "EFI_EN"), 2: ("OVCSEL", ""), 3: ("PG", ""), 4: ("PGTH", ""),
     5: ("IN", "VBUS"), 6: ("OUT", "+5V"), 7: ("DVDT", "EFI_DVDT"), 8: ("GND", "GND"),
@@ -138,6 +147,7 @@ two("C3", "C1n_dnp", "EFI_ITIMER", "GND", "option: overcurrent blanking")
 two("C4", "C22u", "+5V", "GND")
 
 # -------------------------------------- LED rail switch: +5V -> +5V_LED, OVLO
+section("LED rail switch: +5V -> +5V_LED, OVLO")
 part("U3", "EFUSE_LED", {
     1: ("EN/UVLO", "LED_EN"), 2: ("OVLO", "LED_OVLO"), 3: ("AUXOFF", "LED_PG"), 4: ("FLT", "LED_FLT_N"),
     5: ("IN", "+5V"), 6: ("OUT", "+5V_LED"), 7: ("DVDT", "LED_DVDT"), 8: ("GND", "GND"),
@@ -155,6 +165,7 @@ two("C7", "C1n_dnp", "LED_ITIMER", "GND", "option: blanking for LED current peak
 two("C8", "C10u", "+5V_LED", "GND")
 
 # ---------------------------------------------------------- 3.3 V buck
+section("3.3 V buck")
 part("U4", "BUCK", {1: ("EN", "+5V"), 2: ("GND", "GND"), 3: ("SW", "BUCK_SW"),
                     4: ("VIN", "+5V"), 5: ("FB", "BUCK_FB")})
 part("L1", "L2u2", {1: "BUCK_SW", 2: "+3V3"})
@@ -165,6 +176,7 @@ two("R12", "R100k", "BUCK_FB", "GND")
 two("C11", "C6p8", "+3V3", "BUCK_FB", "feed-forward, tlv62569.pdf p8")
 
 # ---------------------------------------------------------- ESP32-S3 module
+section("ESP32-S3 module")
 part("U5", "ESP32", {
     1: ("GND", "GND"), 2: ("3V3", "+3V3"), 3: ("EN", "ESP_EN"),
     4: ("IO4", "I2S_BCK"), 5: ("IO5", "I2S_LRCK"), 6: ("IO6", "I2S_DOUT"), 7: ("IO7", "DAC_XSMT"),
@@ -195,6 +207,7 @@ part("TP2", "TP", {1: "UART_RX"})
 part("TP3", "TP", {1: "GND"})
 
 # ------------------------------------------------- LED clock and data to RJ45
+section("LED clock and data to RJ45")
 part("U6", "BUF", {
     1: ("1OE", "LED_OE_N"), 2: ("1A", "LED_CLK_3V3"), 3: ("1Y", "LED_CLK_BUF"),
     4: ("2OE", "LED_OE_N"), 5: ("2A", "LED_DAT_3V3"), 6: ("2Y", "LED_DAT_BUF"), 7: ("GND", "GND"),
@@ -218,6 +231,7 @@ two("R24", "R1k", "PLUG_ID_RJ", "PLUG_ID", "series protection for the ADC pin")
 two("C17", "C100n", "PLUG_ID", "GND")
 
 # ---------------------------------------------------------------- audio
+section("audio")
 part("U8", "LDO", {1: ("IN", "+5V"), 2: ("GND", "GND"), 3: ("EN", "+5V"), 4: ("N/C", ""),
                    5: ("OUT", "+3V3A")})
 two("C18", "C1u", "+5V", "GND", "LDO input")
@@ -266,13 +280,14 @@ part("J3", "JACK", {"T": ("tip", "HP_L"), "R1": ("ring 1", "HP_R"), "R2": ("ring
                     "S": ("sleeve", "GND")}, "TRRS jack: a TRS plug's sleeve spans R2 and S")
 
 # ---------------------------------------------------------------- knob
+section("knob")
 part("SW3", "ENC", {"A": ("A", "ENC_A"), "B": ("B", "ENC_B"), "C": ("common", "GND"),
                     "S1": ("switch", "ENC_SW"), "S2": ("switch", "GND"), "MP": ("mount", "GND")})
 for r, c, net in (("R37", "C36", "ENC_A"), ("R38", "C37", "ENC_B"), ("R39", "C38", "ENC_SW")):
     two(r, "R10k", "+3V3", net, "encoder pull-up")
     two(c, "C10n", net, "GND", "debounce, 100 us")
 
-COLS = ["ref", "pin", "pin_name", "net", "value", "footprint", "lcsc", "mpn", "dnp", "datasheet"]
+COLS = ["ref", "pin", "pin_name", "net", "value", "footprint", "lcsc", "mpn", "dnp", "datasheet", "section"]
 
 if __name__ == "__main__":
     import sys

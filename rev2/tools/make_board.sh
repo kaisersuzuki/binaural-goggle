@@ -6,6 +6,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 B=${1:?usage: make_board.sh <board>}
 KPY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
+# Netlist sanity, then the schematic drawn from it and checked by kicad-cli's own export + ERC.
+python3 tools/check_netlist.py $B/netlist.csv
+python3 tools/gen_schematic.py $B
+python3 tools/check_schematic.py $B 2>&1 | { grep -v Fontconfig || true; }
 $KPY tools/build_$B.py 2>&1 | { grep -v wxApp || true; }
 python3 tools/autoroute.py $B/build/$B.dsn $B/build/$B.ses
 $KPY tools/build_$B.py --import-ses $B/build/$B.ses 2>&1 | { grep -v wxApp || true; }
