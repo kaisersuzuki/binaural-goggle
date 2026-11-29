@@ -15,7 +15,7 @@ print(f"errors {len(errs)}  warnings {len(v) - len(errs)}  unconnected {len(u)}"
 for (t, s), n in collections.Counter((x["type"], x["severity"]) for x in v).most_common():
     print(f"  {n:4d} {s:8s} {t}")
 seen = collections.Counter()
-for x in errs + [dict(type="unconnected", **y) for y in u]:
+for x in errs + [{**y, "type": "unconnected"} for y in u]:
     seen[x["type"]] += 1
     if seen[x["type"]] <= show:
         items = "; ".join(f"{i['description'][:55]} @({i['pos']['x']:.2f},{i['pos']['y']:.2f})"

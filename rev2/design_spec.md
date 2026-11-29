@@ -266,12 +266,35 @@ Headphone jack detect was dropped: the chosen jack has no switch contact.
 
 Other passives are JLC basic parts where one exists, otherwise extended parts with stock above 10,000 (the 1.33 kΩ C423242 has 11,525). The values and C-numbers are in the generator.
 
+**3.5 mm jack J3 pinout** (step 4, 2026-11-29). The maker's drawing numbers the pads 1-4 and never names tip, ring or sleeve. Mapping: **1 = S, 2 = T, 3 = R1, 4 = R2.** Evidence:
+- **Plug depth (settles pads 2-4).** The drawing puts pads 4/3/2 at 3.20/6.20/10.20 mm behind the body front, so 5.2/8.2/12.2 mm behind the barrel face (the barrel is 2.00 mm). A 14 mm TRRS plug (Same Sky SP-3544 drawing, `rev2/datasheets/SameSky_SP-3544_TRRS_plug.pdf` p2) has the tip at 0-4.8 mm from its end, R1 at 5.5-7.8, R2 at 8.5-10.8 and the sleeve at 11.5-14. With the plug fully in, those pads face plug positions 8.8/5.8/1.8 mm: R2, R1 and tip. The 3.00 mm pitch from pad 4 to pad 3 equals the plug's R2-to-R1 pitch. On pad centres alone, pads 3 and 4 sit only 0.3 mm inside their bands; the order and the pitch are the strong part.
+- **The depth check cannot tell pad 1 from pad 2.** Pad 1, on the far side at 11.30 mm, faces plug position 0.7 mm, also in the tip band. A 1/2 swap would be fatal: HP_L on the sleeve contact, shorted to GND by a TRS plug's sleeve.
+- **The drawing's own schematic settles pad 1.** Contacts 4, 3 and 2 are drawn at increasing distance from the bar of pin 1, and the depth check shows that is their order going in from the mouth. So the bar is the mouth end, and the conductor at the mouth is the sleeve: pad 1 = S. Its leg comes out at the rear. The 3-pole PJ-320D-B drops pin 4 (R2), as expected.
+- **KiCad's footprint** names the pads at the drawing's positions S/T/R1/R2.
+- **Not evidence:** the EasyEDA footprint for C95562 confirms the pad numbers and positions only. A user-made part found by web search (flux.ai) lists 1 = S, 2 = R1, 3 = R2, 4 = T. Its pads 2-4 contradict the depth check, because a tip contact 5 mm inside the mouth would sit on the plug's R2 band.
+- **Stakes:** R2 and S are both GND, so an R2/S swap does nothing, and an L/R swap can be fixed in firmware. Fatal cases: tip on pad 4 (ruled out by depth) or pads 1 and 2 swapped (ruled out by the schematic only). First-article check in section 6: before enabling the amp, continuity from plug tip to HP_L and from sleeve to GND.
+
+**Land pattern.** The geometry is KiCad's footprint, and it matches the drawing exactly: pads 1.2 x 2.5 mm at ±3.25 mm, axial positions 1.60/4.60/8.60/9.70 mm from the front peg, and pegs 7.00 mm apart. One change, in `rev2:Jack_3.5mm_PJ-320D-4A_Horizontal`: the peg holes go from 1.6 to 1.2 mm. The drawing has 0.75 mm pegs and suggests 1.00 mm holes. 1.2 mm is EasyEDA's size, so a peg on the large side still seats. All three sources have the same handedness: looking into the jack, pads 2-4 are on the same side.
+
+**Expected JLC CPL correction for J3: +90°.** EasyEDA has the mouth toward -y and its origin 0.80 mm further into the jack than KiCad's. Confirm in the placement preview.
+
+**eFuse land pattern, U2 and U3 (`rev2:TI_RPW0010A_VQFN-HR-10_2x2mm`, step 4, 2026-11-29).** KiCad has no RPW0010A footprint; its RPU0010A is a different package. Drawn from TI drawing 4225183/A in `TPS25947.pdf`: p73 (land pattern, top view) and p74 (stencil). p72 is the bottom view and was not used for positions.
+- Pads, in KiCad coordinates (y down): 5 (IN) and 6 (OUT) are 0.30 x 2.40 mm at x = -0.25 and +0.25. Pads 2/3 and 9/8 are 0.60 x 0.25 mm at x = ∓0.90, y = ∓0.225. Corner pads 1, 4, 7 and 10 are L-shaped: a 0.60 x 0.30 mm bar centred at y = ∓0.70, plus a 0.25 mm leg at |x| 0.60-0.85 running out to |y| = 1.20. Pin 1 is top left, pads 1-4 run down the left side and 7-10 up the right, as in figure 5-1.
+- Every copper gap is 0.20 mm: 5 to 6, the centre pads to the side pads, and between neighbouring side pads. The solder mask opening is 0.025 mm per side (TI allows at most 0.05), which leaves a 0.15 mm web. JLC's minimum bridge is 0.10 mm (green, 1 oz; capabilities page read 2026-11-29; they now image the mask 1:1). Without that web, a solder bridge from 5 to 6 would bypass the eFuse and nothing would show it.
+- Paste per p74: pads 5 and 6 each get two 0.28 x 1.06 mm apertures (82 %); the corner pads shrink by 0.0075 mm per side (93 %, measured on the deflated polygon; -0.0125 mm would give 89 %); pads 2/3/8/9 get full paste.
+- Second source: EasyEDA's footprint for C3662789 has the same pad numbers and handedness, with pads 2/3/5/6/8/9 within 0.02 mm. Its corner bars sit 0.05 mm further out (y 0.60-0.90); TI's numbers were used.
+- Test: a scratch board with U2, U3 and L1 ran autoroute (the L-pads included), kicad-cli DRC (0/0/0) and `verify_netlist.py` (22 pins = 22 pads; the numberless paste-only pads are ignored). Copper, paste and mask Gerbers were rendered and compared with p73 by eye.
+- **Expected JLC CPL correction: 0°** (EasyEDA also has pin 1 top left).
+
+**Buck inductor L1 (`rev2:L_Sunlord_SWPA4020S`).** From `rev2/datasheets/Sunlord_SWPA4020S_C83423.pdf` p2 (SWPA series, revised 2022-06-01): a = 1.9 mm gap, b = 1.1 mm pad width, c = 3.7 mm pad length, so the pads are 1.1 x 3.7 mm at x = ±1.5 and cover the 0.95 mm body-end terminals. EasyEDA's footprint is larger (1.6 x 3.5 mm at ±1.6). The 2022 PDF lists SWPA4020S2R2**NT** (±30 %, Isat 3.4 A, Irms 1.85 A); LCSC and EasyEDA list C83423 as SWPA4020S2R2**MT** (±20 %). Both have the same body and land pattern. The part is not polarised. **Expected CPL correction: 0°.**
+
 ## 6. First-article tests
 
 There is no breadboard (user decision, 2026-11-29). The first JLC order of 5 main boards and 10 eye boards is the test article, and the design carries margin and option footprints so that fixes are BOM or firmware changes. What the first article must prove, with pass criteria:
 
 | Test | Pass |
 |---|---|
+| Jack J3 pinout, unpowered, before the amp is ever enabled: continuity with a TRS plug inserted | Plug tip to HP_L (U10 pin 12), ring to HP_R (U10 pin 3), sleeve to GND; tip and ring not shorted to GND |
 | Brightness and evenness, eyes closed, real diffuser in the real goggles; direct light vs light bounced off a white cup | Field looks uniform; 10 Hz flicker clearly strong at 50 % of maximum |
 | Heat: LEDs stuck at full white in a closed cup for 10 min | Cup and lens no more than warm to the touch |
 | LED clock and data over the full cut cable | No glitches at 2 MHz; frames clean at 1 kHz |

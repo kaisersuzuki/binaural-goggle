@@ -38,16 +38,16 @@ U1,5,VBUS,VBUS,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6
 U1,6,I/O1,USB_DN,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; USB D+/D- ESD
 C1,1,,VBUS,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,"VBUS bulk, USB limit 10 uF"
 C1,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,"VBUS bulk, USB limit 10 uF"
-U2,1,EN/UVLO,EFI_EN,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,2,OVCSEL,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,3,PG,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,4,PGTH,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,5,IN,VBUS,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,6,OUT,+5V,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,7,DVDT,EFI_DVDT,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,8,GND,GND,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,9,ILM,EFI_ILM,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
-U2,10,ITIMER,EFI_ITIMER,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,1,EN/UVLO,EFI_EN,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,2,OVCSEL,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,3,PG,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,4,PGTH,,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,5,IN,VBUS,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,6,OUT,+5V,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,7,DVDT,EFI_DVDT,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,8,GND,GND,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,9,ILM,EFI_ILM,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
+U2,10,ITIMER,EFI_ITIMER,TPS259472ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662789,TPS259472ARPWR,,"TPS25947.pdf p5-6 table 5-1; ILIM p9 eq 7 p30; land pattern p73; OVCSEL open = 5.7 V clamp (5.25-6.2); PG, PGTH open as in the test conditions"
 R3,1,,VBUS,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVLO 1.20 x 139/39 = 4.28 V rising
 R3,2,,EFI_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVLO 1.20 x 139/39 = 4.28 V rising
 R4,1,,EFI_EN,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,
@@ -60,16 +60,16 @@ C3,1,,EFI_ITIMER,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: overcurrent b
 C3,2,,GND,1nF,Capacitor_SMD:C_0402_1005Metric,,,dnp,option: overcurrent blanking
 C4,1,,+5V,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,
 C4,2,,GND,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,
-U3,1,EN/UVLO,LED_EN,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,2,OVLO,LED_OVLO,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,3,AUXOFF,LED_PG,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,4,FLT,LED_FLT_N,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,5,IN,+5V,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,6,OUT,+5V_LED,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,7,DVDT,LED_DVDT,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,8,GND,GND,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,9,ILM,LED_ILM,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
-U3,10,ITIMER,LED_ITIMER,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2
+U3,1,EN/UVLO,LED_EN,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,2,OVLO,LED_OVLO,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,3,AUXOFF,LED_PG,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,4,FLT,LED_FLT_N,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,5,IN,+5V,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,6,OUT,+5V_LED,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,7,DVDT,LED_DVDT,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,8,GND,GND,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,9,ILM,LED_ILM,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
+U3,10,ITIMER,LED_ITIMER,TPS259470ARPWR,rev2:TI_RPW0010A_VQFN-HR-10_2x2mm,C3662799,TPS259470ARPWR,,TPS25947.pdf p5-6 table 5-1; OVLO p9 p27 eq 2; land pattern p73
 R6,1,,LED_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"fail dark, spec 4.7"
 R6,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"fail dark, spec 4.7"
 R7,1,,+5V,34.8k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692902,PTFR0402B34K8P9,,OVLO 1.20 x 44.9/10.1 = 5.33 V; band 5.25-5.45 V (spec 4.4)
@@ -95,8 +95,8 @@ U4,2,GND,GND,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv6
 U4,3,SW,BUCK_SW,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
 U4,4,VIN,+5V,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
 U4,5,FB,BUCK_FB,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,TLV62569DBVR,,tlv62569.pdf p3 pin functions; VFB p4; LC p9 table 4
-L1,1,,BUCK_SW,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,footprint from maker drawing in step 4
-L1,2,,+3V3,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,footprint from maker drawing in step 4
+L1,1,,BUCK_SW,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,"Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)"
+L1,2,,+3V3,2.2uH,rev2:L_Sunlord_SWPA4020S,C83423,SWPA4020S2R2MT,,"Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)"
 C9,1,,+5V,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,buck input
 C9,2,,GND,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,CL21A106KAYNNNE,,buck input
 C10,1,,+3V3,22uF,Capacitor_SMD:C_0805_2012Metric,C45783,CL21A226MAQNNNE,,buck output
@@ -322,10 +322,10 @@ R35,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x
 R35,2,,AMP_UVP,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies
 R36,1,,AMP_UVP,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,
 R36,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,
-J3,T,tip,HP_L,PJ-320D-4A,Connector_Audio:Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; T/R1/R2/S per KiCad footprint, mapping to drawing pads 1-4 checked in step 4; TRRS jack: a TRS plug's sleeve spans R2 and S"
-J3,R1,ring 1,HP_R,PJ-320D-4A,Connector_Audio:Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; T/R1/R2/S per KiCad footprint, mapping to drawing pads 1-4 checked in step 4; TRRS jack: a TRS plug's sleeve spans R2 and S"
-J3,R2,ring 2,GND,PJ-320D-4A,Connector_Audio:Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; T/R1/R2/S per KiCad footprint, mapping to drawing pads 1-4 checked in step 4; TRRS jack: a TRS plug's sleeve spans R2 and S"
-J3,S,sleeve,GND,PJ-320D-4A,Connector_Audio:Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; T/R1/R2/S per KiCad footprint, mapping to drawing pads 1-4 checked in step 4; TRRS jack: a TRS plug's sleeve spans R2 and S"
+J3,T,tip,HP_L,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
+J3,R1,ring 1,HP_R,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
+J3,R2,ring 2,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
+J3,S,sleeve,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S"
 SW3,A,A,ENC_A,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
 SW3,B,B,ENC_B,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4
 SW3,C,common,GND,EC11E18244A5,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515,EC11E18244A5,,pin names per KiCad footprint; Alps drawing check in step 4

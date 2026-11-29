@@ -50,8 +50,18 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
    - `tools/check_netlist.py <csv>`: one value/footprint/C-number per ref, pin set = footprint pad names, single-pin nets listed, every fitted part has a real C-number, and a generated CSV equals a fresh run of its generator. Planted faults (missing pin row, `C9900` number, hand edit, lonely net) are caught. Eye and jack CSVs pass too.
    - **Not built yet: the schematic PDF** (step 1 note). Plan: one box symbol per part with a global label on every pin, no-connect flags on empty nets, one page per generator section, then `kicad-cli sch export pdf` and `kicad-cli sch export netlist` diffed against the CSV, with a planted fault to prove the diff works.
 4. **Footprints:** check each against the exact part's datasheet drawing (land pattern, pad numbers, pin 1). Highest risk: USB-C, RJ45, 3.5 mm jack, EC11 and SK9822 pad order. Main board items:
-   - **Blocker: 3.5 mm jack J3 (PJ-320D-4A).** The maker's drawing numbers pads 1-4 and never names tip, ring or sleeve; the netlist uses KiCad's pad names T/R1/R2/S. Prove the mapping (contact positions in the drawing, or a second source) before layout: a swap puts an amp output on ground.
-   - To draw: `rev2:TI_RPW0010A_VQFN-HR-10_2x2mm` (TPS25947 HotRod QFN, U2 and U3) and `rev2:L_Sunlord_SWPA4020S` (L1).
+   - ~~**Blocker: 3.5 mm jack J3 (PJ-320D-4A).**~~ Done 2026-11-29: drawing pads 1/2/3/4 = S/T/R1/R2.
+     - Pads 2-4: plug depth against a TRRS plug drawing (Same Sky SP-3544). Pad 1 vs 2: depth can't tell, the drawing's own schematic does; a first-article continuity check is in spec 6. KiCad's names agree. A user-made flux.ai part disagrees on pads 2-4 and fails the depth check. Evidence is in spec 5.
+     - New footprint `rev2:Jack_3.5mm_PJ-320D-4A_Horizontal`: KiCad geometry, which matches the drawing exactly, with the peg holes cut from 1.6 to 1.2 mm (drawing: 0.75 mm pegs, 1.00 mm holes; EasyEDA 1.2).
+     - Expected CPL correction +90° (EasyEDA orientation). `jlc_outputs.py` has no per-part correction table yet; add one when the main board CPL is first written.
+   - **Second source for the remaining parts:** the EasyEDA API answers plain curl (`curl -A curl/8.7.1 "https://easyeda.com/api/products/<C-number>/components?version=6.4.19.5"`); a browser user agent gets a 403. Each footprint's `PAD~` records hold the pad number, position and size, in units of 10 mil.
+   - ~~To draw: `rev2:TI_RPW0010A_VQFN-HR-10_2x2mm` (U2, U3) and `rev2:L_Sunlord_SWPA4020S` (L1).~~ Done 2026-11-29; evidence in spec 5.
+     - Both are written by `tools/gen_footprints.py`: edit the script, not the `.kicad_mod` files.
+     - RPW0010A comes from TI p73/p74. All copper gaps are 0.20 mm; the mask opening is +0.025 mm, leaving a 0.15 mm web (JLC minimum 0.10). Paste is per TI: pads 5/6 at 82 % through numberless paste-only pads, corners at 93 % (measured). EasyEDA agrees on numbering and handedness.
+     - SWPA4020S uses Sunlord's own land pattern (1.1 x 3.7 mm at ±1.5), not EasyEDA's larger one.
+     - A scratch board with U2, U3 and L1 passed autoroute, DRC 0/0/0 and `verify_netlist.py`. That shows paste-only pads don't upset `place()`, the IPC-D-356 check or Freerouting.
+     - Expected CPL corrections: U2, U3 and L1 0°; J3 +90°.
+     - Fixed: `drc_summary.py` crashed (TypeError) instead of printing the list when there were unconnected items. It still exited non-zero, so the gate held.
    - To confirm from drawings: EC11E18244A5 has the push switch (JLC lists it) and pin names A/B/C/S1/S2; SMF5.0A cathode on pad 1; USB-C pad names against the HRO drawing.
 5. **Layout:**
    - Place by partition: power entry, audio, LED, MCU and antenna keep-out.
