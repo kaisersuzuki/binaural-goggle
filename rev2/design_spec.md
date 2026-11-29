@@ -153,10 +153,11 @@ What changed from rev 1.1, and why:
 **Decision (2026-11-29): 5 V on the cable, no 9 V path.** Even the worst case reaches the 4.0 V minimum, only blue dims there, and the firmware's 0.6 A default cap keeps it about 0.1 V higher. A 9 V PD path would add a PD sink, a buck on each eye board and a failure mode that puts 9 V on the LEDs next to the eyes. On a 5 V-only source its eye-board bucks would sit in dropout and do slightly worse than 5 V direct. Margin comes instead from:
 - **Firmware power budget:** the box measures VBUS under load (ADC divider) and knows the cable resistance, so it estimates the far-end voltage and caps LED current to keep it at or above 4.3 V. The default cap is 0.6 A.
 - **Low-resistance parts** on the LED path (eFuse, load switch, wide copper).
-- **Upper limit:** a USB-C source may supply up to 5.5 V. USB PD defines vSafe5V as 4.75-5.5 V, and the USB Type-C specification allows a source's VBUS up to 5.5 V at light loads. Both figures come from secondary sources (a search excerpt of the Type-C R1.4 text and a forum quote of the PD table); the specifications themselves were not opened. The SK9822's only usable limit is VDD 5.3 V (maximum operating). Its absolute-maximum row is garbled ("-0.3~VDD+0.3") and gives no figure, so the design does not count on headroom above 5.3 V. A dark LED string on a 5.5 V charger would exceed it, so **the main board needs an LED-rail limit**. Which kind is an open decision (section 8):
-  - **Cut-off** (load switch or eFuse with overvoltage lockout at about 5.3 V): never above 5.3 V, but the goggles stay dark on a compliant charger that sits at 5.3-5.5 V.
-  - **Clamp or regulator** (low-dropout limit at 5.2-5.3 V): works on every charger, but adds parts, heat at full load and some dropout at the low end.
-  - Firmware also reads VBUS and can refuse LED power above a threshold as a second layer.
+- **Upper limit:** a USB-C source may supply up to 5.5 V. USB PD defines vSafe5V as 4.75-5.5 V, and the USB Type-C specification allows a source's VBUS up to 5.5 V at light loads. Both figures come from secondary sources (a search excerpt of the Type-C R1.4 text and a forum quote of the PD table); the specifications themselves were not opened. The SK9822's only usable limit is VDD 5.3 V (maximum operating). Its absolute-maximum row is garbled ("-0.3~VDD+0.3") and gives no figure, so the design does not count on headroom above 5.3 V. A dark LED string on a 5.5 V charger would exceed it, so **the main board needs an LED-rail limit**.
+  - **Decision (user, 2026-11-29): cut-off**, the simpler option. The LED load switch gets overvoltage lockout at about 5.3 V, so the LEDs never see more. The trade-off: on a charger whose output sits above the trip point, the switch stays open, and the goggles give no light while sound still works. Most chargers sit at 5.0-5.2 V, so this should be rare.
+  - When it happens, the firmware (which reads VBUS) says so on the phone page and blinks the status LED, so a dark session is never a mystery.
+  - Part selection (step 3) picks the trip point with its tolerance so that the lowest trip stays above about 5.25 V; otherwise ordinary 5.2 V chargers could trip it.
+  - Rejected: a clamp or regulator (works on every charger, but more parts and heat at full load).
 
 ### 4.5 Audio: PCM5102A → fixed attenuator → TPA6132A2 → 3.5 mm jack
 - **DAC:** the PCM5102A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).
@@ -164,12 +165,14 @@ What changed from rev 1.1, and why:
 - **Volume ceiling in hardware:** a resistor divider between DAC and amp sets digital full scale to the loudest level ever wanted, so a firmware fault cannot exceed it.
   - V_max is the loudest level ever wanted, in AC volts rms across the headphone.
   - Divider ratio = 2 x V_max / 2.1 V: the amp at -6 dB halves the signal, and 2.1 V rms is the DAC's full scale.
-  - **Open: depends on the headphones (section 8).** One fixed ceiling cannot suit the whole 16-300 Ω range, because sensitivity spans about 40 dB:
+  - **Decision (user, 2026-11-29): studio monitor headphones. V_max = 0.15 V rms, ratio 0.14.** Studio monitors span roughly 102-118 dB SPL per volt. Manufacturer ratings, quoted from memory and not re-checked: Beyerdynamic DT 770 PRO 250 Ω about 96 dB/mW (about 102 dB/V); Audio-Technica ATH-M50x 38 Ω about 99 dB/mW (about 113 dB/V); Sony MDR-7506 63 Ω about 106 dB/mW (about 118 dB/V). At 0.15 V that gives about 86, 96 and 101 dB SPL at full digital volume. Meditation listening sits far below that, and the ceiling only has to stop a firmware fault from going louder.
+  - If the user names the exact model, the ratio is a BOM-only change. The divider has footprints for 0.45 V, 0.15 V and 0.045 V.
+  - Background, why one ceiling cannot suit the whole 16-300 Ω range (sensitivity spans about 40 dB):
     - **Insensitive example:** the Sennheiser HD 600 (300 Ω) gives 97 dB SPL at 1 V rms (Sennheiser product page). V_max = 0.45 V rms (ratio 0.43) reaches about 90 dB SPL on it.
     - **Sensitive example:** in-ear monitors and earbuds are commonly 110-125 dB SPL/mW at 16-32 Ω (typical figures, not from one source). At 0.45 V they would be 20-30 dB too loud, so the hardware ceiling would no longer protect against a firmware fault.
     - **Low option:** V_max = 0.045 V rms (-20 dB, ratio 0.043) suits sensitive headphones but leaves an HD 600 at about 70 dB SPL.
-  - **Design:** the divider gets footprints for both ratios, and the BOM populates one. Until the user answers, the low option is the proposed default. Either way, the firmware starts at a low volume (-30 dB of its range).
-  - **Amp limit:** the TPA6132A2 delivers 25 mW into 16 Ω (0.63 V rms) and 1.1 V rms into 100 Ω or more, independent of supply voltage (datasheet 6.6). Both options sit below that.
+  - **Firmware** starts at a low volume (-30 dB of its range).
+  - **Amp limit:** the TPA6132A2 delivers 25 mW into 16 Ω (0.63 V rms) and 1.1 V rms into 100 Ω or more, independent of supply voltage (datasheet 6.6). All three options sit below that.
 - **Volume control** is digital, in the sample stream (32-bit I2S, so there is plenty of headroom at low levels).
 - **Noise:** the DAC gets its own low-noise LDO from 5 V. LED supply and return currents are routed away from the audio area and join ground only at the USB-C input (section 4.7).
 
@@ -244,10 +247,10 @@ The steps are in `rev2/PLAN.md`: boards drawn by script in KiCad from `rev2/netl
 
 ## 8. Open questions for the user
 
-- **Headphones:** wired headphones you already like? The audio output is sized for 16-300 Ω.
 - **Phone or knob first:** the default is both; the web page is the full control, the knob covers start, pause, volume and brightness.
-- **LED-rail limit (section 4.4):** a cut-off at about 5.3 V (simple, but goggles stay dark on a 5.3-5.5 V charger), or a clamp or regulator (works on every charger, but adds parts and heat)?
-- **Jack board order:** a separate JLC order (its own BOM and CPL; recommended), or panelised with the eye boards? JLC Economic PCBA takes single boards from 10 x 10 mm with no edge rails and assembles through-hole parts. Whether it covers 4-layer boards, and its rule on a connector overhanging the edge, are to be checked on the order page.
-- **Headphones** (above) also set the attenuator ceiling (section 4.5): HD 600-class headphones need the 0.45 V option, earbuds and in-ears the 0.045 V option.
+- **Headphone model** (optional): naming it lets the attenuator ratio be tuned in the BOM (section 4.5).
 
-Settled: generic X400-style goggles for the first article; 1.5 m cable.
+Settled: generic X400-style goggles for the first article; 1.5 m cable. Decided 2026-11-29:
+- LED-rail limit: cut-off (section 4.4).
+- Headphones: studio monitors, V_max 0.15 V (section 4.5).
+- Jack board: its own JLC order with its own BOM and CPL, not panelised with the eye boards. Check on the order page whether JLC Economic PCBA takes 4-layer boards, and its rule for the RJ45 overhanging the edge.
