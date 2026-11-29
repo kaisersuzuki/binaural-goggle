@@ -103,9 +103,14 @@ _FGS(CODE_PROT_OFF);
 #define DEFAULT_BEAT    4.0f
 #define DEFAULT_CARRIER 200.0f
 #define DEFAULT_VOL     30U                 /* percent                    */
-#define AMP_AT_BOOT     1                   /* 0: leave the TPA6132A2 shut
-                                               down until AMP:ON (use this
-                                               if U8 is bypassed)         */
+#define AMP_AT_BOOT     0                   /* 0: leave the TPA6132A2 shut
+                                               down until AMP:ON. Default 0
+                                               on rev 1.1: HPVSS (pin 8) is
+                                               shorted to ground, so the
+                                               charge pump should only run
+                                               while someone is watching.
+                                               Set 1 once U8 is proven or
+                                               repaired.                  */
 #define VOL_RAMP_STEP   2U                  /* percent per control tick   */
 #define FADE_STEP       8U                  /* colour units per tick      */
 

@@ -1,42 +1,62 @@
 # Enclosure
 
-3D-printed ASA case for the controller PCB. Currently at **v7** — pressure-fit lid, no lid screws.
+**Current design: v11**, a ground-up redesign for PCB rev 1.1. Earlier versions (v7 to v10.3) are kept for history only. They used guessed hole positions (±38, ±27) and guessed connector sizes. Do not print them.
 
-## Files
+Source: `scad/enclosure_v11.scad` (OpenSCAD, parametric). STLs: `stl/v11_*.stl`.
 
-| File | Purpose |
-|---|---|
-| `stl/enclosure_body_v7.stl` | Main body — 99 × 79 × 39.5 mm, open top, internal PCB standoffs |
-| `stl/enclosure_lid_v7.stl` | Press-fit lid — 99 × 79 × 11.5 mm |
-| `drawings/insert_drawing_v7.pdf` | Heat-set insert location drawing for JLC3DP order |
+## What it is
 
-## Specs
+- Outside size 93.8 x 111.5 x 40.4 mm (body plus lid).
+- Board geometry comes from the netlist: outline 82.0 x 60.0 mm, 3.2 mm holes. The bottom pair of holes sits 0.51 mm to the right of the top pair.
+- **No inserts, no screws.** The board drops onto four pegs through its mounting holes (each peg sticks 4 mm above the board and runs up inside a lid tube) and clicks under two snap clips on its short edges. To release it, push a clip outward with a fingernail. Four tubes on the lid press on the hole pads, so the board stays put even if a clip breaks.
+- Lid: locating lip with two snap detents. Pry it off at the panel end.
+- 24 mm clearance above the board, enough for Dupont plugs on H3, H4 and H5 and their wires. 10 mm below the board for through-hole leads.
+- Vents over and beside U4/U6, the two regulators.
+- A 40 mm cable bay between the board and the connector wall.
+- **Connector panel plate**: a separate flat part that slides into rails in the +Y wall. Changing a connector means reprinting only the plate (about 15 min). The default plate has three standard keystone openings (left to right from the outside: RJ45 goggle cable, 3.5 mm audio, DC barrel) and a 5 mm LED hole.
 
-- Material: **ASA**, black
-- Process: **FDM** (JLC3DP)
-- Surface finish: **yes** (smoother outer face)
-- Threaded inserts: **4× M3 × 4mm OD × 5mm long**, all in PCB standoffs at (±38, ±27)
-- Lid: pressure-fit, no inserts, no screws
-- Mounting: PCB attaches to body via 4× M3 cap-head screws into the heat-set inserts
+## Parts
 
-## Ordering from JLC3DP
+| File | What | Print orientation |
+|---|---|---|
+| `v11_fit_coupon.stl` | Floor, standoffs, pegs and clips only. **Print first** (short print) and pop the real board on. | flat |
+| `v11_ks_coupon.stl` | Three keystone openings: -0.4 / nominal / +0.4 mm (the notch marks -0.4). Snap a keystone into each. | flat |
+| `v11_body.stl` | Body | opening up |
+| `v11_lid.stl` | Lid | top face down (as exported) |
+| `v11_plate.stl` | Connector panel plate | flat |
 
-1. Upload `enclosure_body_v7.stl` and `enclosure_lid_v7.stl`
-2. For the body only, select:
-   - Material: ASA
-   - Color: Black
-   - Surface finish: Yes
-   - Threaded insert: M3 × 4 × 5, **quantity 4**
-   - Upload `insert_drawing_v7.pdf` for insert locations
-3. For the lid: same material/color/finish, no inserts
+## Printing (QIDI Q2, PETG)
 
-Cost: ~$25–35 per set. Lead time ~5–7 business days.
+0.2 mm layers, 4 walls, 25 % gyroid infill, no supports, brim off. PETG or ASA rather than PLA, because the regulators warm the box. Snap keystones into the plate before sliding it into the body.
 
-## SCAD source (TODO)
+## Adjusting
 
-The `scad/` folder is a placeholder. Brad has the working SCAD source locally — drop `enclosure_v7.scad` here when convenient so the parametric source lives in version control alongside the STLs.
+All sizes are named parameters at the top of the SCAD file. The ones most likely to need a tweak after the coupons:
 
-## History
+| Parameter | Default | If... |
+|---|---|---|
+| `peg_d` | 2.9 | the board will not drop onto the pegs: lower it by 0.1 |
+| `clip_gap` | 0.25 | the board is loose sideways: lower it. Too hard to snap in: raise it |
+| `hook_in` | 0.8 | the clips do not hold firmly: raise it to 1.0 |
+| `ks_w`, `ks_h` | 14.9, 16.3 | use whichever ks_coupon opening fitted |
+| `ks_x`, `led_pos` | | moving connectors on the plate |
 
-- **v1–v6**: iterations during early development (not in repo)
-- **v7** (current): pressure-fit redesign, removed all 4 lid bosses, 4 PCB inserts only
+Export a part:
+```bash
+cd hardware/enclosure/scad
+openscad --export-format binstl -o ../stl/v11_body.stl -D 'part="body"' enclosure_v11.scad
+```
+
+Clearance check: the result must be empty. It tests the enclosure against component keep-outs (with mated Dupont plugs) and rough keystone bodies.
+```bash
+openscad -o /tmp/check.stl -D 'part="check"' enclosure_v11.scad   # expect "Current top level object is empty"
+```
+
+## Harness (no solder on the board)
+
+| From | To | How |
+|---|---|---|
+| H5 (8 pins) | RJ45 keystone | 8 female Dupont jumpers, cut, punched into a toolless keystone, H5 pin n to keystone position n (any straight-through patch cable then carries pin n to the goggles) |
+| H4 (GND, R, L) | 3.5 mm keystone | Dupont jumpers to a screw-terminal 3.5 mm keystone. Amplifier option A: 220 µF in series with L and R, + toward the board |
+| CN1 (JST-XH 2P) | DC keystone | pre-crimped XH pigtail to a screw-terminal 5.5 x 2.1 keystone. **CN1 pin 1 is ground** |
+| H2 (status LED) | 5 mm LED in the plate | female Dupont jumpers on the LED legs, long leg (anode) to H2 pin 1 |

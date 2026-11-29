@@ -27,7 +27,7 @@ Near the top of `dspic_firmware.c`:
 #define DEFAULT_BEAT    4.0f     /* Hz */
 #define DEFAULT_CARRIER 200.0f   /* Hz */
 #define DEFAULT_VOL     30U      /* percent */
-#define AMP_AT_BOOT     1        /* 0 if the TPA6132A2 is bypassed */
+#define AMP_AT_BOOT     0        /* 1 once U8 is proven or repaired (rev 1.1 HPVSS fault) */
 ```
 
 Everything else is set at run time; see [`docs/uart_protocol.md`](../../docs/uart_protocol.md).

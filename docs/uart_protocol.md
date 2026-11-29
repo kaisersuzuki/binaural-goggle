@@ -27,7 +27,7 @@ All ASCII, upper case, terminated by `\n`. Maximum 38 characters.
 | `BEAT:<hz>` | 0.5 to 40.0 | `OK:BEAT` | Beat rate. Ramps over 3 s. Ends any sequencer event in progress. |
 | `CARRIER:<hz>` | 40 to 1000 | `OK:CARRIER` | Left-ear tone. Right ear is carrier + beat. |
 | `VOL:<n>` | 0 to 100 | `OK:VOL` | Volume in percent, 0.48 dB per step, ramped. 0 is silence. |
-| `AMP:ON` / `AMP:OFF` | | `OK:AMP` | Headphone amplifier enable. ON restarts from silence and ramps up. |
+| `AMP:ON` / `AMP:OFF` | | `OK:AMP` | Headphone amplifier enable. ON restarts from silence and ramps up. Off after power-up unless the firmware is built with `AMP_AT_BOOT 1`. |
 | `RGB_A:<r>,<g>,<b>` | 0 to 255 each | `OK:RGB_A` | Eye A colour (fades). |
 | `RGB_B:<r>,<g>,<b>` | 0 to 255 each | `OK:RGB_B` | Eye B colour. |
 | `RGB_AB:<r>,<g>,<b>` | 0 to 255 each | `OK:RGB_AB` | Both eyes. |

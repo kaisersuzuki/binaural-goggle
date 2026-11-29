@@ -79,7 +79,9 @@ int main(void)
     init_gpio(); init_timer3(); pot_home();
     publish_oscillators(); publish_duty(); seq_rearm();
     init_uart1(); init_pwm();
-    amp_enable(1);
+    amp_enable(AMP_AT_BOOT);
+    CHECK(AMP_AT_BOOT || !LATBbits.LATB10, "amp EN must stay low at boot");
+    amp_enable(1);                      /* rest of the test runs with the amp on */
     CHECK(PR2 == 319, "PR2=%u", PR2);
     CHECK(U1BRG == 64, "U1BRG=%u", U1BRG);
     CHECK((TRISF & 0x0008) != 0, "U1TX pin must start as an input");

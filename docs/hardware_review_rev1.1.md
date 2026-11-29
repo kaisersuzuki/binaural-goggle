@@ -6,7 +6,7 @@ Reviewed 2026-11-15 against the files JLCPCB built from:
 
 ## Verdict
 
-**The board will not work as it is, with any firmware.** Five things have to be fixed by hand on the board. Four of them are easy soldering jobs; the fifth (the headphone amplifier) is not, and has a workaround.
+**The board will not work as it is, with any firmware.** (See the 2026-11-29 update below for a route that needs no soldering on the board except for the lights.) Five things have to be fixed by hand on the board. Four of them are easy soldering jobs; the fifth (the headphone amplifier) is not, and has a workaround.
 
 **The v2.2 firmware could not have worked on this board either.** The ESP32 build targeted the wrong chip, the dsPIC used a UART whose pins are not connected, and the link between the two is wired transmit-to-transmit. Both firmwares have been rewritten as v3.0 for the board as it really is.
 
@@ -15,6 +15,63 @@ With the four easy fixes and v3.0 firmware, WiFi, the web page, the dsPIC link a
 Nothing here has been tested on hardware. The findings come from the design files and datasheets; the firmware has been compiled (ESP32) and logic-tested on a PC (dsPIC), see "What was verified" at the end.
 
 Step-by-step instructions are in [`bringup_checklist.md`](bringup_checklist.md).
+
+---
+
+## Update 2026-11-29: getting it working without soldering on the board
+
+Goal: finish the build with no soldering on the PCB. This update re-checked the netlist pin by pin against the datasheets and against photos of the real board.
+
+### What works without solder
+
+| Function | Solder-free? | Condition | If not |
+|---|---|---|---|
+| WiFi and web page | **Yes** | Cut U5 pin 4 (a cut, not a joint). Flash the ESP32 *before* the cut; until then it always starts in download mode. | — |
+| ESP32 to dsPIC link | **Yes** | A plug-in 10 kΩ pull-up on MCLR (H1 socket 1 to 3V3; see the map). Both MCUs run v3.0. | — |
+| Lights | **No, as built** | R1-R3 and R16-R18 are **1.2 MΩ**: LCSC C22766, confirmed in the JLCPCB catalogue on 2026-11-29. The LEDs get about 3 µA. | (a) Solder a 100 Ω on top of each of the six. (b) Solder-free: bridge each resistor with conductive silver epoxy, and put a 100 Ω resistor in series with every LED wire in the goggle harness. Without the harness resistors the LED current is unlimited. Watch for epoxy smear between pads. |
+| Sound | **Experimental** | Option A (section 5): 220 µF in series with OUTL and OUTR in the harness. Turn the amp on only while watching it. | Options B and C both need soldering. |
+
+Two more conditions on the lights, whichever fix is used:
+- U2 and U15 (74HC14) are soldered, not socketed. If a colour never switches because of the threshold problem in item 16, swapping to 74HCT14 needs a soldering iron.
+- The goggle LEDs must be common-anode (item 4). Goggles wired to the old README (common-cathode) will not light.
+
+### Verified today
+
+| Check | Source | Result |
+|---|---|---|
+| dsPIC30F4013 PDIP-40 pinout against every U1 net | Datasheet DS70138C pin diagram | All match: VDD 11/21/32, VSS 12/20/31, AVDD 40, AVSS 39, OSC 13/14, PGC/PGD 8/9, U1TX/U1RX 25/26, OC1/OC2 34/33, LEDs RB4-RB9 (6-10, 38), pot RB2/RB3/RF6 (4, 5, 24), amp EN RB10 (37) |
+| ESP32-S3-WROOM-1 pins | Espressif module datasheet | IO0 = 27, RXD0 = 36, TXD0 = 37 as the netlist says. GPIO45 and GPIO46 (straps) are unconnected, so they take their safe defaults |
+| MAX8212 pinout | Analog Devices datasheet | Pin 4 OUT, pin 5 GND. The output turns on (pulls low) when THRESH is above 1.15 V. Finding 1 stands |
+| TPA6132A2 pinout | TI SLOS597 rev B | Pin 8 HPVSS (needs 1 µF to GND) is wired to GND: finding 5 stands. The signal drives INL+/INR+ with INL-/INR- grounded. That is a valid differential connection; it only inverts phase. G0 high (R13 to 5V), G1 low (R14 to GND) |
+| LED drive chain | Netlist and firmware | dsPIC pin, 1 kΩ, two 74HC14 gates in series (non-inverting), 1 kΩ, NPN, 1.2 MΩ, H5. Firmware sets a LATB bit to light an LED: polarity is correct. Channel order matches H5 |
+| dsPIC MCLR disable bit | dsPIC30F programming spec DS70102K | MCLREN exists on the 4013. **Not used**: the firmware drives PGC/PGD as LED outputs, and ICSP entry with MCLR disabled was not confirmed. Use the plug-in 10 kΩ instead |
+| Real board population (photos) | | H1 is the female 2x3. Headers, CN1 (JST-XH) and the dsPIC socket (two 1x20 female strips) are fitted, so every off-board connection plugs in |
+
+### Firmware change
+
+`AMP_AT_BOOT` is now **0**. Once the dsPIC firmware is running, it holds the TPA6132A2 shut down until `AMP:ON`. With HPVSS shorted, the charge pump should only run while someone is watching. Before, it would have started unattended at the first dsPIC power-up.
+
+That only covers the time the firmware is running. U8's EN pin (net RB10) has no pull-down on the board, and the datasheet gives it only a 1 µA input current and a 1.3 V turn-on threshold. **Whenever no programmed dsPIC is driving it, EN floats and the amplifier may switch on.** That means the socket is empty, a blank chip is fitted, or the chip is being programmed. Solder-free cover: while the socket is empty, push a short wire link into dsPIC socket positions 37 (RB10) and 39 (AVSS, ground). Remove it before inserting the chip. During programming, keep an eye on U8's temperature.
+
+### Watch items at first power-up
+
+- **Regulator stability.** U4 (AMS1117-5.0) and U6 (LD1117AG-3.3) each have one 10 µF 0603 ceramic on the output, 10 V rated, so roughly half of that remains at bias. AMS1117 datasheets usually call for 22 µF tantalum for guaranteed stability; this part's datasheet was not re-read for this update. Signs of oscillation: a reading that wanders, or a regulator warm with nothing connected. Remedy without solder: a 22-47 µF electrolytic across 5 V and GND in the goggle harness (H5 pins 4 and 5). There is no solder-free point for a capacitor on 3V3 that does not clash with the plug-ins below.
+- **dsPIC decoupling** (item 13), solder-free and partial: run the MCLR pull-up to H3 pin 2 instead of H1 socket 3 (see the map). That frees H1 sockets 3 (3V3) and 5 (GND) for a plug-in 100 nF ceramic. H1 is close to the chip's pin 20/21 supply pair; the other three pairs stay without a capacitor.
+- **Heat.** About 1.7 W across U4 and U6 at 9 V. Use 7.5 V.
+
+### Plug-in map (each pin used once)
+
+Board orientation: H4 (HEADPHONES) at the top edge, CN1 on the left edge.
+
+| Header | Where | Pins | Connect |
+|---|---|---|---|
+| CN1 (JST-XH 2P) | left edge, upper | pin 1 GND = lower pin (toward H2); pin 2 + = upper pin | 7.5 V regulated supply. **No reverse protection**: pigtail wire colours are not standard, so check with a meter |
+| H2 (2-pin) | left edge, below CN1 | pin 1 = upper (+, 1.2 kΩ from VIN); pin 2 = lower (GND) | 5 mm LED: long leg to pin 1 |
+| H1 (2x3 female) | bottom-right corner | outer column, from the board edge inward: 1 MCLR, 3 3V3, 5 GND; inner column: 2 PGD, 4 PGC, 6 n/c | 10 kΩ: one leg into socket 1; the other leg into the end of a female-female jumper that goes to H3 pin 2. 100 nF ceramic into sockets 3 and 5. Pull both while the PICkit is connected, then refit |
+| H3 (1x6) | right edge, top | from the H5 end: 1 GND, 2 3V3, 3 EN, 4 IO0, 5 TX0, 6 RX0 | pin 2: the jumper from the 10 kΩ. 1 µF from pin 1 to pin 3: two female-female jumpers, one on each pin, with the capacitor legs pushed into their free ends. Remove all three while the USB-UART adapter is on H3 |
+| dsPIC socket | centre | positions 37 (RB10) and 39 (GND) | wire link while the socket is empty only (keeps U8 off) |
+| H4 (1x3) | top edge | from the left: 1 GND, 2 OUTR, 3 OUTL | headphone jack; option A capacitors in OUTR and OUTL, + toward the board |
+| H5 (1x8) | right edge, below H3 | from the H1 end: 1 A-red, 2 A-green, 3 A-blue, 4 +5 V, 5 GND, 6 B-red, 7 B-green, 8 B-blue | goggle cable (common-anode LEDs) |
 
 ---
 
