@@ -39,7 +39,7 @@ Sources:
 ## 3. Architecture
 
 ```
-USB-C 5 V ──┬── input protection ──┬── LED load switch ── RJ45 ══ slim Cat6 ══ eye board L ── eye board R
+USB-C 5 V ──┬── input protection ──┬── LED load switch ── RJ45 ══ Cat6 patch ══ jack board ── eye L ── eye R
             │                      │   (EN pulled down)    (plug ID)            7x RGB          7x RGB
             │                      ├── 3.3 V buck ── ESP32-S3 (WiFi, web UI, audio + light engine)
             │                      │                   │ I2S         │ SPI (clock + data, via 5 V buffer)
@@ -85,18 +85,24 @@ What changed from rev 1.1, and why:
   - **Heat:** firmware limits the *average* power per eye (default 1 W) to keep the eye cups cool, and the pods are vented. The first article confirms the figure.
 
 ### 4.3 Eye boards
-- Round PCB, 34 mm, 4 layers (signals, GND plane, +5V plane, cable pads), 1.6 mm FR-4. 34 mm is the smallest that clears the edge connectors around a 7.6 mm-pitch LED cluster.
+- Round PCB, 34 mm, 4 layers (signals, GND plane, +5V plane, signals), 1.6 mm FR-4. 34 mm is the smallest that clears the edge connectors around a 7.6 mm-pitch LED cluster.
   - 7x SK9822, 100 nF per LED, 10 µF at the input.
-  - Eight solder pads on the back for the box cable (one per conductor, numbered as the RJ45 pins). Strain relief is a clamp in the printed pod, not a PCB slot.
   - 0 Ω links in the clock and data inputs, plus unfitted footprints for an RC termination on each (100 Ω + 100 pF), so ringing on the long cable can be fixed in the BOM.
-  - Two 4-pin JST-SH connectors (5V, GND, clock, data): **IN** in parallel with the cable pads, and **OUT** from the last LED's clock and data outputs.
-- **One board design, fitted identically for both eyes.** The left board takes the box cable on its pads and drives the right board from its OUT connector through a pre-made JST-SH 4-pin cable. The right board takes that cable on its IN connector, its pads stay empty and its OUT connector is unused. Fitting every part on every board keeps one BOM and one JLC order.
-- Soldering the box cable to the left board is the only soldering in the whole build, and it is at the goggles, which you asked for.
-- Plug ID: a 10 kΩ resistor from the ID pad to GND (section 4.4). On the right board the ID pad is unconnected, so its resistor does nothing.
+  - Two 4-pin JST-SH connectors (5V, GND, clock, data): **IN** to the first LED, and **OUT** from the last LED's clock and data outputs.
+- **One board design for both eyes.** Chain: jack board OUT → left eye IN, left eye OUT → right eye IN, using pre-made JST-SH 4-pin cables wired pin 1 to pin 1. The right eye's OUT is unused.
+
+### 4.3a Jack board (goggle end)
+- **No soldering anywhere in the build** (user decision, 2026-11-29): the box cable is an ordinary slim Cat6 patch cable with a plug on each end, so it is also replaceable off the shelf.
+- A small board that clips to the goggle frame or strap at the temple, so the eye pods stay small and light. It carries:
+  - RJ45 jack (8P8C, no magnetics, no LEDs). Candidate: Ckmtw R-RJ45R08P-A004, LCSC C385834, right-angle through-hole, about 99,000 in stock (2026-11-29). Footprint to be checked against its drawing.
+  - 10 kΩ from pin 8 (ID) to GND: the plug ID (section 4.4).
+  - 10 µF bulk capacitor, and an ESD array (USBLC6-2SC6, C7519) on clock, data and +5V, because this end is handled while unplugged.
+  - JST-SH 4-pin OUT to the left eye, and two M2 mounting holes.
+- The extra JST hop adds about 0.07 V of drop at full white (two 28-30 AWG wires, about 15 cm).
 - **Optics:** each board sits at the back of a 3D-printed eye cup. A diffuser (opal acrylic disc or thin white print) about 10-15 mm in front of the LEDs gives a uniform field. A divider between the cups keeps the eyes separate for alternating modes. Cups are designed with the enclosure, around the real boards and the X400-style goggles; the diffuser distance is tuned on the first article with printed spacers.
 
 ### 4.4 Goggle cable: slim Cat6 patch cable, RJ45 at the box
-- **Construction:** cut a pure-copper slim Cat6 patch cable (28 AWG, about 3.8 mm thick). The factory RJ45 plug stays on the box end, so there is no crimping. The cut end is soldered to the left eye board.
+- **Construction:** a stock pure-copper slim Cat6 patch cable (28 AWG, about 3.8 mm thick), plugs on both ends, uncut: box jack to jack board.
 - **Why RJ45:** it latches, survives thousands of insertions, is safe to hot-plug, cables are cheap in any length, and four twisted pairs keep the LED clock clean.
 - **Rejected:**
   - USB-C carrying non-USB signals is a hazard when someone plugs a phone into it.
@@ -129,18 +135,19 @@ What changed from rev 1.1, and why:
 | USB-C cable from charger (at 1.1 A) | 0.15-0.35 V |
 | Input eFuse and LED load switch (about 50 mΩ each) | about 0.1 V |
 | 1.5 m slim cable, 2 supply and 3 return conductors (28 AWG, 0.27 Ω loop) | about 0.2 V |
+| JST-SH link from jack board to left eye (0.73 A) | about 0.07 V |
 | JST-SH link from left to right eye (0.36 A) | about 0.03 V |
-| **Total** | **0.5-0.7 V** |
+| **Total** | **0.55-0.75 V** |
 
 | Source voltage | Far eye at full white |
 |---|---|
 | 5.05 V (typical charger) | about 4.6 V |
-| 4.75 V (USB minimum) with a poor cable | about 4.1 V |
+| 4.75 V (USB minimum) with a poor cable | about 4.0 V |
 
-**Decision (2026-11-29): 5 V on the cable, no 9 V path.** Even the worst case stays above the 4.0 V minimum, and only blue dims slightly there. A 9 V PD path would add a PD sink, a buck on each eye board and a failure mode that puts 9 V on the LEDs next to the eyes. On a 5 V-only source its eye-board bucks would sit in dropout and do slightly worse than 5 V direct. Margin comes instead from:
+**Decision (2026-11-29): 5 V on the cable, no 9 V path.** Even the worst case reaches the 4.0 V minimum, only blue dims there, and the firmware's 0.6 A default cap keeps it about 0.1 V higher. A 9 V PD path would add a PD sink, a buck on each eye board and a failure mode that puts 9 V on the LEDs next to the eyes. On a 5 V-only source its eye-board bucks would sit in dropout and do slightly worse than 5 V direct. Margin comes instead from:
 - **Firmware power budget:** the box measures VBUS under load (ADC divider) and knows the cable resistance, so it estimates the far-end voltage and caps LED current to keep it at or above 4.3 V. The default cap is 0.6 A.
 - **Low-resistance parts** on the LED path (eFuse, load switch, wide copper).
-- **Upper limit:** VDD max is 5.3 V. USB sources stay under 5.25 V, and cable drop only lowers the voltage at the LEDs.
+- **Upper limit (open):** VDD max is 5.3 V. USB 2.0 allows up to 5.25 V, but USB Type-C vSafe5V is believed to allow up to 5.5 V; verify the figure. If it is 5.5 V, a dark LED string could see more than 5.3 V, and the box needs an LED-rail limit (a load switch with overvoltage cut-off, or a low-dropout clamp) in the main-board design.
 
 ### 4.5 Audio: PCM5102A → fixed attenuator → TPA6132A2 → 3.5 mm jack
 - **DAC:** the PCM5102A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).

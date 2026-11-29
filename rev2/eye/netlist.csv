@@ -1,12 +1,4 @@
 ref,pin,pin_name,net,value,footprint,lcsc,mpn,dnp,datasheet
-W1,1,CLK,CLK_IN,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,2,GND,GND,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,3,DATA,DAT_IN,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,4,+5V,+5V,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,5,+5V,+5V,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,6,GND,GND,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,7,GND,GND,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
-W1,8,ID,ID,CablePads_8,rev2:CablePads_8,,,nofit,spec 4.4
 J1,1,GND,GND,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,
 J1,2,CLK,CLK_IN,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,
 J1,3,DATA,DAT_IN,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,
@@ -21,8 +13,6 @@ R2,1,,CLK_IN,0R,Resistor_SMD:R_0402_1005Metric,C17168,0402WGF0000TCE,,
 R2,2,,CLK_D1,0R,Resistor_SMD:R_0402_1005Metric,C17168,0402WGF0000TCE,,
 R3,1,,DAT_IN,0R,Resistor_SMD:R_0402_1005Metric,C17168,0402WGF0000TCE,,
 R3,2,,DAT_D1,0R,Resistor_SMD:R_0402_1005Metric,C17168,0402WGF0000TCE,,
-R1,1,,ID,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,
-R1,2,,GND,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,
 R4,1,,CLK_IN,100R,Resistor_SMD:R_0402_1005Metric,,,dnp,
 R4,2,,TERM_CK,100R,Resistor_SMD:R_0402_1005Metric,,,dnp,
 C9,1,,TERM_CK,100pF,Capacitor_SMD:C_0402_1005Metric,,,dnp,

@@ -165,6 +165,18 @@ class Board:
     def fill_zones(self):
         pcbnew.ZONE_FILLER(self.b).Fill(self.b.Zones())
 
+    def text(self, s, x, y, size=1.0, back=False):
+        t = pcbnew.PCB_TEXT(self.b)
+        t.SetText(s)
+        t.SetPosition(pt(x, y))
+        t.SetLayer(pcbnew.B_SilkS if back else pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(0.15))
+        if back:
+            t.SetMirrored(True)
+        self.b.Add(t)
+        return t
+
     def hide_silk_refs(self):
         for fp in self.fps.values():
             fp.Reference().SetVisible(False)

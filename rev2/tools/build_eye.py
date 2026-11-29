@@ -65,13 +65,12 @@ def stage1():
     place("C9", CX + 5.6, CY - 12.95, 90)
     place("R5", CX + 6.7, CY - 11.0, 90)
     place("C10", CX + 6.7, CY - 12.95, 90)
-    # Bulk cap and plug-ID resistor at the right edge.
-    place("C8", CX + 13.2, CY - 2.5, 90)
-    place("R1", CX + 13.2, CY + 2.5, 90)
-
-    # Cable pads on the back, in a column at the left edge.
-    place("W1", CX - 13.2, CY, 90, bottom=True)
+    # Bulk cap at the right edge.
+    place("C8", CX + 13.2, CY, 90)
     bd.hide_silk_refs()
+    bd.text("IN", CX - 6.0, CY - 14.2)
+    bd.text("OUT", CX + 6.3, CY + 14.2)
+    bd.text("EYE r2", CX, CY, back=True)
 
     unplaced = set(parts) - placed
     if unplaced:

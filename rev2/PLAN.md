@@ -20,8 +20,14 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
    - **Pipeline failure lesson:** a crashed build step inside a shell pipe went unnoticed and DRC ran on a stale board. All scripts now run with `set -euo pipefail`.
    - **Schematic PDF:** to be generated from `netlist.csv` as a KiCad schematic with a net label on every pin (no wires). kicad-cli then exports the PDF and also its own netlist, which gives a third cross-check. Not built yet; do it with step 3.
    - **CPL rotation:** JLC's zero orientation for the SK9822 (C2829089) and the JST SM04B are unknown. Check pin 1 against the chamfer, and the connector openings, in JLC's placement preview, and correct the rotation in `jlc_outputs.py` if needed.
-   - **Eye board result:** 34 mm round, 4 layers (L2 GND, L3 +5V), single-sided assembly. All 7 LEDs share one orientation; the chain runs row by row. DRC: 0 errors, 0 unconnected, 2 silk-at-edge warnings. The JST jumper cable between the eyes must be pin 1 to pin 1.
+   - **Eye board result:** 34 mm round, 4 layers (L2 GND, L3 +5V), single-sided assembly, JST IN and OUT only. All 7 LEDs share one orientation; the chain runs row by row. DRC: 0 errors, 0 warnings, 0 unconnected. JST jumper cables must be pin 1 to pin 1.
+   - **Gerber check:** the zip parsed with gerbonara has all 11 layers, the outline and 38 drills at 0.3 mm. The inner planes are filled, with clearance rings only around foreign-net vias.
+   - **One entry point:** `rev2/tools/make_eye.sh` runs build → autoroute → DRC → netlist check → JLC files and stops on any failure. Both gates (kicad-cli and `drc_summary.py`) exit non-zero on a planted short.
+   - **Goggle-end RJ45 (user decision, 2026-11-29):** no soldering anywhere. A stock patch cable runs from the box to a small **jack board** at the temple (spec 4.3a), which feeds the left eye over JST-SH. The cable pads and ID resistor moved off the eye board.
 2. **Close open spec items:**
+   - **Jack board:** read the C385834 RJ45 drawing (footprint, pin numbering, that it has no magnetics), then build it with the eye-board pipeline. Panelise it with the eye boards or order it separately.
+   - **USB upper voltage:** confirm the USB Type-C vSafe5V maximum (believed 5.5 V) against the SK9822's 5.3 V maximum; if needed, add an LED-rail limit to the main board (spec 4.4).
+   - **JLC capabilities:** read the current JLC 4-layer rules page and confirm the values in `pcbtools.RULES` before step 5.
    - ~~Read the SK9822 (C2829089) datasheet~~ Done 2026-11-29: 5.0 x 5.4 mm, VDD 4.0-5.3 V, 17 mA constant-current per channel, 27 kHz PWM, own footprint needed (spec 4.2).
    - **No breadboard** (user decision, 2026-11-29). Settle the breadboard-dependent values with margin, and treat the first order of 5 as the test article:
      - ~~Far-end LED voltage~~ Decided 2026-11-29 with the advisor: 5 V direct on the cable, no 9 V path; firmware caps LED current from a VBUS reading (spec 4.4).
