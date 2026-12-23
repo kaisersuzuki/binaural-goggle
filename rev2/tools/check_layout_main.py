@@ -70,6 +70,16 @@ def main():
     e3 = max(jp) + 1.60                   # front peg is 1.60 behind the body front (6.35 - 4.75)
     check(abs(e3 - M.Y1) < 0.05, 2, f"J3 jack: front peg + 1.60 = {e3:.2f} (edge {M.Y1})")
 
+    # 2b. expansion socket: mouth faces the right edge, body front just inside it
+    j4 = fp["J4"]
+    face = max(T(g.GetBoundingBox().GetRight()) for g in j4.GraphicalItems() if g.GetLayer() == pcbnew.F_Fab)
+    sig = [xy(p)[0] for n in "1234" for p in pads(j4, n)]
+    check(0.3 <= M.X1 - face <= 1.2 and max(sig) < face - 2.0, 2,
+          f"J4 expansion socket: body front {M.X1 - face:.2f} mm inside the right edge, contacts behind it")
+    want = ["GND", "+3V3", "I2C_SDA", "I2C_SCL"]
+    got = [pads(j4, n)[0].GetNetname() for n in "1234"]
+    check(got == want, 2, f"J4 pins 1-4 = {got} (Qwiic order)")
+
     # 3. courtyards inside the board, except the connector mouths and the module's antenna area
     for ref, f in fp.items():
         if ref in ("J1", "J2", "J3", "U5") or ref.startswith("H"):
@@ -149,6 +159,13 @@ def main():
         q = [x for x in fp[cap].Pads() if x.GetNetname() == p.GetNetname()][0]
         d = gap(p, q)
         check(d <= dmax, 7, f"{ref} pin {pin} to {cap}: {d:.2f} mm (max {dmax})")
+
+    # 7b. ESD parts at their connector
+    for d_, conn, net, dmax in (("D3", "J3", "HP_L", 5.0), ("D4", "J3", "HP_R", 5.0),
+                                ("U11", "J4", "I2C_SDA", 5.0), ("U11", "J4", "I2C_SCL", 5.0)):
+        d = min(gap(p, q) for p in pads(fp[d_]) if p.GetNetname() == net
+                for q in pads(fp[conn]) if q.GetNetname() == net)
+        check(d <= dmax, 7, f"{d_} to {conn} on {net}: {d:.2f} mm (max {dmax})")
 
     # 8. buck loop
     pts = [xy(fp[r]) if False else (T(fp[r].GetPosition().x), T(fp[r].GetPosition().y)) for r in ("U4", "L1", "C9")]

@@ -5,8 +5,8 @@ Every field of JLC's quote page, top to bottom, as walked through on 2026-11-29 
 
 ## Upload
 - Gerbers: `main_gerbers.zip` (JLC should detect 4 layers, 70.0 x 50.0 mm, either way round)
-- BOM: `main_bom.csv` (40 lines)
-- CPL: `main_cpl.csv` (100 placements), rotations and origins already corrected to JLC's footprints (`rev2/lib/jlc_cpl_corrections.csv`)
+- BOM: `main_bom.csv` (42 lines)
+- CPL: `main_cpl.csv` (107 placements), rotations and origins already corrected to JLC's footprints (`rev2/lib/jlc_cpl_corrections.csv`)
 - Schematic for reference: `main_schematic.pdf`
 - Upload the CSVs from the browser; do not open or save them in Excel.
 
@@ -63,7 +63,7 @@ Stencil toggle (separate, at the bottom): off.
 Rail remark (PCB Remark and Assembly remark): `Connectors overhang the BOTTOM board edge (the edge with J1 USB-C, J2 RJ45, J3 audio jack): J3 barrel 2.0 mm, J1 1.0 mm, J2 0.45 mm. Please keep the bottom edge rail at least 3 mm away from the board edge (routed gap with mouse-bite tabs, not a V-cut flush to the edge), or put the extra width on the top edge only. Fiducials on the rails are fine.`
 
 ## BOM page
-- All 40 rows must match the CSV's LCSC numbers and be ticked.
+- All 42 rows must match the CSV's LCSC numbers and be ticked.
 - Through-hole parts JLC assembles: J2 (R-RJ45R08P-A004), SW3 (EC11E18244A5)
 - Not in the EasyEDA library (check the BOM matcher finds them): R7 C2692902 (34.8k 0.1%)
 

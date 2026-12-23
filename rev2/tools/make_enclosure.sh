@@ -16,6 +16,7 @@ planted() { if python3 tools/scad_check.py "$@" >/dev/null; then echo "GATE BROK
 check $E/box.scad
 planted $E/box.scad -D plant=true
 planted $E/box.scad -D drop_cuts=false
+planted $E/box.scad -D socket_cut=false
 for d in 10 12.5 15; do check $E/pod.scad -D d_diff=$d; done
 planted $E/pod.scad -D plant=true
 planted $E/pod.scad -D lug_gap=-0.3

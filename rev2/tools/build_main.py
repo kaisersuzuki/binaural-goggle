@@ -34,6 +34,7 @@ JACK_EDGE = 6.35                         # body front 6.35 from origin (rotated 
 
 ESP_X, ESP_Y = 128.0, Y0 + 12.8          # module origin; antenna end (y -12.8) on the top edge
 J1_X, J2_X, J3_X = 163.5, 142.0, 108.0
+J4_X, J4_Y = X1 - 3.35, 127.6            # expansion socket, mouth through the right wall
 ENC_X, ENC_Y = 157.5, 122.1              # pin A; rotated 90: shaft at (+2.5, -7.5)
 
 # Antenna keep-out from the module footprint (local y -27.75..-6.75, x +-24).
@@ -62,16 +63,26 @@ FIXED = {
     "U1": (155.5, 141.6, 0),
     # LED buffer, ESD, buttons: middle strip between jack and RJ45
     "U6": (125.0, 132.0, 0),
+    "C16": (130.15, 132.55, 0),          # U6 decoupling, clear of the GND via of U7
     "U7": (132.0, 129.5, 90),
     "SW1": (119.5, 146.0, 0),
     "SW2": (128.0, 146.0, 0),
     "D2": (149.5, 112.0, 90),
+    # expansion socket and its ESD array, right edge
+    "J4": (J4_X, J4_Y, 90),
+    "U11": (161.2, 127.7, 90),
+    "C4": (167.4, 133.0, 0),             # U2 output capacitor, below the socket
+    "C42": (163.2, 130.9, 0),            # socket supply capacitor
+    "TP9": (101.6, 141.2, 0),            # HP_R, left of the jack
+    "TP5": (143.3, 133.55, 0),           # on the scripted +5V_LED path
 }
 
 # Corridors kept free of passives for the scripted paths (prewires).
 RESERVED = [(140.8, 132.7, 149.2, 135.0),           # U3 OUT -> RJ45 pins 4/5
             (160.4, 136.6, 162.6, 143.0),           # VBUS: J1 -> U2 IN, F.Cu
             (160.4, 141.5, 166.6, 142.9),           # VBUS: J1 pad bar on B.Cu, vias
+            (131.2, 131.3, 132.8, 133.3),           # U7: room for its GND via
+            (159.6, 124.6, 162.9, 131.2),           # U11: room for its plane vias
             (152.2, 129.9, 153.7, 133.3)]           # BUCK_SW: U4 pin 3 -> L1 pin 1
 for _r in ("U2", "U3"):                               # eFuse bar stubs and their vias
     _x, _y, _ = FIXED[_r]
@@ -88,24 +99,30 @@ GROUPS = {
     "led": dict(region=(113.0, 126.3, 138.0, 149.7), anchors=["U6", "U7", "J2"]),
     "knob": dict(region=(139.0, 106.2, X1 - 0.3, 125.0), anchors=["SW3"]),
 }
-# Parts moved out of their schematic section to keep the +5V net short: the VBUS-sense
-# divider sits in the power corner (VBUS_SENSE runs to the module as a signal) and the amp
-# UVP divider by the LED buffer's +5V pin (AMP_UVP runs to U10 as a signal).
+# Parts moved out of their schematic section to keep the +5V net short: R16 (top
+# of the VBUS-sense divider) sits in the power corner and R17/C15 at the module's ADC pin; the
+# amp UVP divider sits by the LED buffer's +5V pin (AMP_UVP runs to U10 as a signal).
 # Decoupling capacitors sit at their own supply pin (layout_checklist 7).
 PIN_ANCHOR = {"C35": ("U10", "9"), "C9": ("U4", "4"), "C10": ("L1", "2"), "C13": ("U5", "2"),
               "C12": ("U5", "2"), "C18": ("U8", "1"), "C19": ("U8", "5"), "C16": ("U6", "14"),
               "C23": ("U9", "1"), "C25": ("U9", "8"), "C27": ("U9", "20")}
-REF_GROUP = {"R16": "vsense", "R17": "vsense", "C15": "vsense", "R35": "uvp", "R36": "uvp",
+REF_GROUP = {"R16": "vsense", "R35": "uvp", "R36": "uvp",
              # open-drain pull-ups at the module end of their nets, clear of U3's pin escape
              "R9": "esp", "R42": "esp"}
-GROUPS["vsense"] = dict(region=(150.4, 124.0, X1 - 0.3, Y1 - 0.3), anchors=["U2", "U4"])
+REF_GROUP.update({"D3": "hpjack", "D4": "hpjack", "TP8": "hpjack", "TP9": "hpjack", "TP4": "ledsw"})
+GROUPS["hpjack"] = dict(region=(X0 + 0.3, 132.0, 118.8, Y1 - 0.3), anchors=["J3"])
+GROUPS["i2c"] = dict(region=(139.0, 106.2, X1 - 0.3, 134.0), anchors=["J4", "U11"])
+GROUPS["vsense"] = dict(region=(150.4, 124.0, X1 - 0.3, Y1 - 0.3), anchors=["U4", "U2"])
 GROUPS["uvp"] = dict(region=(113.0, 126.3, 138.0, 149.7), anchors=["U6"])
 SECTION_GROUP = {
     "USB-C input": "usb", "input eFuse: VBUS -> +5V": "efuse",
     "LED rail switch: +5V -> +5V_LED, OVLO": "ledsw", "3.3 V buck": "buck",
     "ESP32-S3 module": "esp", "LED clock and data to RJ45": "led", "audio": "audio", "knob": "knob",
+    "expansion socket": "i2c",
 }
 POWER = {"GND", "+3V3", "+5V", "+3V3A", "VBUS"}
+# No vias among the RJ45 pins: they would cut the thermal spokes of its GND pins.
+RJ45_NO_VIA = (137.2, 139.0, 146.8, 144.4)
 PASSIVE_GAP = 0.25                       # courtyard inflation while placing: room for vias and tracks
 
 
@@ -470,6 +487,7 @@ def prewires(bd):
         ("+5V_LED", 0.5, pcbnew.F_Cu, [v6, (v6[0], v6[1] + 1.15), (j4[0] + 1.0, v6[1] + 1.15),
                                        (j4[0], j4[1] - 1.0), j4, j5]),
         # C8 joins that path at its corner above the RJ45: +5V_LED is then drawn entirely by script.
+        ("+5V_LED", 0.5, pcbnew.F_Cu, [P("TP5", "1"), (bd.pad_xy("TP5", "1")[0], v6[1] + 1.15)]),
         ("+5V_LED", 0.5, pcbnew.F_Cu, [P("C8", "1"), (j4[0] + 1.0, v6[1] + 1.15)]),
     ]
 PREWIRED_PADS = {("U2", "8")}            # joined to R5 pad 2, which gets the plane via
@@ -498,6 +516,7 @@ def draw_prewires(cu, bd):
 
 def copper(bd):
     cu = Copper(bd)
+    no_via_area(bd, RJ45_NO_VIA)
     # Module thermal vias: the footprint drills 0.2 mm, under JLC's and our 0.3 mm rule.
     for p in bd.fps["U5"].Pads():
         if p.GetNumber() == "41" and p.GetDrillSize().x:
@@ -525,8 +544,23 @@ def copper(bd):
     zone(bd, pcbnew.In1_Cu, "GND")
     zone(bd, pcbnew.In2_Cu, "+3V3")
     clean_silk(bd)
+    labels(bd)
     print(f"copper: {n} plane vias, eFuse stubs on U2/U3")
     return cu
+
+
+def no_via_area(bd, r):
+    """Rule area without vias (tracks allowed), on every copper layer."""
+    z = pcbnew.ZONE(bd.b)
+    z.SetIsRuleArea(True)
+    z.SetLayerSet(pcbnew.LSET.AllCuMask(4))
+    z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowTracks(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    z.SetDoNotAllowZoneFills(False)
+    ol = z.Outline(); ol.NewOutline()
+    for x, y in ((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])):
+        ol.Append(mm(x), mm(y))
+    bd.b.Add(z)
 
 
 def zone(bd, layer, net, inset=0.4):
@@ -575,6 +609,51 @@ def clean_silk(bd):
             else:
                 kept.append((fp, sh))
     print(f"silk: {dropped} footprint silk items dropped")
+
+
+LABELS = {"TP1": "TX", "TP2": "RX", "TP3": "GND", "TP4": "5V", "TP5": "5VLED", "TP6": "3V3",
+          "TP7": "3V3A", "TP8": "L", "TP9": "R", "J4": "I2C"}
+
+
+def labels(bd):
+    """Silk names for the test pads and the expansion socket, at the nearest free spot."""
+    b = bd.b
+    boxes = []                               # pads, vias, silk already on the board
+    for fp in b.GetFootprints():
+        boxes += [p.GetBoundingBox() for p in fp.Pads()]
+        boxes += [g.GetBoundingBox() for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS]
+        f = [g.GetBoundingBox() for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_Fab]
+        for g in f[1:]:
+            f[0].Merge(g)
+        boxes += f[:1]                       # nothing under a part body
+    boxes += [t.GetBoundingBox() for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+    missing = []
+    for ref, text in LABELS.items():
+        fp = bd.fps[ref]
+        c = fp.GetPosition()
+        t = pcbnew.PCB_TEXT(b)
+        t.SetText(text); t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); t.SetTextThickness(mm(0.15))
+        spots = [(math.hypot(dx, dy), dx, dy, a) for a in (0, 90)
+                 for dx in [k * 0.25 for k in range(-26, 27)] for dy in [k * 0.25 for k in range(-26, 27)]]
+        for d, dx, dy, a in sorted(s for s in spots if s[0] <= (6.0 if ref == "J4" else 3.0)):
+            t.SetTextAngleDegrees(a)
+            t.SetPosition(pcbnew.VECTOR2I(c.x + mm(dx), c.y + mm(dy)))
+            r = t.GetBoundingBox(); r.Inflate(mm(0.12))
+            q = tuple(pcbnew.ToMM(v) for v in (r.GetLeft(), r.GetTop(), r.GetRight(), r.GetBottom()))
+            if q[0] < X0 + 0.4 or q[1] < Y0 + 0.4 or q[2] > X1 - 0.4 or q[3] > Y1 - 0.4:
+                continue
+            if any(r.Intersects(o) for o in boxes):
+                continue
+            b.Add(t); boxes.append(t.GetBoundingBox())
+            print(f"label {text}: {d:.1f} mm from {ref} at ({pcbnew.ToMM(t.GetPosition().x):.1f}, {pcbnew.ToMM(t.GetPosition().y):.1f})")
+            break
+        else:
+            missing.append(ref)
+    # A label far from its pad would point at the wrong part: leave it off (design_spec lists the pads).
+    print("no silk label (no free spot close by):", missing)
+    if "J4" in missing:
+        raise SystemExit("the expansion socket must be labelled: its pinout differs from the eye cable")
 
 
 def drop_dangling_vias(b):

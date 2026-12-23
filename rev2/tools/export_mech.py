@@ -33,6 +33,7 @@ HEIGHTS = {
     ("main", "SW1"): (1.5, "XKB TS-1187A height code A = 1.5"),
     ("main", "SW2"): (1.5, "XKB TS-1187A height code A = 1.5"),
     ("main", "U5"): (3.35, "Espressif WROOM-1 3.1/3.2 +-0.15"),
+    ("main", "J4"): (3.0, "JST SH side entry, about 2.9 (catalogue figure, not in datasheets/)"),
     ("eye", "J1"): (3.0, "JST SH side entry, about 2.9 (catalogue figure, not in datasheets/)"),
     ("eye", "J2"): (3.0, "JST SH side entry, about 2.9 (catalogue figure, not in datasheets/)"),
     ("jack", "J1"): (12.6, "Ckmtw R-RJ45R08P-A004 front view 12.6 +-0.2"),

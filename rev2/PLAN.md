@@ -37,7 +37,7 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
    - ~~Read the SK9822 (C2829089) datasheet~~ Done 2026-11-29: 5.0 x 5.4 mm, VDD 4.0-5.3 V, 17 mA constant-current per channel, 27 kHz PWM, own footprint needed (spec 4.2).
    - **No breadboard** (user decision, 2026-11-29). Breadboard-dependent values are settled with margin, and the first order of 5 is the test article:
      - ~~Far-end LED voltage~~ Decided 2026-11-29 with the advisor: 5 V direct on the cable, no 9 V path; firmware caps LED current from a VBUS reading (spec 4.4).
-     - ~~**Attenuator**~~ Studio monitor headphones (user, 2026-11-29): V_max = 0.15 V rms, ratio 0.14, with footprints for 0.45 V and 0.045 V. Firmware starts at -30 dB (spec 4.5).
+     - ~~**Attenuator**~~ Studio monitor headphones (user, 2026-11-29): V_max = 0.15 V rms (raised to 0.32 V for the HD 6XX on 2026-12-23), ratio 0.14, with footprints for 0.45 V and 0.045 V. Firmware starts at -30 dB (spec 4.5).
      - ~~**Heat**~~ Firmware cap of 0.5 W average per eye by default, 1 W maximum, vented pods (spec 4.2).
      - **Design-in options:** add solder-free adjustment points where cheap, such as 0 Ω jumper and resistor-option footprints that JLC populates per the BOM. Applies to the main board (step 3).
    - ~~**User decisions**~~ 2026-11-29: LED-rail limit is a cut-off (overvoltage lockout at about 5.3 V, firmware reports it); studio monitor headphones; jack board as its own JLC order.
@@ -109,6 +109,9 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
      - **Cost** at 5 main / 10 eye / 5 jack: $329 merchandise + $45 UPS DDP + $115 US tariff (about 35%) = $493. Most of it is fixed: about $75 in extended-part fees and $25 setup on the main board, plus the tariff on everything.
      - **Quantities cut** (user, 2026-11-29: one or two sets are enough): 2 main, 4 eye and 2 jack assembled, 5 bare PCBs each (JLC minimum). Expected total roughly $350-380.
      - Swapping extended passives for Basic was looked at and dropped. Only 6 types can change without a footprint change, saving about $24. Four of them set protection or power values (eFuse current limits and enable threshold, the buck output and its stability).
+   - **Revised 2026-12-23** after the pre-order review (`REVIEW_2026-12-22.md`) and the user's answers: U9 PCM5100APWR, R35/R36 10k/4.7k, R17 39k, R27/R31 2.2k for the HD 6XX, expansion socket J4 with ESD array U11, headphone ESD D3/D4, six more test pads. The board was placed and routed again, so **the placement preview at JLC must be checked again**; the 2026-11-29 walk-through was of the old layout.
+   - **Repeatable routing:** Freerouting is not deterministic. `make_board.sh` now keeps a routing that passed the DRC, netlist and layout gates in `<board>/routing/` with a fingerprint of its input, and reuses it while that input is unchanged. `REROUTE=1` forces a new one.
+   - Freerouting 2.5.0 needs Java 25; no runtime is installed system-wide on this Mac. A portable Temurin JRE on `PATH` is enough.
 8. **Enclosure and eye pods:** designed 2026-11-29 in `rev2/enclosure/` (OpenSCAD, details in its README). `tools/make_enclosure.sh` runs export → clearance gates → STLs and renders. The lens plate waits on goggle measurements.
    - **User answers (2026-11-29):** the lens pops out; the space between lens and closed eye is under 20 mm; filament on hand is white plus another opaque colour. Decision that follows: a printed plate replaces the lens and the pods sit in front of it. White PETG lets light through, so it is used only for the diffusers.
    - **Board geometry from the board files:** `tools/export_mech.py` (KiCad Python) writes `enclosure/boards.scad`: outline, mounting holes, through-hole leads, each part's F.Fab outline with a datasheet height, and the encoder shaft centre from its Fab circle. It asserts handedness against spec facts (USB-C right of the RJ45, the RJ45 right of the jack, the knob at (60.0, 14.6), eye J1 on top), so a mirrored export cannot pass. Two catches on the way: the encoder's footprint origin is pin A, not the shaft; and the edge bounding box includes the Edge.Cuts line width (50.1 against 50.0).
@@ -116,7 +119,7 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
    - **Gate** (`tools/scad_check.py`): the overlap of the printed parts with the board model must be empty. The board model includes mated plugs, leads, and the knob at maximum travel. OpenSCAD's empty-result message is required and any warning fails, so a typo cannot pass as empty. Surface contacts are listed and allowed.
      - It also checks printed part against printed part, seated.
      - Assembly sweeps: covers lowered onto the fitted boards, the cap slid onto the loaded cup, and pods twisted into the plate for both eyes, using the same placement module as the assembly view.
-     - Nine planted faults must fail, and `make_enclosure.sh` stops if one passes.
+     - Ten planted faults must fail, and `make_enclosure.sh` stops if one passes.
    - **Advisor review before close** found four faults that the first, seated-only gates could not see. All four are fixed, and each is now covered by a sweep or a planted fault:
      - the cap bore stopped short, leaving a solid disc at the skirt end
      - the cap skirt hit the flange cone on the d10 and d12.5 cups

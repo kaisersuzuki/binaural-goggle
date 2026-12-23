@@ -129,8 +129,8 @@ U5,19,IO11,LED_DAT_3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C291320
 U5,20,IO12,LED_CLK_3V3,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
 U5,21,IO13,LED_EN,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
 U5,22,IO14,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
-U5,23,IO21,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
-U5,24,IO47,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,23,IO21,I2C_SDA,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
+U5,24,IO47,I2C_SCL,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
 U5,25,IO48,STATUS_LED,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
 U5,26,IO45,,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
 U5,27,IO0,BOOT,ESP32-S3-WROOM-1-N16R8,RF_Module:ESP32-S3-WROOM-1,C2913202,ESP32-S3-WROOM-1-N16R8,,ESP32-S3-WROOM-1.pdf p11-12 table 3-1; IO35-37 belong to the octal PSRAM; IO3/45/46 are straps left open,ESP32-S3 module
@@ -166,15 +166,18 @@ R15,1,,STATUS_LED,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,about
 R15,2,,STATUS_LED_A,1k,Resistor_SMD:R_0402_1005Metric,C11702,0402WGF1001TCE,,about 1.3 mA: dim on purpose,ESP32-S3 module
 D2,1,K,GND,red,LED_SMD:LED_0603_1608Metric,C2286,KT-0603R,,pad 1 cathode,ESP32-S3 module
 D2,2,A,STATUS_LED_A,red,LED_SMD:LED_0603_1608Metric,C2286,KT-0603R,,pad 1 cathode,ESP32-S3 module
-R16,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.76 V,ESP32-S3 module
-R16,2,,VBUS_SENSE,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.76 V,ESP32-S3 module
-R17,1,,VBUS_SENSE,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,ESP32-S3 module
-R17,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,ESP32-S3 module
+R16,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.54 V,ESP32-S3 module
+R16,2,,VBUS_SENSE,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,5.5 V -> 1.54 V,ESP32-S3 module
+R17,1,,VBUS_SENSE,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,keeps the pin under 1.6 V: ADC range with +-10 mV error,ESP32-S3 module
+R17,2,,GND,39k,Resistor_SMD:R_0402_1005Metric,C137995,RC0402FR-0739KL,,keeps the pin under 1.6 V: ADC range with +-10 mV error,ESP32-S3 module
 C15,1,,VBUS_SENSE,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,ESP32-S3 module
 C15,2,,GND,100nF,Capacitor_SMD:C_0402_1005Metric,C1525,CL05B104KO5NNNC,,,ESP32-S3 module
 TP1,1,,UART_TX,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
 TP2,1,,UART_RX,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
 TP3,1,,GND,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
+TP4,1,,+5V,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
+TP5,1,,+5V_LED,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
+TP6,1,,+3V3,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,ESP32-S3 module
 U6,1,1OE,LED_OE_N,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
 U6,2,1A,LED_CLK_3V3,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
 U6,3,1Y,LED_CLK_BUF,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,C36365,SN74AHCT125PWR,,"sn74ahct125.pdf p4 table 4-1; gates 3 and 4 unused: inputs grounded, outputs disabled",LED clock and data to RJ45
@@ -230,26 +233,26 @@ C18,1,,+5V,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO input
 C18,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO input,audio
 C19,1,,+3V3A,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO output,audio
 C19,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,LDO output,audio
-U9,1,CPVDD,+3V3A,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,2,CAPP,DAC_CAPP,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,3,CPGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,4,CAPM,DAC_CAPM,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,5,VNEG,DAC_VNEG,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,6,OUTL,DAC_L,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,7,OUTR,DAC_R,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,8,AVDD,+3V3A,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,9,AGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,10,DEMP,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,11,FLT,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,12,SCK,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,13,BCK,I2S_BCK,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,14,DIN,I2S_DOUT,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,15,LRCK,I2S_LRCK,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,16,FMT,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,17,XSMT,DAC_XSMT,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,18,LDOO,DAC_LDOO,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,19,DGND,GND,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
-U9,20,DVDD,+3V3,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C107671,PCM5102APWR,,"pcm5102a.pdf p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,1,CPVDD,+3V3A,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,2,CAPP,DAC_CAPP,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,3,CPGND,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,4,CAPM,DAC_CAPM,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,5,VNEG,DAC_VNEG,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,6,OUTL,DAC_L,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,7,OUTR,DAC_R,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,8,AVDD,+3V3A,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,9,AGND,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,10,DEMP,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,11,FLT,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,12,SCK,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,13,BCK,I2S_BCK,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,14,DIN,I2S_DOUT,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,15,LRCK,I2S_LRCK,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,16,FMT,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,17,XSMT,DAC_XSMT,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,18,LDOO,DAC_LDOO,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,19,DGND,GND,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
+U9,20,DVDD,+3V3,PCM5100APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,C131154,PCM5100APWR,,"pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33; I2S, normal filter, no de-emphasis, SCK grounded = internal PLL",audio
 C20,1,,DAC_CAPP,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,charge-pump flying cap; 25 V part keeps its value at bias,audio
 C20,2,,DAC_CAPM,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,charge-pump flying cap; 25 V part keeps its value at bias,audio
 C21,1,,DAC_VNEG,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,,audio
@@ -274,10 +277,10 @@ R25,1,,DAC_XSMT,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"mute
 R25,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
 R26,1,,DAC_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
 R26,2,,ATT_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
-R27,1,,ATT_L,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
-R27,2,,GND,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
-C29,1,,ATT_L,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
-C29,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
+R27,1,,ATT_L,2.2k,Resistor_SMD:R_0402_1005Metric,C25879,0402WGF2201TCE,,attenuator bottom: sets the volume ceiling,audio
+R27,2,,GND,2.2k,Resistor_SMD:R_0402_1005Metric,C25879,0402WGF2201TCE,,attenuator bottom: sets the volume ceiling,audio
+C29,1,,ATT_L,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 47 kHz,audio
+C29,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 47 kHz,audio
 C30,1,,ATT_L,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
 C30,2,,AMP_CL,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
 R28,1,,AMP_CL,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN,audio
@@ -286,10 +289,10 @@ R29,1,,AMP_INL_N,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB:
 R29,2,,HP_L,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,"RFB: gain -1, table 1",audio
 R30,1,,DAC_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
 R30,2,,ATT_R,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,attenuator top,audio
-R31,1,,ATT_R,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
-R31,2,,GND,820R,Resistor_SMD:R_0402_1005Metric,C25135,0402WGF8200TCE,,attenuator bottom: sets the volume ceiling,audio
-C31,1,,ATT_R,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
-C31,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 95 kHz,audio
+R31,1,,ATT_R,2.2k,Resistor_SMD:R_0402_1005Metric,C25879,0402WGF2201TCE,,attenuator bottom: sets the volume ceiling,audio
+R31,2,,GND,2.2k,Resistor_SMD:R_0402_1005Metric,C25879,0402WGF2201TCE,,attenuator bottom: sets the volume ceiling,audio
+C31,1,,ATT_R,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 47 kHz,audio
+C31,2,,GND,2.2nF C0G,Capacitor_SMD:C_0603_1608Metric,C107043,CC0603JRNPO9BN222,,replaces the 470R/2.2nF output filter: 47 kHz,audio
 C32,1,,ATT_R,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
 C32,2,,AMP_CR,2.2uF 25V,Capacitor_SMD:C_0603_1608Metric,C57895,CL10A225KA8NNNC,,"input coupling, 7 Hz with 10k",audio
 R32,1,,AMP_CR,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,RIN,audio
@@ -318,14 +321,38 @@ C35,1,,+3V3A,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"VDD 
 C35,2,,GND,2.2uF,Capacitor_SMD:C_0402_1005Metric,C12530,CL05A225MQ5NSNC,,"VDD within 5 mm, p14",audio
 R34,1,,AMP_EN,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
 R34,2,,GND,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,"muted unless driven, spec 4.7",audio
-R35,1,,+5V,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies,audio
-R35,2,,AMP_UVP,100k,Resistor_SMD:R_0402_1005Metric,C25741,0402WGF1003TCE,,UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies,audio
-R36,1,,AMP_UVP,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,audio
-R36,2,,GND,47k,Resistor_SMD:R_0402_1005Metric,C25792,0402WGF4702TCE,,,audio
+R35,1,,+5V,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,UVP (1.25 - 6 uA x 3.2k) x 14.7/4.7 = 3.85 V (tpa6138a2.pdf p10); low R: the pin sources about 6 uA,audio
+R35,2,,AMP_UVP,10k,Resistor_SMD:R_0402_1005Metric,C25744,0402WGF1002TCE,,UVP (1.25 - 6 uA x 3.2k) x 14.7/4.7 = 3.85 V (tpa6138a2.pdf p10); low R: the pin sources about 6 uA,audio
+R36,1,,AMP_UVP,4.7k,Resistor_SMD:R_0402_1005Metric,C25900,0402WGF4701TCE,,,audio
+R36,2,,GND,4.7k,Resistor_SMD:R_0402_1005Metric,C25900,0402WGF4701TCE,,,audio
 J3,T,tip,HP_L,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
 J3,R1,ring 1,HP_R,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
 J3,R2,ring 2,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
 J3,S,sleeve,GND,PJ-320D-4A,rev2:Jack_3.5mm_PJ-320D-4A_Horizontal,C95562,PJ-320D-4A,,"PJ-320D-4A_C95562.pdf; drawing pads 1/2/3/4 = S/T/R1/R2, evidence in footprint descr and spec 5; TRRS jack: a TRS plug's sleeve spans R2 and S",audio
+D3,1,,HP_L,PESD5V0S1BL,Diode_SMD:D_SOD-882,C84374,"PESD5V0S1BL,315",,bidirectional 5 V: the headphone signal swings below ground; ESD at the jack,audio
+D3,2,,GND,PESD5V0S1BL,Diode_SMD:D_SOD-882,C84374,"PESD5V0S1BL,315",,bidirectional 5 V: the headphone signal swings below ground; ESD at the jack,audio
+D4,1,,HP_R,PESD5V0S1BL,Diode_SMD:D_SOD-882,C84374,"PESD5V0S1BL,315",,bidirectional 5 V: the headphone signal swings below ground; ESD at the jack,audio
+D4,2,,GND,PESD5V0S1BL,Diode_SMD:D_SOD-882,C84374,"PESD5V0S1BL,315",,bidirectional 5 V: the headphone signal swings below ground; ESD at the jack,audio
+TP7,1,,+3V3A,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,audio
+TP8,1,,HP_L,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,audio
+TP9,1,,HP_R,TP,TestPoint:TestPoint_Pad_D1.0mm,,,dnp,bare pad,audio
+J4,1,GND,GND,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,"same part as eye J1/J2; I2C, Qwiic pin order, 3.3 V only",expansion socket
+J4,2,3V3,+3V3,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,"same part as eye J1/J2; I2C, Qwiic pin order, 3.3 V only",expansion socket
+J4,3,SDA,I2C_SDA,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,"same part as eye J1/J2; I2C, Qwiic pin order, 3.3 V only",expansion socket
+J4,4,SCL,I2C_SCL,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,"same part as eye J1/J2; I2C, Qwiic pin order, 3.3 V only",expansion socket
+J4,MP,MP,GND,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C160404,SM04B-SRSS-TB(LF)(SN),,"same part as eye J1/J2; I2C, Qwiic pin order, 3.3 V only",expansion socket
+U11,1,I/O1,I2C_SDA,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; expansion socket ESD,expansion socket
+U11,2,GND,GND,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; expansion socket ESD,expansion socket
+U11,3,I/O2,I2C_SCL,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; expansion socket ESD,expansion socket
+U11,4,I/O2,I2C_SCL,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; expansion socket ESD,expansion socket
+U11,5,VBUS,+3V3,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; expansion socket ESD,expansion socket
+U11,6,I/O1,I2C_SDA,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,USBLC6-2SC6,,USBLC6-2SC6_C7519.pdf p1 fig 1; expansion socket ESD,expansion socket
+R43,1,,+3V3,4.7k,Resistor_SMD:R_0402_1005Metric,C25900,0402WGF4701TCE,,I2C pull-up,expansion socket
+R43,2,,I2C_SDA,4.7k,Resistor_SMD:R_0402_1005Metric,C25900,0402WGF4701TCE,,I2C pull-up,expansion socket
+R44,1,,+3V3,4.7k,Resistor_SMD:R_0402_1005Metric,C25900,0402WGF4701TCE,,I2C pull-up,expansion socket
+R44,2,,I2C_SCL,4.7k,Resistor_SMD:R_0402_1005Metric,C25900,0402WGF4701TCE,,I2C pull-up,expansion socket
+C42,1,,+3V3,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,socket supply,expansion socket
+C42,2,,GND,1uF,Capacitor_SMD:C_0402_1005Metric,C52923,CL05A105KA5NQNC,,socket supply,expansion socket
 SW3,A,A,ENC_A,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
 SW3,B,B,ENC_B,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob
 SW3,C,common,GND,EC11E18244A5,rev2:RotaryEncoder_Alps_EC11E18244A5,C255515,EC11E18244A5,,Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2,knob

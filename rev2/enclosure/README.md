@@ -24,6 +24,7 @@ rev2/tools/make_enclosure.sh     # export -> clearance gates (with planted fault
 - **Planted faults** in `make_enclosure.sh`, each of which must fail:
   - a block inside a part on each board
   - the box cover without its drop-through cuts
+  - the box without its expansion-socket opening
   - pod lugs moved into the plate
   - a pod pushed in turned 180 degrees
   - a cap without cable notches
@@ -33,6 +34,7 @@ Handedness: `export_mech.py` checks the exported frame against facts taken from 
 
 What the gates do not cover:
 - Plug overmold sizes. The openings are 12.4 x 6.6 mm for USB-C, 10.5 mm diameter for the 3.5 mm plug, and the RJ45 face outline + 0.3 mm. Try your own cables on the fit coupon.
+- The expansion plug: the envelope (6.4 x 3.3 mm) is an estimate for a JST-SH plug with wires; the opening in the right wall is 9.0 x 4.6 mm.
 - The 3.5 mm barrel height, which the drawing leaves open. The slot covers barrel centres 2.5-3.6 mm above the board.
 - Anything about the goggles. See "Still to measure" below.
 

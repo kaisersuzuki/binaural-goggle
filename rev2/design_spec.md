@@ -43,7 +43,7 @@ USB-C 5 V ──┬── input protection ──┬── LED load switch ─�
             │                      │   (EN pulled down)    (plug ID)            7x RGB          7x RGB
             │                      ├── 3.3 V buck ── ESP32-S3 (WiFi, web UI, audio + light engine)
             │                      │                   │ I2S         │ SPI (clock + data, via 5 V buffer)
-            │                      └── audio LDO ── PCM5102A DAC ── attenuator ── TPA6138A2 ── 3.5 mm jack
+            │                      └── audio LDO ── PCM5100A DAC ── attenuator ── TPA6138A2 ── 3.5 mm jack
             └── USB data ── ESP32-S3 native USB (flashing, logs)
                               knob (rotary encoder + push), status LED
 ```
@@ -53,7 +53,7 @@ What changed from rev 1.1, and why:
 | Rev 1.1 | Rev 2 | Why |
 |---|---|---|
 | dsPIC + ESP32, UART link | ESP32-S3 only | One firmware and one toolchain. Sync comes for free. No PICkit or MPLAB |
-| PWM audio through RC filter and digital pots | I2S DAC (PCM5102A) | Clean 24-bit sine and noise; volume in software |
+| PWM audio through RC filter and digital pots | I2S DAC (PCM5100A) | Clean 24-bit sine and noise; volume in software |
 | 6 LED channels, NPN switches, 8-wire harness | Addressable clocked RGB LEDs on small eye boards | 4 signals to the goggles; per-LED colour; smooth dimming; no LED drivers on the main board |
 | Wall adapter 7.5-9 V, linear regulators | USB-C 5 V; buck for 3.3 V | Any phone charger or power bank works; little heat |
 | Headers, Dupont harness, panel plate | All connectors on the board edge | No internal wiring; the enclosure is just a shell |
@@ -165,21 +165,21 @@ What changed from rev 1.1, and why:
     - **Reporting:** the FLT pin does not assert on OVLO (Table 7-3, p38). AUXOFF does go low on OVLO, and also while EN is low or inrush is running (p38-39), so AUXOFF, pulled up to 3.3 V, is the LED rail-good signal `LED_PG` on IO41. Firmware enables the clock and data buffer only while `LED_PG` is high, and shows the cut-off on the phone page when EN is high but `LED_PG` stays low.
   - Current limit 1.22 A (R_ILM 2.74 kΩ, `ILIM = 3334 / R_ILM`, p30); soft start 4.7 nF (0.43 V/ms); an unfitted ITIMER capacitor footprint can add overcurrent blanking if LED current peaks ever trip the limit.
 
-### 4.5 Audio: PCM5102A → fixed attenuator → TPA6138A2 → 3.5 mm jack
-- **DAC:** the PCM5102A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).
+### 4.5 Audio: PCM5100A → fixed attenuator → TPA6138A2 → 3.5 mm jack
+- **DAC:** the PCM5100A needs no configuration bus or master clock. It has a ground-centred output (2.1 V rms full scale) and a soft-mute pin (XSMT).
 - **Headphone amp (user decision, 2026-11-29): TPA6138A2PWR** (LCSC C183097, 3,092 in JLC stock). JLC had only 2 TPA6132A2 (C2863070; the RTER reel C69901 at 0), too few for 5 boards.
   - Also TI DirectPath: ground-referenced outputs with no output capacitors, 40 mW into 32 Ω, 3.0-3.6 V supply (it runs from the audio LDO), active-low Mute pin.
   - TSSOP-14 with no thermal pad, so the WQFN footprint risk goes away.
   - Gain is set by resistors (Rfb/Rin, ±1 to ±10 V/V, `tpa6138a2.pdf` p11 table 1). It runs at -1 V/V (10 kΩ / 10 kΩ), single-ended, with the + inputs grounded and 2.2 µF input capacitors (7 Hz corner).
   - Charge-pump flying capacitor 1 µF and VSS capacitor 1 µF (p13), 2.2 µF on VDD within 5 mm (p14).
-  - UVP pin: a divider from +5V (100k/47k) mutes the amp below about 3.9 V, before the rails collapse, for a pop-free power-off.
+  - UVP pin: a divider from +5V (10k/4.7k, changed 2026-12-23 from 100k/47k) mutes the amp below about 3.85 V, before the rails collapse, for a pop-free power-off. The pin sources about 6 µA (`tpa6138a2.pdf` section 9.4.3), so the divider must be low resistance.
 - **Volume ceiling in hardware:** a resistor divider between DAC and amp sets digital full scale to the loudest level ever wanted, so a firmware fault cannot exceed it.
   - V_max is the loudest level ever wanted, in AC volts rms across the headphone.
   - Circuit per channel: DAC out → 10 kΩ → node → R_bottom to GND (with 2.2 nF C0G across it) → 2.2 µF → Rin 10 kΩ → amp. Rin loads the node, so the ratio is (R_bottom ∥ 10k) / (10k + R_bottom ∥ 10k), and the amp gain is 1.
-  - The 2.2 nF and the divider's 758 Ω source give a 95 kHz low-pass, which replaces the DAC's recommended 470 Ω / 2.2 nF output filter.
-  - **Decision (user, 2026-11-29): studio monitor headphones. V_max = 0.15 V rms: R_bottom = 820 Ω gives 2.1 V x 0.0705 = 0.148 V.**
-  - Other ceilings are a change to R27 and R31 only: 3.9 kΩ gives 0.46 V, 220 Ω gives 0.045 V. Studio monitors span roughly 102-118 dB SPL per volt. Manufacturer ratings, quoted from memory and not re-checked: Beyerdynamic DT 770 PRO 250 Ω about 96 dB/mW (about 102 dB/V); Audio-Technica ATH-M50x 38 Ω about 99 dB/mW (about 113 dB/V); Sony MDR-7506 63 Ω about 106 dB/mW (about 118 dB/V). At 0.15 V that gives about 86, 96 and 101 dB SPL at full digital volume. Meditation listening sits far below that, and the ceiling only has to stop a firmware fault from going louder.
-  - If the user names the exact model, the ratio is a BOM-only change (R27, R31).
+  - The 2.2 nF and the node's 1.53 kΩ source resistance (10k, 2.2k and Rin in parallel) give a 47 kHz low-pass, which replaces the DAC's recommended 470 Ω / 2.2 nF output filter.
+  - **Headphones (user, 2026-12-23): Sennheiser HD 6XX**, 300 Ω, 103 dB SPL at 1 V rms (Sennheiser support page). V_max = 0.32 V rms: R27/R31 = 2.2 kΩ gives 2.1 V x 0.153 = 0.321 V, about 93 dB SPL at full digital volume. The value was chosen from the headphone model, not by listening. It replaces 820 Ω (0.148 V, about 86 dB on this model).
+  - The same setting on a sensitive headphone is much louder: about 108 dB SPL on a Sony MDR-7506. Start at a low volume with any other headphone.
+  - Other ceilings are a change to R27 and R31 only: 3.9 kΩ gives 0.46 V (about 96 dB SPL on the HD 6XX), 820 Ω 0.148 V, 220 Ω 0.045 V. The dB figures are for a full-scale sine; a mix of tone and noise or music plays quieter.
   - Background, why one ceiling cannot suit the whole 16-300 Ω range (sensitivity spans about 40 dB):
     - **Insensitive example:** the Sennheiser HD 600 (300 Ω) gives 97 dB SPL at 1 V rms (Sennheiser product page). V_max = 0.45 V rms (ratio 0.43) reaches about 90 dB SPL on it.
     - **Sensitive example:** in-ear monitors and earbuds are commonly 110-125 dB SPL/mW at 16-32 Ω (typical figures, not from one source). At 0.45 V they would be 20-30 dB too loud, so the hardware ceiling would no longer protect against a firmware fault.
@@ -200,7 +200,7 @@ What changed from rev 1.1, and why:
 If the ESP32 hangs, reboots or is being flashed, the goggles go dark and the headphones go quiet:
 - **LED load switch EN:** 100 kΩ pull-down, so no power to the eyes unless firmware asserts it. SK9822s hold their last frame, so the switch is what turns them off.
 - **TPA6138A2 Mute (active low):** pull-down (the rev 1.1 floating-enable lesson).
-- **PCM5102A XSMT:** pull-down (muted).
+- **PCM5100A XSMT:** pull-down (muted).
 - **LED buffer output enable:** pulled to the disabled state, so clock and data never drive the LEDs while their rail is off (no back-powering through the data pins). Firmware enables it only while `LED_PG` (section 4.4) is high, and drops it as soon as `LED_PG` falls. 10 kΩ pull-downs on clock and data at the main board's RJ45 (the jack board has none).
 - **Hang, not just reset:** a hung ESP32 keeps its outputs driven, so the pull-downs alone do not help. The stimulation loop feeds the ESP32's hardware watchdog (RTC watchdog, about 500 ms timeout). If the loop stops, the chip resets, the pins float and the pull-downs take over.
 
@@ -222,10 +222,10 @@ The netlist is `rev2/main/netlist.csv`, generated by `rev2/main/gen_netlist.py` 
 
 | Function | GPIO (module pin) | Notes |
 |---|---|---|
-| I2S BCK / LRCK / DOUT | 4 / 5 / 6 (4/5/6) | to PCM5102A; its SCK pin is grounded (internal PLL) |
+| I2S BCK / LRCK / DOUT | 4 / 5 / 6 (4/5/6) | to PCM5100A; its SCK pin is grounded (internal PLL) |
 | DAC XSMT | 7 (7) | 100k pull-down |
 | CC1 / CC2 sense | 8 / 9 (12/17) | ADC1, through 100 kΩ (section 4.6) |
-| VBUS sense | 2 (38) | ADC1; 100k/47k from +5V (5.5 V reads 1.76 V) |
+| VBUS sense | 2 (38) | ADC1; 100k/39k from +5V (5.3 V reads 1.49 V, 5.5 V reads 1.54 V; stays inside the ADC range calibrated to ±10 mV) |
 | LED clock / data | 12 / 11 (20/19) | SPI2 native pins, through a 74AHCT125 at 5 V with 33 Ω series resistors |
 | LED switch EN | 13 (21) | 100k pull-down |
 | LED plug ID | 1 (39) | ADC1; 10 kΩ pull-up to 3.3 V at the jack, 1 kΩ series, 100 nF |
@@ -236,7 +236,26 @@ The netlist is `rev2/main/netlist.csv`, generated by `rev2/main/gen_netlist.py` 
 | Encoder A / B / push | 38 / 39 / 40 (31/32/33) | 10k pull-ups, 10 nF debounce |
 | Status LED | 48 (25) | red 0603, 1 kΩ (about 1.3 mA, dim) |
 | UART0 TX/RX | 43 / 44 (37/36) | test pads only |
+| Expansion I2C SDA / SCL | 21 / 47 (23/24) | 4.7k pull-ups; socket J4 |
 | BOOT, RESET | 0, EN | buttons; EN has 10 kΩ + 1 µF, IO0 a 10 kΩ pull-up |
+
+**Expansion socket J4** (2026-12-23). JST-SH, 4 pins, right edge, for an I2C sensor such as a pulse sensor. Qwiic / STEMMA QT order: 1 GND, 2 +3V3, 3 SDA, 4 SCL. 3.3 V only. Pin 1 is at the same physical end as on SparkFun's Qwiic footprint (compared 2026-12-23). U11 protects the lines and C42 (1 µF) sits on the supply. **The eye cables use the same connector with a different pinout (pin 4 is +5V). Never connect an eye board or eye cable to J4.**
+
+**Headphone ESD** (2026-12-23). D3/D4 at J3 are bidirectional, because the headphone signal swings below ground. Footprint: KiCad `D_SOD-882`; its 0.4 x 0.7 mm pads at 0.7 mm pitch match the Nexperia PESD5V0S1BL data sheet (v.6, fig. 10).
+
+**Test pads** (bare 1 mm, nothing fitted). TP3, TP5 and TP7 had no room for a printed label.
+
+| Pad | Net | Label | Where (mm from the board's top left) |
+|---|---|---|---|
+| TP1 | UART_TX | TX | 39.1, 12.3 |
+| TP2 | UART_RX | RX | 39.1, 17.6 |
+| TP3 | GND | none | 14.4, 11.5 |
+| TP4 | +5V | 5V | 41.4, 31.0 |
+| TP5 | +5V_LED | none | 43.3, 33.6 |
+| TP6 | +3V3 | 3V3 | 19.8, 29.5 |
+| TP7 | +3V3A | none | 8.2, 34.9 |
+| TP8 | HP_L | L | 11.1, 35.8 |
+| TP9 | HP_R | R | 1.6, 41.2 |
 
 Headphone jack detect was dropped: the chosen jack has no switch contact.
 
@@ -249,20 +268,22 @@ Headphone jack detect was dropped: the chosen jack has no switch contact.
 | U5 | ESP32-S3-WROOM-1-N16R8 | C2913202 | 29,169 | extended, Standard only |
 | J1 | HRO TYPE-C-31-M-12 | C165948 | 387,721 | extended |
 | D1 | SMF5.0A (MDD) | C193402 | 426,427 | extended |
-| U1, U7 | USBLC6-2SC6 | C7519 | 46,730 | extended |
+| U1, U7, U11 | USBLC6-2SC6 | C7519 | 46,730 | extended |
 | U2 | TPS259472ARPWR (input eFuse) | C3662789 | 6,738 | extended |
 | U3 | TPS259470ARPWR (LED switch) | C3662799 | 3,557 | extended |
 | U4 | TLV62569DBVR | C141836 | 423,902 | extended |
 | L1 | Sunlord SWPA4020S2R2MT 2.2 µH | C83423 | 12,032 | extended |
 | U8 | LP5907MFX-3.3/NOPB | C80670 | 4,194 | extended |
-| U9 | PCM5102APWR | C107671 | 6,022 | extended |
+| U9 | PCM5100APWR (was PCM5102APWR C107671, out of stock 2026-12-22) | C131154 | 880 (2026-12-23) | extended |
 | U10 | TPA6138A2PWR | C183097 | 3,092 | extended |
-| U6 | SN74AHCT125PWR | C36365 | 5,421 | extended |
+| U6 | SN74AHCT125PWR | C36365 | **6** (2026-12-23) | extended; fallback 74HCT125PW,118 C131316 |
 | J2 | Ckmtw R-RJ45R08P-A004 | C385834 | 99,351 | extended, THT |
 | J3 | Hroparts PJ-320D-4A (TRRS) | C95562 | 2,933 | extended |
 | SW3 | Alps EC11E18244A5 (36 detents, 18 pulses, push switch) | C255515 | 267 | extended, THT |
 | SW1, SW2 | XKB TS-1187A-B-A-B | C318884 | 603,063 | basic |
 | D2 | KENTO KT-0603R red | C2286 | 8,350,928 | basic |
+| D3, D4 | Nexperia PESD5V0S1BL (headphone ESD, bidirectional) | C84374 | 113,298 (2026-12-23) | extended |
+| J4 | JST SM04B-SRSS-TB (expansion socket) | C160404 | 56,026 (2026-12-23) | extended |
 | R7, R8 | 34.8 kΩ / 10.1 kΩ 0.1 % (OVLO) | C2692902 / C4353204 | 29,731 / 9,927 | extended |
 
 Other passives are JLC basic parts where one exists, otherwise extended parts with stock above 10,000 (the 1.33 kΩ C423242 has 11,525). The values and C-numbers are in the generator.
@@ -324,6 +345,7 @@ There is no breadboard (user decision, 2026-11-29). The first JLC order of 5 mai
 
 | Test | Pass |
 |---|---|
+| Supply rails on the test pads (section 5), LEDs off, before headphones are connected | TP4 +5V 4.7-5.3 V, TP6 +3V3 and TP7 +3V3A 3.2-3.4 V, TP5 +5V_LED near 0 V until the switch is enabled |
 | Jack J3 pinout, unpowered, before the amp is ever enabled: continuity with a TRS plug inserted | Plug tip to HP_L (U10 pin 12), ring to HP_R (U10 pin 3), sleeve to GND; tip and ring not shorted to GND |
 | Brightness and evenness, eyes closed, real diffuser in the real goggles; direct light vs light bounced off a white cup | Field looks uniform; 10 Hz flicker clearly strong at 50 % of maximum |
 | Heat: LEDs stuck at full white in a closed cup for 10 min | Cup and lens no more than warm to the touch |
@@ -346,5 +368,5 @@ The steps are in `rev2/PLAN.md`: boards drawn by script in KiCad from `rev2/netl
 
 Settled: generic X400-style goggles for the first article; 1.5 m cable. Decided 2026-11-29:
 - LED-rail limit: cut-off (section 4.4).
-- Headphones: studio monitors, V_max 0.15 V (section 4.5).
+- Headphones: Sennheiser HD 6XX, V_max 0.32 V (section 4.5, 2026-12-23).
 - Jack board: its own JLC order with its own BOM and CPL, not panelised with the eye boards. Check on the order page whether JLC Economic PCBA takes 4-layer boards, and its rule for the RJ45 overhanging the edge.

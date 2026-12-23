@@ -23,6 +23,8 @@ part  = "assembly";
 plant = false;          // gate self-test: plant a collision, the check must then fail
 drop_cuts = true;       // gate self-test: false = cover cannot drop past the jack barrel, the sweep must fail
 
+socket_cut = true;      // gate self-test: false = no opening for the expansion plug, the check must fail
+
 // ── shell ────────────────────────────────────────────────────
 g       = 0.3;           // board edge to pocket wall
 w       = 2.2;           // wall
@@ -64,6 +66,10 @@ usb_cz   = 1.63;               // mouth centre above the board (HRO: shell 3.26 
 usb_om   = [12.4, 6.6, 3.0];   // plug overmold opening w, h, corner r (common USB-C overmolds 12 x 6.5)
 jack_cz  = [2.5, 3.6];         // barrel centre range: dia 5 on the board .. body 6.1 tall
 jack_r   = 2.9;                // barrel dia 5.0 + 0.8
+J4 = part(main_parts, "J4");   // expansion socket (JST-SH, right wall)
+sock_plug = [6.4, 3.3];        // plug envelope w, h (SH housing about 5 x 3, plus wires)
+sock_open = [9.0, 4.6];        // opening w, h: room to push the plug home with a fingernail
+sock_z0   = -0.3;              // opening bottom, just under the board top
 jack_om  = 5.25;               // plug overmold up to dia 10.5
 
 module conn_cuts() {
@@ -78,6 +84,15 @@ module conn_cuts() {
     // 3.5 mm jack: barrel slot, then overmold counterbore from the barrel face outward
     hull() for (z = jack_cz) translate([J3[2], 0.5, z]) rotate([90, 0, 0]) cylinder(r = jack_r, h = 31);
     hull() for (z = jack_cz) translate([J3[2], J3[5][1] + eps, z]) rotate([90, 0, 0]) cylinder(r = jack_om, h = 30);
+}
+
+// Expansion socket: opening through the right wall, wider on the outside.
+module socket_cut_() {
+    yc = (J4[5][1] + J4[5][3]) / 2;
+    if (socket_cut) {
+        translate([main_w - 0.5, yc - sock_open[0]/2, sock_z0]) cube([30, sock_open[0], sock_open[1]]);
+        translate([main_w + g + w - 1.0, yc - sock_open[0]/2 - 1, sock_z0]) cube([30, sock_open[0] + 2, sock_open[1] + 1]);
+    }
 }
 
 // Cover only: the cover is lowered over a board whose jack barrel (2 mm) and
@@ -98,6 +113,7 @@ module plugs() {
     translate([J1[2], J1[5][1] - 0.2, usb_cz]) rotate([90, 0, 0]) linear_extrude(25)
         rr(-6, -3.25, 6, 3.25, 3.0);
     translate([J3[2], J3[5][1] - 0.2, 3.0]) rotate([90, 0, 0]) cylinder(d = 10, h = 25);
+    translate([J4[5][2] + 0.1, (J4[5][1] + J4[5][3])/2 - sock_plug[0]/2, 0.05]) cube([25, sock_plug[0], sock_plug[1]]);
 }
 
 // ── bodies the check uses ────────────────────────────────────
@@ -128,6 +144,7 @@ module tray() {
     difference() {
         tray_shell(main_w, main_h, g, w, fl, zf, r_out, r_in, rab_h, rab_w);
         conn_cuts();
+        socket_cut_();
     }
     standoffs(main_holes, zf, main_t);
     detent_bumps(main_w, main_h, g, w, rab_w, det_z, det_len);
@@ -145,6 +162,7 @@ module cover() {
             for (s = [sw1, sw2]) translate([s[1], s[2], 2.3]) cylinder(d = 4.0, h = zl - 2.3 + eps);
         }
         conn_cuts();
+        socket_cut_();
         cover_drop_cuts();
         detent_grooves(main_w, main_h, g, w, rab_w, det_z, det_len);
         translate([knob_c[1], knob_c[2], zl - 1]) cylinder(d = shaft_hole, h = lt + 2);

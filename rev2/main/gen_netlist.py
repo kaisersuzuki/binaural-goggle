@@ -24,12 +24,12 @@ T = {
     # passives (JLC basic unless noted)
     "R10k":    ("10k", R0402, "C25744", "0402WGF1002TCE", ""),
     "R100k":   ("100k", R0402, "C25741", "0402WGF1003TCE", ""),
-    "R47k":    ("47k", R0402, "C25792", "0402WGF4702TCE", ""),
+    "R4k7":    ("4.7k", R0402, "C25900", "0402WGF4701TCE", ""),
     "R39k":    ("39k", R0402, "C137995", "RC0402FR-0739KL", ""),
     "R5k1":    ("5.1k", R0402, "C25905", "0402WGF5101TCE", ""),
     "R1k":     ("1k", R0402, "C11702", "0402WGF1001TCE", ""),
     "R33":     ("33R", R0402, "C25105", "0402WGF330JTCE", ""),
-    "R820":    ("820R", R0402, "C25135", "0402WGF8200TCE", ""),
+    "R2k2":    ("2.2k", R0402, "C25879", "0402WGF2201TCE", ""),
     "R453k":   ("453k", R0402, "C27009", "0402WGF4533TCE", ""),
     "R2k74":   ("2.74k", R0402, "C185430", "RC0402FR-072K74L", ""),
     "R1k33":   ("1.33k", R0402, "C423242", "0402WGF1331TCE", ""),
@@ -65,8 +65,8 @@ T = {
                 "Sunlord_SWPA4020S_C83423.pdf p2 land pattern (the 2022 PDF lists 2R2NT; LCSC sells 2R2MT, same body)"),
     "LDO":     ("LP5907MFX-3.3", "Package_TO_SOT_SMD:SOT-23-5", "C80670", "LP5907MFX-3.3/NOPB",
                 "lp5907.pdf p3-4 table 4-2 (DBV)"),
-    "DAC":     ("PCM5102APWR", "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm", "C107671", "PCM5102APWR",
-                "pcm5102a.pdf p5 pin functions; p26 fig 33"),
+    "DAC":     ("PCM5100APWR", "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm", "C131154", "PCM5100APWR",
+                "pcm5102a.pdf (covers PCM5100A/01A/02A) p5 pin functions; p26 fig 33"),
     "AMP":     ("TPA6138A2PWR", "Package_SO:TSSOP-14_4.4x5mm_P0.65mm", "C183097", "TPA6138A2PWR",
                 "tpa6138a2.pdf p3 pin functions; p11 table 1; p13"),
     "BUF":     ("SN74AHCT125PWR", "Package_SO:TSSOP-14_4.4x5mm_P0.65mm", "C36365", "SN74AHCT125PWR",
@@ -80,6 +80,10 @@ T = {
                 "C255515", "EC11E18244A5", "Alps mounting-hole figure (product page); A/C/B + D/E=S1/S2"),
     "BTN":     ("TS-1187A-B-A-B", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", "C318884",
                 "TS-1187A-B-A-B", "2 pads per side, joined"),
+    "JST4":    ("SM04B-SRSS-TB", "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", "C160404",
+                "SM04B-SRSS-TB(LF)(SN)", "same part as eye J1/J2"),
+    "ESD_BI":  ("PESD5V0S1BL", "Diode_SMD:D_SOD-882", "C84374", "PESD5V0S1BL,315",
+                "bidirectional 5 V: the headphone signal swings below ground"),
     "LED":     ("red", "LED_SMD:LED_0603_1608Metric", "C2286", "KT-0603R", "pad 1 cathode"),
     "TP":      ("TP", "TestPoint:TestPoint_Pad_D1.0mm", "", "", "bare pad"),
 }
@@ -183,8 +187,8 @@ part("U5", "ESP32", {
     8: ("IO15", "AMP_EN"), 9: ("IO16", "LED_OE_N"), 10: ("IO17", ""), 11: ("IO18", ""),
     12: ("IO8", "CC1_ADC"), 13: ("IO19", "USB_DN"), 14: ("IO20", "USB_DP"), 15: ("IO3", ""),
     16: ("IO46", ""), 17: ("IO9", "CC2_ADC"), 18: ("IO10", "LED_FLT_N"), 19: ("IO11", "LED_DAT_3V3"),
-    20: ("IO12", "LED_CLK_3V3"), 21: ("IO13", "LED_EN"), 22: ("IO14", ""), 23: ("IO21", ""),
-    24: ("IO47", ""), 25: ("IO48", "STATUS_LED"), 26: ("IO45", ""), 27: ("IO0", "BOOT"),
+    20: ("IO12", "LED_CLK_3V3"), 21: ("IO13", "LED_EN"), 22: ("IO14", ""), 23: ("IO21", "I2C_SDA"),
+    24: ("IO47", "I2C_SCL"), 25: ("IO48", "STATUS_LED"), 26: ("IO45", ""), 27: ("IO0", "BOOT"),
     28: ("IO35", ""), 29: ("IO36", ""), 30: ("IO37", ""),
     31: ("IO38", "ENC_A"), 32: ("IO39", "ENC_B"), 33: ("IO40", "ENC_SW"), 34: ("IO41", "LED_PG"),
     35: ("IO42", ""), 36: ("RXD0", "UART_RX"), 37: ("TXD0", "UART_TX"),
@@ -199,12 +203,15 @@ two("SW1", "BTN", "ESP_EN", "GND", "RESET")
 two("SW2", "BTN", "BOOT", "GND", "BOOT")
 two("R15", "R1k", "STATUS_LED", "STATUS_LED_A", "about 1.3 mA: dim on purpose")
 part("D2", "LED", {1: ("K", "GND"), 2: ("A", "STATUS_LED_A")})
-two("R16", "R100k", "+5V", "VBUS_SENSE", "5.5 V -> 1.76 V")
-two("R17", "R47k", "VBUS_SENSE", "GND")
+two("R16", "R100k", "+5V", "VBUS_SENSE", "5.5 V -> 1.54 V")
+two("R17", "R39k", "VBUS_SENSE", "GND", "keeps the pin under 1.6 V: ADC range with +-10 mV error")
 two("C15", "C100n", "VBUS_SENSE", "GND")
 part("TP1", "TP", {1: "UART_TX"})
 part("TP2", "TP", {1: "UART_RX"})
 part("TP3", "TP", {1: "GND"})
+part("TP4", "TP", {1: "+5V"})
+part("TP5", "TP", {1: "+5V_LED"})
+part("TP6", "TP", {1: "+3V3"})
 
 # ------------------------------------------------- LED clock and data to RJ45
 section("LED clock and data to RJ45")
@@ -254,13 +261,13 @@ two("C26", "C2u2", "+3V3A", "GND", "CPVDD")
 two("C27", "C100n", "+3V3", "GND", "DVDD")
 two("C28", "C10u", "+3V3", "GND", "DVDD")
 two("R25", "R100k", "DAC_XSMT", "GND", "muted unless driven, spec 4.7")
-# Volume ceiling: DAC 2.1 V rms x 758/(10000+758) x (10k/10k) = 0.148 V rms at the headphone.
-# Options (R27/R31 only): 3.9k -> 0.46 V, 220R -> 0.045 V (spec 4.5).
+# Volume ceiling for the HD 6XX: DAC 2.1 V rms x 1803/(10000+1803) x (10k/10k) = 0.321 V rms.
+# Options (R27/R31 only): 3.9k -> 0.46 V, 820R -> 0.148 V, 220R -> 0.045 V (spec 4.5).
 for ch, rt, rb, cf, cc, ri, rf in (("L", "R26", "R27", "C29", "C30", "R28", "R29"),
                                    ("R", "R30", "R31", "C31", "C32", "R32", "R33")):
     two(rt, "R10k", f"DAC_{ch}", f"ATT_{ch}", "attenuator top")
-    two(rb, "R820", f"ATT_{ch}", "GND", "attenuator bottom: sets the volume ceiling")
-    two(cf, "C2n2", f"ATT_{ch}", "GND", "replaces the 470R/2.2nF output filter: 95 kHz")
+    two(rb, "R2k2", f"ATT_{ch}", "GND", "attenuator bottom: sets the volume ceiling")
+    two(cf, "C2n2", f"ATT_{ch}", "GND", "replaces the 470R/2.2nF output filter: 47 kHz")
     two(cc, "C2u2_25", f"ATT_{ch}", f"AMP_C{ch}", "input coupling, 7 Hz with 10k")
     two(ri, "R10k", f"AMP_C{ch}", f"AMP_IN{ch}_N", "RIN")
     two(rf, "R10k", f"AMP_IN{ch}_N", f"HP_{ch}", "RFB: gain -1, table 1")
@@ -274,10 +281,28 @@ two("C33", "C1u", "AMP_CP", "AMP_CN", "flying cap, p13")
 two("C34", "C1u", "AMP_VSS", "GND", "VSS cap >= flying cap, p13")
 two("C35", "C2u2", "+3V3A", "GND", "VDD within 5 mm, p14")
 two("R34", "R100k", "AMP_EN", "GND", "muted unless driven, spec 4.7")
-two("R35", "R100k", "+5V", "AMP_UVP", "UVP 1.25 x 147/47 = 3.9 V: mutes before the rail dies")
-two("R36", "R47k", "AMP_UVP", "GND")
+two("R35", "R10k", "+5V", "AMP_UVP",
+    "UVP (1.25 - 6 uA x 3.2k) x 14.7/4.7 = 3.85 V (tpa6138a2.pdf p10); low R: the pin sources about 6 uA")
+two("R36", "R4k7", "AMP_UVP", "GND")
 part("J3", "JACK", {"T": ("tip", "HP_L"), "R1": ("ring 1", "HP_R"), "R2": ("ring 2", "GND"),
                     "S": ("sleeve", "GND")}, "TRRS jack: a TRS plug's sleeve spans R2 and S")
+two("D3", "ESD_BI", "HP_L", "GND", "ESD at the jack")
+two("D4", "ESD_BI", "HP_R", "GND", "ESD at the jack")
+part("TP7", "TP", {1: "+3V3A"})
+part("TP8", "TP", {1: "HP_L"})
+part("TP9", "TP", {1: "HP_R"})
+
+# ------------------------------------------------- expansion socket
+# Qwiic / STEMMA QT pin order: GND, 3.3 V, SDA, SCL.
+section("expansion socket")
+part("J4", "JST4", {1: ("GND", "GND"), 2: ("3V3", "+3V3"), 3: ("SDA", "I2C_SDA"), 4: ("SCL", "I2C_SCL"),
+                    "MP": ("MP", "GND")}, "I2C, Qwiic pin order, 3.3 V only")
+part("U11", "USBLC6", {1: ("I/O1", "I2C_SDA"), 2: ("GND", "GND"), 3: ("I/O2", "I2C_SCL"),
+                       4: ("I/O2", "I2C_SCL"), 5: ("VBUS", "+3V3"), 6: ("I/O1", "I2C_SDA")},
+     "expansion socket ESD")
+two("R43", "R4k7", "+3V3", "I2C_SDA", "I2C pull-up")
+two("R44", "R4k7", "+3V3", "I2C_SCL", "I2C pull-up")
+two("C42", "C1u", "+3V3", "GND", "socket supply")
 
 # ---------------------------------------------------------------- knob
 section("knob")
