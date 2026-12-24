@@ -10,7 +10,7 @@ Guidance for working in this repository.
 
 One ESP32-S3-WROOM-1-N16R8, USB-C powered, drives headphones and 14 SK9822 LEDs. Start with `rev2/design_spec.md` and `rev2/PLAN.md`.
 
-- **Wiring truth:** `rev2/<board>/netlist.csv`, written by `gen_netlist.py`. Do not edit the CSV, the `.kicad_pcb`, `ORDER.md`, `enclosure/boards.scad` or `firmware/src/pins.h` by hand; they are generated.
+- **Wiring truth:** `rev2/<board>/netlist.csv`. The main board's is written by `rev2/main/gen_netlist.py`; the eye and jack ones are edited directly. Do not edit the main CSV, any `.kicad_pcb`, `ORDER.md`, `enclosure/boards.scad` or `firmware/src/pins.h` by hand; they are generated.
 - **Boards:** `rev2/tools/make_board.sh <main|eye|jack>` builds and runs the gates.
 - **Enclosure:** `rev2/tools/make_enclosure.sh`, after any board change.
 - **Firmware:** in `rev2/firmware`, `test/run.sh` then `pio run`. Rules to keep are in its README.
