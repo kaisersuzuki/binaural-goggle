@@ -133,3 +133,4 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
      - Trace the lens outline. Measure the lens edge thickness, the pupil distance and pupil height, and the strap width and thickness (README "Still to measure").
      - Print the fit coupons first.
      - The plate prints flat and bends into the frame; whether it holds the wrap is a first-article question.
+9. **Firmware:** first version written 2026-12-23 in `rev2/firmware/` (details, limits and first-board checks in its README). It compiles without warnings and the logic tests pass on a computer. Not run on hardware. The netlist's pin map works as drawn.
