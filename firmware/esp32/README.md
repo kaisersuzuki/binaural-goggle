@@ -1,5 +1,7 @@
 # ESP32-S3 firmware (v3.0)
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../../README.md).
+
 WiFi access point and web page. Turns browser actions into text commands for the dsPIC.
 
 The module on the rev 1.1 board is an **ESP32-S3-WROOM-1-N8R8**. Earlier versions of this project were written for an ESP32-WROOM-32E and will not flash or run.

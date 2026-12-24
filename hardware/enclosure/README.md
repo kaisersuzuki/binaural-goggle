@@ -1,6 +1,8 @@
 # Enclosure
 
-**Current design: v11**, a ground-up redesign for PCB rev 1.1. Earlier versions (v7 to v10.3) are kept for history only. They used guessed hole positions (±38, ±27) and guessed connector sizes. Do not print them.
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../../README.md).
+
+**v11 is the last version for PCB rev 1.1**, a ground-up redesign. It does not fit the rev 2 board, whose enclosures are in [`rev2/enclosure/`](../../rev2/enclosure/). Earlier versions (v7 to v10.3) are kept for history only. They used guessed hole positions (±38, ±27) and guessed connector sizes. Do not print them.
 
 Source: `scad/enclosure_v11.scad` (OpenSCAD, parametric). STLs: `stl/v11_*.stl`.
 

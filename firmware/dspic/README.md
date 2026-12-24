@@ -1,5 +1,7 @@
 # dsPIC30F4013 firmware (v3.0)
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../../README.md).
+
 The audio and light engine. Generates the two tones, drives the six LED channels, sets the volume pots, and takes text commands from the ESP32-S3 over UART1.
 
 v3.0 was rewritten against the netlist of the rev 1.1 board. The reasons are in [`docs/hardware_review_rev1.1.md`](../../docs/hardware_review_rev1.1.md).

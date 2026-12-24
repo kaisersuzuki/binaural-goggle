@@ -1,5 +1,7 @@
 # Bring-up checklist: PCB rev 1.1 + firmware v3.0
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../README.md).
+
 Work top to bottom. Each stage ends with a check; do not go on until it passes.
 The reasons for every step are in [`hardware_review_rev1.1.md`](hardware_review_rev1.1.md). Header positions and pin order are in its "Plug-in map".
 

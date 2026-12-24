@@ -1,5 +1,7 @@
 # PCB rev 1.1 (AUDIO-CONTROLLER)
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../../README.md).
+
 Designed by Darlington PCB Design, manufactured and assembled by JLCPCB, April 2026.
 
 **Read [`docs/hardware_review_rev1.1.md`](../../docs/hardware_review_rev1.1.md) before powering a board.** Rev 1.1 has design faults that need hand rework.

@@ -4,11 +4,25 @@ Guidance for working in this repository.
 
 ## State of the project
 
-PCB rev 1.1 is manufactured. It has design faults; `docs/hardware_review_rev1.1.md` lists them and `docs/bringup_checklist.md` is the ordered fix-and-test procedure. Firmware v3.0 (both MCUs) is written for the board as built and is not yet tested on hardware.
+**Rev 2 (`rev2/`) is the current design.** Nothing of it has been ordered, printed or run on hardware. Everything outside `rev2/` belongs to the retired rev 1.1 board.
+
+## Rev 2
+
+One ESP32-S3-WROOM-1-N16R8, USB-C powered, drives headphones and 14 SK9822 LEDs. Start with `rev2/design_spec.md` and `rev2/PLAN.md`.
+
+- **Wiring truth:** `rev2/<board>/netlist.csv`, written by `gen_netlist.py`. Do not edit the CSV, the `.kicad_pcb`, `ORDER.md`, `enclosure/boards.scad` or `firmware/src/pins.h` by hand; they are generated.
+- **Boards:** `rev2/tools/make_board.sh <main|eye|jack>` builds and runs the gates.
+- **Enclosure:** `rev2/tools/make_enclosure.sh`, after any board change.
+- **Firmware:** in `rev2/firmware`, `test/run.sh` then `pio run`. Rules to keep are in its README.
+- When the state changes (ordered, printed, tested), update the status table in `README.md`.
+
+## Rev 1.1 (retired)
+
+PCB rev 1.1 is manufactured and retired. It has design faults; `docs/hardware_review_rev1.1.md` lists them and `docs/bringup_checklist.md` is the ordered fix-and-test procedure. Firmware v3.0 (both MCUs) is written for the board as built and is not yet tested on hardware.
 
 **The source of truth for wiring is the netlist in `hardware/schematic/PCB_PCB_AUDIO-CONTROLLER_2_2026-04-19.json`** (EasyEDA format: each `LIB~` shape holds `PAD~` records with net name and pin number). Do not trust pin assignments in old commits or chat history; v2.x firmware was written from a different, imagined board.
 
-## Build
+### Build
 
 **ESP32-S3** (U3 is an ESP32-S3-WROOM-1-N8R8, not a classic ESP32):
 ```bash
@@ -27,7 +41,7 @@ cd firmware/dspic/test
 clang -std=c99 -Wall -Wextra -I. -o /tmp/host_test host_test.c -lm && /tmp/host_test
 ```
 
-## Architecture
+### Architecture
 
 ```
 Browser -> ESP32-S3 (AP 192.168.4.1) -> UART 9600 8N1 -> dsPIC30F4013
@@ -37,7 +51,7 @@ Browser -> ESP32-S3 (AP 192.168.4.1) -> UART 9600 8N1 -> dsPIC30F4013
 
 **ESP32-S3** (`firmware/esp32/src/main.cpp`): Arduino framework, built-in `WebServer`, `HTTPUpdateServer`, `ArduinoOTA`. UART1 mapped to GPIO43 (receive) and GPIO44 (transmit).
 
-## Constraints that are easy to break
+### Constraints that are easy to break
 
 - **The UART is crossed on the PCB** (TX to TX, RX to RX). The ESP32 swaps pins in software. The dsPIC must keep its TX pin high-impedance except while replying, must never transmit unprompted, and must stay silent on unknown input, because the ESP32 boot ROM and the programming adapter share those nets.
 - **Nothing may print on ESP32 UART0** (`CORE_DEBUG_LEVEL=0`, no `Serial.print`).
@@ -46,6 +60,6 @@ Browser -> ESP32-S3 (AP 192.168.4.1) -> UART 9600 8N1 -> dsPIC30F4013
 - **Never enable dsPIC code protection**: removing it needs a 4.5 V bulk erase and the board runs at 3.3 V.
 - GPIO0 on the ESP32-S3 is a boot strap, not an ADC input. There is no VIN sensing on this board.
 
-## Command protocol
+### Command protocol
 
 See `docs/uart_protocol.md`. Commands: `BEAT`, `CARRIER`, `VOL` (0-100), `AMP`, `RGB_A`, `RGB_B`, `RGB_AB`, `MODE`, `DUTY`, `SEQ`, `STATUS`, `RESET`.

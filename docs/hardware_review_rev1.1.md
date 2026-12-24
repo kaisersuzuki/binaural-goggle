@@ -1,5 +1,7 @@
 # Hardware and firmware review: PCB rev 1.1 as manufactured
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../README.md).
+
 Reviewed 2026-11-15 against the files JLCPCB built from:
 `hardware/schematic/PCB_PCB_AUDIO-CONTROLLER_2_2026-04-19.json` (netlist extracted from the pads),
 `Schematic_AUDIO-CONTROLLER_2026-04-19.pdf`, and `hardware/pcb/bom/BOM_AUDIO-CONTROLLER_2026-04-19.csv`.

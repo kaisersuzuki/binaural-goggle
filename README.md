@@ -1,101 +1,92 @@
-# Binaural Beat + RGB LED Goggle Controller
+# Light-and-Sound Goggles
 
-A DIY meditation device: a dsPIC30F4013 generates binaural-beat audio and drives RGB LEDs mounted in ski-goggle frames, and an ESP32-S3 serves a WiFi control page. Housed in a custom 3D-printed ASA enclosure.
+A DIY meditation device. Ski goggles with a cluster of colour LEDs in front of each eye flicker in step with binaural beats, monaural beats, tone pulses and soft noise in the headphones. A small control box makes the light and the sound, with one knob and a phone page to run it.
 
 **License:** CC BY-NC 4.0, personal and educational use only.
 
-> **Status, November 2026.** PCB rev 1.1 has been manufactured. A review of the design files found faults that need hand rework before a board will run, and firmware v3.0 was rewritten to match the board as built. Start here:
->
-> 1. [`docs/hardware_review_rev1.1.md`](docs/hardware_review_rev1.1.md): what is wrong and why
-> 2. [`docs/bringup_checklist.md`](docs/bringup_checklist.md): what to do, in order
->
-> Firmware v3.0 has been compiled (ESP32-S3) and logic-tested on a PC (dsPIC) but not yet run on hardware.
-
 **Safety.** Flashing light can trigger seizures in people with photosensitive epilepsy, most strongly between 15 and 25 Hz. Do not use the lights if that could apply to you.
 
----
+![Rev 2 control box, transparent cover, with example plugs in yellow](rev2/enclosure/renders/box_front.png)
 
-## Hardware (rev 1.1)
+## Status, December 2026
 
-| Function | Part | Notes |
-|---|---|---|
-| Audio and LED engine | dsPIC30F4013-20E/P or -20I/P (U1) | PDIP-40, socketed, run at 10 MIPS on 3.3 V |
-| WiFi and web page | ESP32-S3-WROOM-1-N8R8 (U3) | Assembled by JLCPCB |
-| Headphone amplifier | TPA6132A2 (U8) | See review item 5 |
-| Volume | AD5220BRZ50 x2 (U13, U14) | 128 steps, up/down control |
-| LED buffers | 74HC14 x2 (U2, U15) | DIP-14 |
-| LED switches | 2N3904 x6 (Q1 to Q6) | Low-side; LEDs are common anode on +5 V |
-| 3.3 V regulator | LD1117AG-3.3 (U6) | |
-| 5 V regulator | AMS1117-5.0 (U4) | |
-| Crystal | 10 MHz (U12) | |
-| PCB | 2-layer, JLCPCB | |
+**Rev 2 is the current design. It is designed and checked on a computer, but nothing has been ordered, printed or run on hardware yet.**
 
-Headers, pin maps and the netlist-derived connector tables are in [`hardware/pcb/README.md`](hardware/pcb/README.md).
-
-### Goggle connector (H5)
-
-| H5 pin | Signal |
+| Rev 2 part | State |
 |---|---|
-| 1, 2, 3 | Eye A red, green, blue (cathodes) |
-| 4 | +5 V (all LED anodes) |
-| 5 | GND |
-| 6, 7, 8 | Eye B red, green, blue (cathodes) |
+| Circuit boards (main, eye, jack) | Designed; design-rule and netlist checks pass. Order files are ready. **Not ordered** |
+| Firmware | First version compiles and passes its logic tests on a computer. **Never run on hardware** |
+| Control box, eye pods, jack holder | Print files ready, clearance checks against the board models pass. **Not printed** |
+| Lens plate that holds the pods in the goggles | **Placeholder.** Needs measurements of the real lens |
 
-### Power
+**Rev 1.1 is the older design and is retired.** Its board was manufactured in April 2026 but has design faults that stop it from working as built. See [Rev 1.1](#rev-11-retired) below.
 
-7.5 to 9 V **regulated** DC, centre-positive at the panel jack, wired to CN1 (pin 1 ground, pin 2 positive). No battery. No reverse-polarity protection on the board.
-
----
-
-## How it works
+## Rev 2 hardware
 
 ```
-Browser --WiFi--> ESP32-S3 (192.168.4.1) --UART 9600--> dsPIC30F4013 --> audio PWM + LEDs
+USB-C 5 V -> control box (ESP32-S3) -> headphones, 3.5 mm
+                                    -> Cat6 cable -> jack board on the strap -> left eye -> right eye
 ```
 
-- The dsPIC runs two sine oscillators at 31.25 kHz. The left ear gets the carrier (default 200 Hz), the right ear gets carrier + beat (default 4 Hz); the brain hears the difference as a slow pulse.
-- The LEDs flash at the beat rate, locked to the audio.
-- A session sequencer varies the beat: every 8 minutes it doubles for 40 s, every 13 minutes it halves for 90 s, with 3 s ramps.
+| Function | Part |
+|---|---|
+| Processor, WiFi, phone page | ESP32-S3-WROOM-1-N16R8. One chip does everything |
+| Sound | PCM5100A converter and TPA6138A2 headphone amplifier, level set for Sennheiser HD 6XX |
+| Light | 7 SK9822 colour LEDs per eye behind a diffuser, colour set per eye |
+| Goggle cable | Straight-through Cat6 patch cable, RJ45 at both ends. **Not a network port** |
+| Power | USB-C, 5 V, 2 A or more. No battery; a power bank works |
+| Controls | One knob (turn and press), phone page |
+| Expansion | 4-pin I2C socket, for example for a pulse sensor. No firmware support yet |
+| Protection | Input and LED power switches with current limits; light goes off if the supply voltage is wrong or the processor hangs |
 
-More in [`docs/architecture.md`](docs/architecture.md). The command set is in [`docs/uart_protocol.md`](docs/uart_protocol.md).
+The main board is 70 x 50 mm with 4 layers. All parts are fitted by the board maker, so the build needs no soldering.
 
----
+## Rev 2 firmware
 
-## Firmware
+The first load goes over the USB-C cable, with no programmer or adapter:
 
-| Part | Source | Build |
-|---|---|---|
-| dsPIC30F4013 | [`firmware/dspic/`](firmware/dspic/) | MPLAB X + XC16 (level 1), PICkit 4 on H1 |
-| ESP32-S3 | [`firmware/esp32/`](firmware/esp32/) | PlatformIO: `pio run -e goggle -t upload` |
+```bash
+cd rev2/firmware
+test/run.sh              # logic tests, no hardware needed
+pio run -t upload        # build and load
+pio device monitor       # shows the box's WiFi name and password
+```
 
-Flashing instructions: [`docs/programming.md`](docs/programming.md).
+Later updates can go over WiFi from the phone page. Every box makes its own random password at first start. Details, limits and first-board checks: [`rev2/firmware/README.md`](rev2/firmware/README.md).
 
-### Using it
+## Rev 2 documents
 
-1. Join WiFi `BinauralGoggle` (password is `AP_PASS` in `firmware/esp32/src/main.cpp`).
-2. Open `http://192.168.4.1`.
-3. Firmware updates after the first flash go over WiFi at `http://192.168.4.1/update`.
-
----
+| Document | Contents |
+|---|---|
+| [`rev2/design_spec.md`](rev2/design_spec.md) | What it must do, design decisions, pin map, first-board tests |
+| [`rev2/PLAN.md`](rev2/PLAN.md) | Build steps, what is done, decisions and lessons |
+| [`rev2/REVIEW_2026-12-22.md`](rev2/REVIEW_2026-12-22.md) | Pre-order review: what was fixed and what is still open |
+| [`rev2/main/schematic/main.pdf`](rev2/main/schematic/main.pdf) | Main board schematic |
+| [`rev2/manufacturing/`](rev2/manufacturing/) | Gerbers, parts lists, placement files and an `ORDER.md` for each board |
+| [`rev2/enclosure/README.md`](rev2/enclosure/README.md) | Print settings, assembly, measurements still needed |
 
 ## Repository layout
 
 ```
-docs/                     review, bring-up checklist, architecture, protocol, programming
-firmware/dspic/src/       dspic_firmware.c, dds_tables.h
-firmware/dspic/test/      PC-side logic test
-firmware/dspic/tools/     table generator
-firmware/esp32/           PlatformIO project (src/main.cpp)
-hardware/schematic/       schematic PDF, EasyEDA sources, Gerbers
-hardware/pcb/             BOM, pick-and-place, renders
-hardware/enclosure/       OpenSCAD source and STLs
+rev2/                     CURRENT DESIGN
+  main/ eye/ jack/        the three boards (KiCad, generated by script)
+  firmware/               ESP32-S3 firmware and its logic tests
+  enclosure/              OpenSCAD source, STLs, renders
+  manufacturing/          order files for JLCPCB
+  lib/ tools/ datasheets/ footprints, build and check scripts, part documents
+
+docs/ firmware/ hardware/ REV 1.1, RETIRED
 ```
 
----
+## Rev 1.1 (retired)
 
-## Enclosure
+A dsPIC30F4013 made the sound and drove the LEDs, and an ESP32-S3 served the web page. JLCPCB built the board in April 2026. A later review found faults that stop it from working without changes by hand. Firmware v3.0 was rewritten for the board as built; it is tested on a computer only. It is kept for reference and for anyone who has a board:
 
-Printed by JLC3DP in black ASA. Current source is `hardware/enclosure/scad/enclosure_v10_3.scad`: keystone RJ45 coupler for the goggle cable, 3.5 mm panel jack for headphones. Print the test coupon (`test_panel_v10_3.stl`) before the body. Older versions (v7, v8) are kept for reference; `hardware/enclosure/README.md` still describes v7.
+- [`docs/hardware_review_rev1.1.md`](docs/hardware_review_rev1.1.md): what is wrong and why
+- [`docs/bringup_checklist.md`](docs/bringup_checklist.md): how to get a board going, in order
+- [`docs/architecture.md`](docs/architecture.md), [`docs/programming.md`](docs/programming.md), [`docs/uart_protocol.md`](docs/uart_protocol.md)
+- [`hardware/pcb/README.md`](hardware/pcb/README.md): parts and connectors
+- [`hardware/enclosure/README.md`](hardware/enclosure/README.md): the v11 enclosure, which fits only this board
 
 ---
 

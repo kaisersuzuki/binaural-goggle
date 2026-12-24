@@ -1,5 +1,7 @@
 # Schematic
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../../README.md).
+
 | File | Description |
 |---|---|
 | `Schematic_AUDIO-CONTROLLER_2026-04-19.pdf` | **Rev 1.1, as manufactured.** 4 sheets: power and connectors, MCUs, lights, sound |

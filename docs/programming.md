@@ -1,5 +1,7 @@
 # Programming guide (PCB rev 1.1, firmware v3.0)
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../README.md).
+
 Do the board rework in [`bringup_checklist.md`](bringup_checklist.md) first. Without it the ESP32 cannot start and the dsPIC's reset pin floats.
 
 ## Tools

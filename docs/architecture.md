@@ -1,5 +1,7 @@
 # System architecture (PCB rev 1.1, firmware v3.0)
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../README.md).
+
 ```
   Phone / laptop browser
         |  WiFi (AP "BinauralGoggle", 192.168.4.1)

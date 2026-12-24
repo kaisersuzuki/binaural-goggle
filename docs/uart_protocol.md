@@ -1,5 +1,7 @@
 # UART protocol: ESP32-S3 to dsPIC30F4013 (firmware v3.0)
 
+> **Rev 1.1, retired.** The current design is rev 2: see the [main README](../README.md).
+
 ## Physical layer
 
 | Parameter | Value |

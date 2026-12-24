@@ -1,8 +1,10 @@
 # Rev 2 build plan
 
-Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the eye boards that can be uploaded to JLCPCB with no human edits. Claude draws everything in KiCad from scripts. The user's only steps: upload, check JLC's placement preview, pay.
+Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the eye boards that can be uploaded to JLCPCB with no human edits. Everything is drawn in KiCad from scripts. The user's only steps: upload, check JLC's placement preview, pay.
 
 **What can be promised:** pin-by-pin datasheet review, DRC against JLC's rules, and an independent check of the finished board against the netlist. Not "perfect": the first order of 5 is the test article, and CPL rotations are only confirmed in JLC's preview.
+
+**Status, 2026-12-24:** steps 1-8 are done except the lens plate, and the firmware has a first version. The order is on hold and nothing has been ordered, printed or run on hardware.
 
 ## Decisions so far (2026-11-29)
 - Spec: `design_spec.md`.
@@ -36,7 +38,7 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
    - ~~**JLC capabilities**~~ Read 2026-11-29. `pcbtools.RULES` already had margin on track, space and vias. Tightened in the project rules: hole clearance 0.30 mm (JLC PTH-to-track minimum 0.28), annular ring 0.15 mm, silkscreen text 1.0 mm. The eye board still passes DRC under the new rules.
    - ~~Read the SK9822 (C2829089) datasheet~~ Done 2026-11-29: 5.0 x 5.4 mm, VDD 4.0-5.3 V, 17 mA constant-current per channel, 27 kHz PWM, own footprint needed (spec 4.2).
    - **No breadboard** (user decision, 2026-11-29). Breadboard-dependent values are settled with margin, and the first order of 5 is the test article:
-     - ~~Far-end LED voltage~~ Decided 2026-11-29 with the advisor: 5 V direct on the cable, no 9 V path; firmware caps LED current from a VBUS reading (spec 4.4).
+     - ~~Far-end LED voltage~~ Decided 2026-11-29: 5 V direct on the cable, no 9 V path; firmware caps LED current from a VBUS reading (spec 4.4).
      - ~~**Attenuator**~~ Studio monitor headphones (user, 2026-11-29): V_max = 0.15 V rms (raised to 0.32 V for the HD 6XX on 2026-12-23), ratio 0.14, with footprints for 0.45 V and 0.045 V. Firmware starts at -30 dB (spec 4.5).
      - ~~**Heat**~~ Firmware cap of 0.5 W average per eye by default, 1 W maximum, vented pods (spec 4.2).
      - **Design-in options:** add solder-free adjustment points where cheap, such as 0 Ω jumper and resistor-option footprints that JLC populates per the BOM. Applies to the main board (step 3).
@@ -45,7 +47,7 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
 3. **Single source of truth:** one `netlist.csv` per board, one row per pin, with the LCSC C-number and datasheet page. Every part must be stocked, purchasable and JLC-assemblable (THT connectors included). No `C9900…` listings.
    - ~~**Main board netlist**~~ Done 2026-11-29: `rev2/main/netlist.csv`, **generated** by `rev2/main/gen_netlist.py` (edit the script, never the CSV). 105 parts (100 fitted), 345 pins, 67 nets, 20 no-connect pins. Part choices, stock and the pin map are in spec section 5; datasheets are in `rev2/datasheets/`.
    - User decisions (2026-11-29): **TPA6138A2** instead of the TPA6132A2 (JLC had 2), and the **LED cut-off band 5.25-5.45 V plus a firmware cut-off at 5.30 V** (spec 4.4).
-   - Fixes from the advisor review, applied: CC sense through 100 kΩ (an unpowered ESP32 would clamp CC and look like Ra); AUXOFF as `LED_PG` on IO41, because FLT does not report OVLO; 10.1 kΩ 0.1 % to hit the approved band; LDOO gets 10 µF + 0.1 µF per the DAC's figure 33; DAC charge-pump caps on the 0603 25 V part.
+   - Fixes from a second review, applied: CC sense through 100 kΩ (an unpowered ESP32 would clamp CC and look like Ra); AUXOFF as `LED_PG` on IO41, because FLT does not report OVLO; 10.1 kΩ 0.1 % to hit the approved band; LDOO gets 10 µF + 0.1 µF per the DAC's figure 33; DAC charge-pump caps on the 0603 25 V part.
    - **Empty net = no connect.** `pcbtools.place()` leaves such pads unconnected and `verify_netlist.py` expects `N/C` for them. The eye and jack boards still verify clean (read-only check). Planted-fault test done in step 5: U2 pin 2 given GND in a CSV copy, and U2 pin 3 given GND on a board copy; `verify_netlist.py` reports each (`WRONG NET ... N/C`).
    - `tools/check_netlist.py <csv>`: one value/footprint/C-number per ref, pin set = footprint pad names, single-pin nets listed, every fitted part has a real C-number, and a generated CSV equals a fresh run of its generator. Planted faults (missing pin row, `C9900` number, hand edit, lonely net) are caught. Eye and jack CSVs pass too.
    - ~~**Schematic PDF**~~ Done 2026-11-29. `tools/gen_schematic.py <board>` draws `<board>/schematic/<board>.kicad_sch` from the CSV: one box symbol per part, a global label on every pin, no-connect flags on empty nets, no wires, one sheet per `section` (a new CSV column set by `section()` in the generator; eye and jack have one sheet).
@@ -120,7 +122,7 @@ Goal: manufacturing files (Gerbers, drill, BOM, CPL) for the main board and the 
      - It also checks printed part against printed part, seated.
      - Assembly sweeps: covers lowered onto the fitted boards, the cap slid onto the loaded cup, and pods twisted into the plate for both eyes, using the same placement module as the assembly view.
      - Ten planted faults must fail, and `make_enclosure.sh` stops if one passes.
-   - **Advisor review before close** found four faults that the first, seated-only gates could not see. All four are fixed, and each is now covered by a sweep or a planted fault:
+   - **A second review before close** found four faults that the first, seated-only gates could not see. All four are fixed, and each is now covered by a sweep or a planted fault:
      - the cap bore stopped short, leaving a solid disc at the skirt end
      - the cap skirt hit the flange cone on the d10 and d12.5 cups
      - the box cover could not drop past the jack barrel (round-bottomed slot) or the plugged JST cable on the jack holder

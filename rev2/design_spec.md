@@ -1,6 +1,6 @@
 # Rev 2 design spec: light-and-sound goggles
 
-Status: **draft for review**, 2026-11-29. Nothing here is built or tested yet. Rev 1.1 (the dsPIC board) is retired; nothing from it carries over except lessons.
+Status, 2026-12-24: boards, enclosures and a first firmware version exist as files. Nothing has been ordered, printed or tested on hardware. Rev 1.1 (the dsPIC board) is retired; nothing from it carries over except lessons.
 
 ## 1. Goal
 
@@ -11,7 +11,7 @@ A device that uses synchronised flicker light and sound to bring on deep meditat
 - one knob for the common actions, plus a phone page for everything else
 - packs away: goggles and cable unplug from the box
 
-The goggles are hard-wired to a removable cable that plugs into a small control box. Headphones plug into the box.
+The goggles connect to a small control box through a removable cable that plugs in at both ends. Headphones plug into the box.
 
 ## 2. Stimulation requirements
 
@@ -62,7 +62,7 @@ What changed from rev 1.1, and why:
 ## 4. Key decisions
 
 ### 4.1 Controller: ESP32-S3-WROOM-1-N16R8
-- 16 MB flash holds the web UI, presets and a few ambient sound beds; 8 MB PSRAM is for audio buffers.
+- 16 MB flash holds the web UI, presets and a few ambient sound beds; the 8 MB PSRAM is spare (the first firmware does not use it).
 - Native USB on GPIO19/20 handles flashing and the serial console with no adapter.
 - The audio engine renders samples into I2S DMA buffers. The light engine computes LED frames at 1 kHz from the same phase accumulator, timed by the I2S sample count, and offset by the DMA buffer latency so light and sound line up.
 
@@ -341,7 +341,7 @@ Positions in mm from the board's top-left corner, x right, y down, top view. The
 
 ## 6. First-article tests
 
-There is no breadboard (user decision, 2026-11-29). The first JLC order of 5 main boards and 10 eye boards is the test article, and the design carries margin and option footprints so that fixes are BOM or firmware changes. What the first article must prove, with pass criteria:
+There is no breadboard (user decision, 2026-11-29). The first JLC order (2 main, 4 eye and 2 jack boards assembled) is the test article, and the design carries margin and option footprints so that fixes are BOM or firmware changes. What the first article must prove, with pass criteria:
 
 | Test | Pass |
 |---|---|
@@ -359,12 +359,11 @@ There is no breadboard (user decision, 2026-11-29). The first JLC order of 5 mai
 
 ## 7. From design to order
 
-The steps are in `rev2/PLAN.md`: boards drawn by script in KiCad from `rev2/netlist.csv`, checked pin by pin against datasheets and against the finished layout, then uploaded to JLCPCB. Enclosure and eye cups follow, designed around the real boards and reusing the v11 lessons (pegs plus clips, generous FDM clearances).
+The steps are in `rev2/PLAN.md`: boards drawn by script in KiCad from each board's `netlist.csv`, checked pin by pin against datasheets and against the finished layout, then uploaded to JLCPCB. Enclosure and eye cups follow, designed around the real boards and reusing the v11 lessons (pegs plus clips, generous FDM clearances).
 
 ## 8. Open questions for the user
 
 - **Phone or knob first:** the default is both; the web page is the full control, the knob covers start, pause, volume and brightness.
-- **Headphone model** (optional): naming it lets the attenuator ratio be tuned in the BOM (section 4.5).
 
 Settled: generic X400-style goggles for the first article; 1.5 m cable. Decided 2026-11-29:
 - LED-rail limit: cut-off (section 4.4).
